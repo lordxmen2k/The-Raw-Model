@@ -1,0 +1,46 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Preface}{xi}{chapter*.1}%
+\contentsline {chapter}{How to Use This Book}{xiii}{chapter*.2}%
+\contentsline {chapter}{\numberline {1}Bytes to a Corpus}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Everything is a file until it is not}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}What the listing is actually saying}{5}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Tensors, Shapes, and Three Operations}{8}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Why this chapter comes before any model does}{8}{section.2.1}%
+\contentsline {section}{\numberline {2.2}One token, three representations}{12}{section.2.2}%
+\contentsline {section}{\numberline {2.3}The three operations}{12}{section.2.3}%
+\contentsline {chapter}{\numberline {3}An Automatic Differentiation Engine, Written by Hand}{14}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Why build one}{14}{section.3.1}%
+\contentsline {section}{\numberline {3.2}The three ideas}{22}{section.3.2}%
+\contentsline {section}{\numberline {3.3}The gradient check is the point}{23}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Three bugs the first run of this listing found}{23}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Tokens: Byte Pairs from First Principles}{25}{chapter.4}%
+\contentsline {section}{\numberline {4.1}A tokenizer is a compression algorithm with a lookup table}{25}{section.4.1}%
+\contentsline {section}{\numberline {4.2}What the round trip proves and what it does not}{30}{section.4.2}%
+\contentsline {section}{\numberline {4.3}The measurement at the end is the one that matters}{31}{section.4.3}%
+\contentsline {chapter}{\numberline {5}The Loss, the Perplexity, and What a Model Claims}{33}{chapter.5}%
+\contentsline {section}{\numberline {5.1}One formula}{33}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Perplexity is a count of effective choices}{37}{section.5.2}%
+\contentsline {section}{\numberline {5.3}What the loss does not tell you}{37}{section.5.3}%
+\contentsline {part}{I\hspace {1em}The Model and the Run}{38}{part.1}%
+\contentsline {chapter}{\numberline {6}Attention, and the Mask That Is the Whole Argument}{39}{chapter.6}%
+\contentsline {section}{\numberline {6.1}One operation looks across positions}{39}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Scaled dot-product attention, from scratch}{39}{section.6.2}%
+\contentsline {section}{\numberline {6.3}The check is the point}{44}{section.6.3}%
+\contentsline {section}{\numberline {6.4}The mask is the entire causal argument}{45}{section.6.4}%
+\contentsline {chapter}{\numberline {7}The Block, and the Model Made of Blocks}{47}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Attention, a feed-forward network, and a stream}{47}{section.7.1}%
+\contentsline {section}{\numberline {7.2}The whole model, and where its parameters go}{47}{section.7.2}%
+\contentsline {section}{\numberline {7.3}The first loss is a diagnostic}{54}{section.7.3}%
+\contentsline {section}{\numberline {7.4}The residual stream}{54}{section.7.4}%
+\contentsline {chapter}{\numberline {8}The Training Loop}{56}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Batches from contiguous blocks}{56}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Optimiser, schedule, and clipping}{57}{section.8.2}%
+\contentsline {section}{\numberline {8.3}The run}{57}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Decoding, and the collapse that is not a bug}{64}{section.8.4}%
+\contentsline {chapter}{What's Next}{66}{chapter*.3}%
+\contentsline {chapter}{Glossary}{67}{chapter*.4}%
+\contentsline {chapter}{Notes and References}{70}{chapter*.5}%
+\contentsline {chapter}{Further Reading}{73}{chapter*.6}%
+\contentsline {chapter}{Index}{74}{chapter*.7}%
+\contentsline {chapter}{Acknowledgments}{76}{chapter*.8}%
+\contentsline {chapter}{About the Author}{77}{chapter*.9}%
