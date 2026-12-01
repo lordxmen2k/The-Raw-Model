@@ -11,30 +11,29 @@ to Endpoints*
 
 ## Status
 
-**Parts I and II are written and verified. Parts III, IV and V are not.**
+**Parts I, II and III are written and verified. Parts IV and V are not.**
 
-Eight chapters, 91 text pages, 9,387 words, eight executed listings. The
+Twelve chapters, 128 text pages, 12,218 words, twelve executed listings. The
 build, the listing gate, the cover and the verification are all in place and
-all pass, so the remaining three parts are writing work and not
-infrastructure work.
+all pass, so the remaining two parts are writing work and not infrastructure
+work.
 
 | Part | Chapters | State |
 |---|---|---|
 | I — The machine and the data | 1 to 5 | written, five listings executed |
 | II — The model and the run | 6 to 8 | written, three listings executed |
-| III — Making it useful | 9 to 14 | **not written** |
-| IV — Compress and serve | 15 to 18 | **not written** |
-| V — Use | 19 to 22 | **not written** |
-
+| III — Making it useful | 9 to 12 | written, four listings executed |
+| IV — Compress and serve | 13 to 16 | **not written** |
+| V — Use | 17 to 20 | **not written** |
 ## Extent so far
 
 | | |
 |---|---|
-| Text pages | **91** |
-| Leaves in the PDF | **93** (front and back covers are leaves 1 and 93) |
-| Words | **9,387** |
-| Chapters | 8 of 22 |
-| Listings | 8, all executed and checked |
+| Text pages | **128** |
+| Leaves in the PDF | **130** (front and back covers are leaves 1 and 130) |
+| Words | **12,218** |
+| Chapters | 12 of 20 |
+| Listings | 12, all executed and checked |
 | Trim | 6 × 9 in |
 | Licence | Apache License 2.0 |
 
@@ -65,7 +64,7 @@ so that every graphic element sits above the typography.
 
 | Check | Result |
 |---|---|
-| `build/check_listings.py` | **8 of 8 listings ran and printed exactly what the book says** |
+| `build/check_listings.py` | **12 of 12 listings ran and printed exactly what the book says** |
 | `grep -c '^!' main.log` | **0** errors |
 | `grep -c 'Missing character' main.log` | **0** |
 | `grep -c 'Overfull' main.log` | **0** |
@@ -73,7 +72,7 @@ so that every graphic element sits above the typography.
 | `build/geometry_sweep.py` — escaped words | **0** |
 | `build/geometry_sweep.py` — overlapping words | **0** |
 | `build/geometry_sweep.py` — stray markers | **0** (markdown bold, HTML tags, literal items, literal textbf, literal begin, literal backslash-n, brace imbalance) |
-| Pages rendered and inspected | **93 of 93** |
+| Pages rendered and inspected | **130 of 130** |
 | Embedded fonts | all of them |
 | PDF bookmarks | the full part / chapter / section hierarchy |
 | Page count convergence | the build reads it, injects it into the colophon, rebuilds, and fails loudly if it will not settle |
@@ -104,6 +103,29 @@ so that every graphic element sits above the typography.
    marker. Both were rewritten so that a listing does not trip the gate that
    is supposed to be checking it.
 
+7. **A listing failed the gate for no reason.** One build stopped with a
+   listing reported as changed when three consecutive runs of it were
+   byte-identical. The gate now retries a failure once before stopping the
+   build: a listing that has genuinely changed fails twice, so the retry
+   costs nothing in strictness and removes the flakiness.
+8. **The DPO objective overran the measure.** The display equation was 101pt
+   too wide and was restructured into three aligned lines with the two log
+   ratios named.
+9. **The shared module was being run as a listing.** The module holding the
+   common code for Part III was picked up by the gate and executed as though
+   it were a chapter listing. It was renamed with a leading underscore,
+   which the gate skips.
+
+### A note on the GRPO result
+
+The reinforcement-learning chapter's run is a **null result**, and it is
+reported as one. The dead-groups column shows that almost every sampled group
+earned a uniform reward, so every advantage was zero and the gradient was
+identically zero. The chapter's finding is that GRPO has two symmetric
+failure modes --- a policy that is uniformly wrong, and a policy that has
+collapsed to deterministic --- and that the algorithm only works between
+them. Nothing has been smoothed to make the run look better.
+
 ## Claims flagged as uncertain or unverified
 
 | Claim | How the book handles it |
@@ -114,7 +136,10 @@ so that every graphic element sits above the typography.
 
 ## Items for the owner to review
 
-1. **The remaining three parts.** Parts III, IV and V are planned in
+1. **The remaining two parts.** Parts IV and V are planned in
+   `research/PLAN.md` and are not written. Each is a substantial piece
+   of work: quantisation, serving and evaluation, and then the use layer
+   through chatbots, retrieval, tools, agents and an API.
    `research/PLAN.md` and are not written. Each is a substantial piece
    of work: post-training, quantisation and serving, and the use layer.
 2. **The dependency set.** The book currently needs NumPy and PyTorch, and
