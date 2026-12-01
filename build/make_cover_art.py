@@ -169,7 +169,7 @@ def back():
     w = (x1 - x0) / n
 
     label(ax, 0.72, 8.48, "SHEET 1 OF 1", size=5.6, c=INK2)
-    label(ax, 0.72, 8.20, "DRAWING: WHAT EACH CHAPTER COSTS",
+    label(ax, 0.72, 8.20, "DRAWING: THE HARDWARE LADDER",
           size=5.6, c=INK)
     rule(ax, 0.72, 8.02, 5.28, 8.02, 0.5, INK2)
 

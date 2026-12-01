@@ -39,12 +39,15 @@
   \node[anchor=south west,inner sep=0] at (current page.south west)
     {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_back_art.png}};
 
-  \node[anchor=south west,inner sep=0,text=accent,text width=4.55in,align=left] at ([xshift=0.62in,yshift=2.86in]current page.south west)
-    {\fontsize{7.2}{8.6}\selectfont\sffamily
-     \addfontfeatures{LetterSpace=20}\MakeUppercase{Every listing in this book ran}};
-
+  % The overline and the blurb are one node, so they are one paragraph
+  % flow and cannot overlap each other. The node is anchored at the foot
+  % and grows upward; the plate is drawn so that nothing on it falls
+  % below 4.05 in, which leaves the block clear.
   \node[anchor=south west,inner sep=0,text=ink,text width=4.62in,align=left] at ([xshift=0.62in,yshift=1.02in]current page.south west)
-    {\fontsize{9.2}{12.8}\selectfont\sffamily
+    {\addfontfeatures{LetterSpace=20}\color{accent}\fontsize{7.2}{8.6}\selectfont\sffamily
+     \MakeUppercase{Every listing in this book ran}\par
+     \vspace{9pt}
+     \color{ink}\fontsize{9.2}{12.8}\selectfont\sffamily
      A language model is not a mystery and it is not a black box. It is
      bytes, a vocabulary, a tensor, a loss function, an optimiser and a
      loop --- and every one of those can be written down, run on a

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 17:04
+This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 19:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -675,12 +675,12 @@ t=0.20;mapping=tex-text;"
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: 
 
 
-Underfull \hbox (badness 7631) in paragraph at lines 71--72
+Underfull \hbox (badness 7631) in paragraph at lines 74--75
  [][][]\TU/Outfit(0)/m/n/7.4 Tico Internet LLC
  []
 
 
-Underfull \hbox (badness 7221) in paragraph at lines 73--73
+Underfull \hbox (badness 7221) in paragraph at lines 76--76
  []\TU/Outfit(0)/m/n/7.4 2026 First Edition
  []
 
@@ -688,12 +688,12 @@ Underfull \hbox (badness 7221) in paragraph at lines 73--73
 
 ] (./cover_back.aux) ) 
 Here is how much of TeX's memory you used:
- 16274 strings out of 478760
- 372867 string characters out of 5849866
- 1848991 words of memory out of 5000000
- 36040 multiletter control sequences out of 15000+600000
- 512471 words of font info for 55 fonts, out of 8000000 for 9000
+ 16275 strings out of 478760
+ 372896 string characters out of 5849866
+ 1847991 words of memory out of 5000000
+ 36044 multiletter control sequences out of 15000+600000
+ 512447 words of font info for 52 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 84i,5n,80p,1007b,869s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,5n,80p,1007b,821s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on cover_back.pdf (1 page).

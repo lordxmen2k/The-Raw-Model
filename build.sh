@@ -17,6 +17,9 @@ mkdir -p "$HOME/.fonts"
 cp fonts/Outfit-*.ttf fonts/DejaVuSansMono-*.ttf "$HOME/.fonts/" 2>/dev/null || true
 fc-cache -f >/dev/null 2>&1 || true
 
+# 0b. the toolchain
+python3 build/check_env.py || exit 1
+
 # 1. the corpus the listings read. It is a frozen artefact in the
 #    repository, not a build output: it includes a sample of the book's
 #    own listings, so regenerating it would move the corpus listing's
@@ -32,6 +35,16 @@ echo "--- listing gate ---"
 python3 build/check_listings.py
 if [ $? -ne 0 ]; then
   echo "ERROR: a listing no longer prints what the book says. The build stops here."
+  exit 1
+fi
+
+# 2b. THE COVER GATE: the layout sweep cannot see the cover plates,
+#     because they are rasterised into the cover as a background image.
+#     This check compares the plate's ink with the typography's ink.
+echo "--- cover gate ---"
+python3 build/check_covers.py
+if [ $? -ne 0 ]; then
+  echo "ERROR: the cover typography collides with the drawing. The build stops here."
   exit 1
 fi
 
