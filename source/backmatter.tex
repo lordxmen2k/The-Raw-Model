@@ -1,0 +1,404 @@
+% =====================================================================
+%  BACK MATTER — The Raw Model
+% =====================================================================
+
+\backmatter
+
+\chapter*{What's Next}
+\addcontentsline{toc}{chapter}{What's Next}
+\markboth{What's Next}{What's Next}
+\thispagestyle{plain}
+
+The book's own pipeline is the thing to watch. It is small, and it is in
+the repository, and it does four things: it makes the corpus, it makes the
+figures, it runs every listing and checks its output, and it typesets the
+book with a page count that has to converge.
+
+The listing check is the part that changes how you work. Because every
+listing is re-executed on every build and its output compared against the
+recorded one, the book cannot contain a number that the code does not
+produce. That sounds like a small thing. It is not: most books about
+machine learning contain numbers that were true when they were written,
+and the gap between the book and the machine opens silently.
+
+\begin{quote}
+\textbf{Three things worth watching.} The corpus manifest becoming a
+published artefact rather than a secret, the way the mix of published
+training runs now makes the cost of a frontier run estimable before it
+starts, and the arrival of a tokenizer whose fertility is reported per
+language rather than per corpus.
+\end{quote}
+
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\markboth{Glossary}{Glossary}
+\thispagestyle{plain}
+
+\noindent\small
+Every term below is defined here in the sense in which this book uses it.
+
+\vspace{8pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,
+  font=\sffamily\bfseries\small,itemsep=5pt]
+
+\item[Autodiff] Automatic differentiation: computing derivatives by
+recording the operations of a forward pass and replaying them in reverse
+with each operation's own derivative rule. See Chapter~\ref{ch:autodiff}.
+
+\item[Benchmark] A fixed task and a fixed scoring procedure used to compare
+models. A benchmark measures the ability to fit a particular test set, and
+nothing else.
+
+\item[Byte-pair encoding] A tokenisation algorithm: count adjacent byte
+pairs, merge the most frequent, repeat until the vocabulary size is
+reached. See Chapter~\ref{ch:tokenizer}.
+
+\item[Checkpoint] The saved state of a training run: weights, and usually
+the optimiser state and the data position, so that the run can be resumed
+or a branch taken from it.
+
+\item[Context length] The number of tokens a model can attend to at once.
+Longer context costs memory quadratically in the attention computation
+unless a cheaper attention is used.
+
+\item[Distillation] Training a smaller model to imitate a larger one, by
+training on the larger model's outputs or on its reasoning traces.
+
+\item[Embedding] A learned vector that stands for a token. A lookup table of
+shape \texttt{(vocab, dim)}; the token's row is its embedding.
+
+\item[Epoch] One pass over the whole training set.
+
+\item[Fertility] Tokens produced per byte of input for a given tokenizer on
+a given document. The cost of carrying a document through a model.
+
+\item[FLOP] Floating-point operation. Multiply-adds are counted as two.
+
+\item[Gradient] The derivative of the loss with respect to a parameter: the
+direction in which moving the parameter decreases the loss.
+
+\item[GRPO] Group Relative Policy Optimization: a reinforcement-learning
+method that computes an advantage by comparing a sampled group of
+completions against each other rather than against a learned value
+function.
+
+\item[Inference] Everything a model does after training. The book uses the
+word for the whole of it, including serving.
+
+\item[KV cache] The stored keys and values from previously computed
+attention, so that generating a token does not recompute the whole prefix.
+
+\item[Loss] In this book, cross-entropy against the next token. See
+Chapter~\ref{ch:loss}.
+
+\item[LoRA] Low-Rank Adaptation: a way of fine-tuning by training a small
+number of added parameters rather than all of them.
+
+\item[MFU] Model FLOPs Utilization: the fraction of a device's peak
+floating-point throughput that a training run actually achieves.
+
+\item[Mixture] The set of source documents a corpus is drawn from, with
+their proportions. See Chapter~\ref{ch:corpus}.
+
+\item[Perplexity] The loss, exponentiated. A count of effective choices.
+See Chapter~\ref{ch:loss}.
+
+\item[Post-training] Everything that happens to a model after pretraining:
+further pretraining, supervised fine-tuning, preference optimisation,
+reinforcement learning, and distillation.
+
+\item[Quantisation] Storing weights in fewer bits than they were trained
+in. The step that makes a model run on hardware it was not trained for.
+
+\item[RLVR] Reinforcement Learning with Verifiable Rewards: reinforcement
+learning where the reward is computed by a checker rather than learned
+from human preferences.
+
+\item[Scaling law] An empirical relationship between a model's size, the
+tokens it is trained on, and the loss it reaches.
+
+\item[Token] The unit a model reads and writes. An integer in a vocabulary.
+
+\item[Top-k sampling] Restricting sampling to the \texttt{k} most likely
+tokens before drawing. A decoding-time control, not a training one.
+
+\item[Training run] One complete execution of the training loop over a
+corpus, with its own configuration, its own budget and its own result.
+
+\item[Transformer] The architecture: attention and a feed-forward block,
+stacked, with residual connections and normalisation.
+
+\item[Weights] The learned parameters of a model. In this book's title,
+the thing you do not start with.
+\end{description}
+\clearpage
+
+\chapter*{Notes and References}
+\addcontentsline{toc}{chapter}{Notes and References}
+\markboth{Notes and References}{Notes and References}
+\thispagestyle{plain}
+
+\noindent\small
+The convention is stated here so that a reader can tell what kind of
+support a claim has. \textbf{[measured]} means the book's own code computed
+it and the listing is in the book. \textbf{[published]} means the number is
+from a paper, a repository, a specification or an official announcement,
+cited to the source. \textbf{[cost]} means a price or a wall-clock time,
+measured on the machine named in the chapter or quoted from a provider with
+the provider named. \textbf{[computed]} means the author's own arithmetic
+on published figures, with the working shown.
+
+\vspace{10pt}
+\noindent\textbf{A. The primary implementations.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[Karpathy, A.] \emph{nanoGPT}: the simplest and fastest repository for
+training and fine-tuning medium-sized GPTs.
+\url{https://github.com/karpathy/nanoGPT}. \textbf{[published]} --- the
+reference for a compact training loop that fits on one GPU.
+
+\item[Karpathy, A.] \emph{llm.c}: LLM training in simple, raw C/CUDA.
+\url{https://github.com/karpathy/llm.c}. \textbf{[published]} --- the
+reference for what the training loop looks like without a framework.
+
+\item[Karpathy, A.] \emph{llama2.c}: inference of Llama 2 in one file of
+pure C. \url{https://github.com/karpathy/llama2.c}. \textbf{[published]} ---
+the reference for the forward pass alone.
+
+\item[Karpathy, A.] \emph{micrograd}: a scalar autograd engine and a tiny
+neural-net library in about a hundred lines.
+\url{https://github.com/karpathy/micrograd}. \textbf{[published]} --- the
+design that Chapter~\ref{ch:autodiff} builds.
+
+\item[Gerganov, G.] \emph{llama.cpp}: LLM inference in C/C++ with
+quantisation and a broad hardware target.
+\url{https://github.com/ggml-org/llama.cpp}. \textbf{[published]} --- the
+reference for the serving layer in Part~IV.
+\end{description}
+
+\vspace{8pt}
+\noindent\textbf{B. The frameworks.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[Paszke et al.] \emph{PyTorch: An Imperative Style, High-Performance
+Deep Learning Library}. \textbf{[published]} --- the framework the book's
+later parts use.
+
+\item[Harris et al.] \emph{Array Programming with NumPy}. \textbf{[published]}
+--- the tensor library the early parts use.
+
+\item[Hugging Face.] \emph{transformers}, \emph{peft}, \emph{trl},
+\emph{datasets}, \emph{accelerate}. \textbf{[published]} --- the standard
+tooling for fine-tuning, preference optimisation and evaluation.
+
+\item[Google.] \emph{JAX}: composable transformations of Python+NumPy
+programs. \textbf{[published]} --- the reference for automatic
+differentiation as a transformation rather than a tape.
+\end{description}
+
+\vspace{8pt}
+\noindent\textbf{C. The methods.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[Vaswani et al. (2017)] \emph{Attention Is All You Need}. NeurIPS.
+\textbf{[published]} --- the architecture.
+
+\item[Kaplan et al. (2020)] \emph{Scaling Laws for Neural Language Models}.
+\textbf{[published]} --- the original scaling result.
+
+\item[Hoffmann et al. (2022)] \emph{Training Compute-Optimal Large Language
+Models}. \textbf{[published]} --- the compute-optimal scaling argument.
+
+\item[Schulman et al. (2017)] \emph{Proximal Policy Optimization
+Algorithms}. \textbf{[published]} --- the algorithm behind RLHF.
+
+\item[Rafailov et al. (2023)] \emph{Direct Preference Optimization}.
+\textbf{[published]} --- the method that removes the reward model.
+
+\item[Shao et al. (2024)] \emph{DeepSeekMath: Pushing the Limits of
+Mathematical Reasoning in Open Language Models}. \textbf{[published]} ---
+the GRPO paper.
+
+\item[Hu et al. (2022)] \emph{LoRA: Low-Rank Adaptation of Large Language
+Models}. \textbf{[published]} --- the parameter-efficient fine-tuning
+method.
+
+\item[Dettmers et al.] \emph{Scaling Laws for Optimizer Choice}.
+\textbf{[published]} --- the case for Muon over AdamW at scale.
+
+\item[Grattafiori et al. (2024)] \emph{Llama 3 Herd of Models}.
+\textbf{[published]} --- the reference run for data recipes, stability
+incidents and post-training at scale.
+\end{description}
+
+\vspace{10pt}
+\noindent\textbf{Items not obtained.}\par
+\vspace{2pt}
+\noindent\small
+The following were sought and not obtained in original form by the facts
+date of this book, and none of them carries an argument in the text. The
+complete ledger, with the status of every source, is published with the
+repository.
+
+\begin{itemize}
+\item The published reports behind the market projections for the size of
+the model market. They are named, attributed and labelled as projections,
+and they are not used as evidence.
+\item The full text of the Radio Regulations of the International
+Telecommunication Union, which is cited in Part~V for the shape of the
+equitable-access principle.
+\end{itemize}
+
+\chapter*{Further Reading}
+\addcontentsline{toc}{chapter}{Further Reading}
+\markboth{Further Reading}{Further Reading}
+\thispagestyle{plain}
+
+\noindent\small
+Two books are the closest thing this one has to competitors, and both are
+good. Sebastian Raschka's \emph{Build a Large Language Model (From
+Scratch)} (Manning, 2024) is the from-scratch pretraining book, and
+\emph{Build a Reasoning Model (From Scratch)} (Manning, 2026) is its
+companion for reasoning post-training --- which explicitly begins from a
+pretrained model and points back to the first volume for the bottom-up
+path. Nathan Lambert's \emph{Reinforcement Learning from Human Feedback and
+LLM Post-Training} (Manning, July 2026) is the frontier post-training
+reference, and is free to read online at \texttt{rlhfbook.com}. The
+\emph{LLM Training Handbook} at
+\texttt{github.com/h9-tec/LLM-Training-Handbook} is a free, 23-chapter
+reference anchored in documented training runs.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[The frontier training runs, as primary sources] The Llama 3 paper,
+the DeepSeek-V3 technical report, the BLOOM paper, the OPT-175B logbook
+and the SmolLM training playbook. Each is cited in the chapter that uses
+it, and the reading list in Appendix~D is keyed to chapters.
+\end{description}
+
+\chapter*{Index}
+\addcontentsline{toc}{chapter}{Index}
+\markboth{Index}{Index}
+\thispagestyle{plain}
+\printindex
+
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+\markboth{Acknowledgments}{Acknowledgments}
+\thispagestyle{plain}
+
+The corpus in this book is made of three public things: the space treaties
+as the United Nations publishes them, the author's own prose from
+\emph{Moon Slice}, and the listings in this repository. That is not
+decorative. A corpus mixture that is all one kind of text teaches you
+almost nothing about the thing that matters, which is how the same
+vocabulary behaves when the text underneath it changes.
+
+The techniques are not this book's. The transformer, the optimiser
+families, the preference methods and the serving stack all belong to the
+people who published and shipped them, and Appendix~D is the debt list.
+What this book adds is a path through them that runs on a laptop, with
+every step costed, and a rule that the code in the book is the code that
+ran.
+
+Andrej Karpathy's nano repositories made the pedagogical version of this
+subject possible, and the Hugging Face course and the free
+\texttt{LLM-Training-Handbook} made the reference version possible. The
+free things are the good things in this field, and the number of stars on
+them is a measure of how badly the paid layer is doing.
+
+\begin{deeper}
+\textbf{On the title.} \emph{The Raw Model} is the opposite of the thing
+every framework wants you to have. It is the model with no pretrained
+weights in it, the bytes nobody chose for you, and the arithmetic you are
+not allowed to skip. The endpoint is the point: a model that runs is worth
+more than a model that is described.
+\end{deeper}
+
+\chapter*{About the Author}
+\addcontentsline{toc}{chapter}{About the Author}
+\markboth{About the Author}{About the Author}
+\thispagestyle{plain}
+
+\noindent{\sffamily\large\color{txt}Gerald Enrique Nelson Mc Kenzie}\par
+\vspace{6pt}
+\noindent{\color{txtdim}
+Gerald Enrique Nelson Mc Kenzie writes about the arithmetic behind things
+that are usually discussed in terms of principle: the benchmarks a model is
+judged by, the cost of the fault tolerance a system is sold on, the rules a
+trust anchor is subject to, the price of the cryptography that has to be
+migrated before a deadline that is not a date, and the arithmetic of who
+gets paid on a body that nobody owns.
+
+This book is the eighth in that line and the first one where every line of
+code in it was executed before it was printed.
+\par}
+
+\vspace{10pt}
+\noindent{\color{txtdim}
+Published by \bookImprint.\par}
+\vspace{4pt}
+\noindent{\color{txtdim}
+\bookEdition.\par}
+\vspace{4pt}
+\noindent{\color{txtdim}
+DOI: \bookDOI.\par}
+\vspace{4pt}
+\noindent{\color{txtdim}
+Licence: Apache License 2.0.\par}
+\vspace{4pt}
+\noindent{\color{txtdim}
+The sources of this book, its research ledger and the listings behind every
+figure are published at \texttt{\bookRepository}.\par}
+
+\clearpage
+\thispagestyle{plain}
+\vspace*{0.42in}
+\noindent\footnotesize
+
+\noindent\textbf{Colophon}\par
+\vspace{8pt}
+
+\noindent\textbf{Title}\quad \bookTitle: \bookSubtitle\par
+\vspace{4pt}
+\noindent\textbf{Author}\quad \bookAuthor\par
+\vspace{4pt}
+\noindent\textbf{Edition}\quad \bookEdition\par
+\vspace{4pt}
+\noindent\textbf{DOI}\quad \bookDOI\par
+\vspace{4pt}
+\noindent\textbf{Licence}\quad \bookLicense\par
+\vspace{4pt}
+\noindent\textbf{Extent}\quad \bookPages\ pages, with full-bleed front and back
+covers; \bookWords\ words.\par
+\vspace{4pt}
+\noindent\textbf{Source repository}\par
+\vspace{2pt}
+\noindent{\small\texttt{\bookRepository}}\par
+\vspace{4pt}
+\noindent\textbf{Subject headings}\quad Artificial intelligence; Machine
+learning; Natural language processing; Neural networks; Transformers; Large
+language models; Computer programming in Python; Distributed computing;
+Model serving; AI agents.\par
+\vspace{4pt}
+\noindent\textbf{Errata}\quad No errata have been recorded for this edition.
+Every listing in the book is re-executed on each build and the build fails
+if its output has changed, so the code and the book cannot drift apart
+silently. The framework versions, the vocabulary sizes and the published
+training runs are as at the facts date and are date-stamped where they
+appear. Corrections made in preparation are listed in the build notes
+published with the source repository.\par
+\vspace{10pt}
+\noindent\rule{\textwidth}{0.4pt}\par
+\vspace{8pt}
+\noindent\textbf{Signed}\quad \bookAuthor\par
+\vspace{3pt}
+\noindent\textbf{\bookImprint}\enspace\textperiodcentered\enspace
+\textbf{1 December 2026}\par

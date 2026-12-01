@@ -1,0 +1,24 @@
+% =====================================================================
+%  BODY — The Raw Model
+%  The \part{} command lives in the first chapter file of each part.
+% =====================================================================
+
+\clearpage
+\pagenumbering{arabic}
+\makeatletter\@mainmattertrue\makeatother
+\pagestyle{fancy}
+
+\makeatletter
+\let\rawmodel@part@normal\part
+\def\part{\thispagestyle{plain}\if@twocolumn\onecolumn\@tempswatrue\else\@tempswafalse\fi\null\vfil\secdef\@part\@spart}
+\makeatother
+
+\input{chapters/ch01}   % Part I  --- The machine and the data
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+
+\input{chapters/ch06}   % Part II --- The model and the run
+\input{chapters/ch07}
+\input{chapters/ch08}

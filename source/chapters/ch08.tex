@@ -1,0 +1,103 @@
+\chapter{The Training Loop}
+\label{ch:trainingloop}
+
+\begin{costbox}{What this costs}
+Tier 1. Two CPU cores and about seven seconds of compute for the full
+run: 200 steps, 512 tokens per step, 102,400 tokens in total. The
+measured throughput is around 14,000 tokens per second on two threads, and
+the listing prints its own timing to standard error so that the printed
+output stays reproducible.
+
+This is the number to carry forward. Part~II spends a long time with the
+economics of training runs at a hundred billion times this size, and the
+ratio between this run and a frontier run is the whole of the difference
+between a laptop and a data centre.
+\end{costbox}
+
+\section{Batches from contiguous blocks}
+
+The listing does one thing that a lot of training code gets wrong, and it is
+worth naming explicitly: it takes \emph{contiguous} blocks of the corpus,
+not shuffled windows.
+
+A contiguous block preserves the document's own structure. The model sees
+the end of one sentence and the beginning of the next, in the order they
+were written, and it learns the statistics of the text. Shuffling windows
+destroys that: every window becomes a discontinuity, and the model learns
+the statistics of the mixture rather than the statistics of the text. The
+effect is small and real, and it is exactly the kind of thing that is easier
+to get right than to notice.
+
+\section{Optimiser, schedule, and clipping}
+
+The optimiser is AdamW with weight decay 0.1 applied to the matrices and
+none applied to the biases and the normalisation gains. Decay on a bias is
+decay on a quantity that is not a scale, and it is a common and harmless
+mistake that is easy to avoid.
+
+The schedule is a linear warm-up over the first twentieth of the run
+followed by a cosine decay to a tenth of the peak. The warm-up is not
+cosmetic: a large learning rate applied to a randomly initialised model
+will produce a loss spike, and the warm-up is the cheapest insurance
+against one.
+
+Gradient clipping at 1.0 bounds the update. The listing reports both the
+training loss and an evaluation loss on held-out batches, because a training
+loss that falls while the evaluation loss rises is the signature of
+overfitting and you cannot see it in the training loss alone.
+
+\section{The run}
+
+\codelisting{../code/part1/ch08_training.py}
+
+\codeoutput{../code/expected/part1_ch08_training.txt}
+
+Read the loss table. The training loss starts at 5.4955 and ends at 3.0960;
+the evaluation perplexity starts at 216 and ends at 21.82. The model went
+from knowing nothing about the corpus to knowing, roughly, the frequency
+of English bytes and the shape of English words.
+
+It is worth noticing how fast the first twenty-five steps do most of the
+work: the loss falls from 5.4955 to 3.1396 and then barely moves for a
+hundred and seventy-five more. Almost everything this model learned about
+byte frequencies, it learned in the first two per cent of the run. The
+remaining steps buy refinement.
+
+\begin{keytakeaways}
+\item Batch from contiguous blocks. Shuffled windows teach the model the
+mixture instead of the text.
+\item Warm up, then decay. The warm-up is insurance against a loss spike
+in the first hundred steps.
+\item Report an evaluation loss as well as a training loss. Only one of
+them tells you whether the model is learning.
+\item Decay the weights, not the biases and not the normalisation gains.
+\end{keytakeaways}
+
+\section{Decoding, and the collapse that is not a bug}
+
+The listing prints two completions from the same prompt and the same model.
+The first is greedy decoding: always take the most likely byte. The output
+is the prompt followed by an unbroken run of spaces.
+
+That is not a bug and it is worth understanding, because it is a property of
+decoding rather than of the model. The most likely byte in English prose is
+the space. A decoder that always takes the most likely byte therefore emits
+the space, forever, and the run of spaces is the model's honest opinion about
+what comes next. Greedy decoding is only interesting on a model that has
+learned enough to have a different opinion.
+
+The second completion samples from the distribution at temperature 0.9, and
+it is not English --- but it has the spaces of English, the capitalisation,
+the punctuation, the word lengths and the letter frequencies. Every one of
+those is learned from the corpus, and none of it is understanding.
+
+\begin{deeper}
+\textbf{What a loss of 3.09 means.} In bits per byte, 3.0960 divided by
+$\log 2$ is 4.47 bits per byte. The corpus contains 151,818 bytes and the
+model has 120,576 parameters, so the model has fewer parameters than bytes
+and is nevertheless compressing the corpus to 4.47 bits per byte --- better
+than the order of the bytes and far worse than the order of the words. It
+has learned the layout of the page and almost none of the sentences. That
+is what 200 steps on 102,400 tokens buys, and it is the correct place to
+stop and look at the arithmetic before scaling anything up.
+\end{deeper}

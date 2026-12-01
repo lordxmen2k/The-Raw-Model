@@ -1,0 +1,121 @@
+\part{The Model and the Run}
+\label{part:model}
+
+\chapter{Attention, and the Mask That Is the Whole Argument}
+\label{ch:attention}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about two seconds. One dependency: PyTorch, CPU
+build. No GPU is needed for anything in this chapter, and none is used.
+
+The reference machine for every cost figure in this book is two CPU cores
+and 3 GB of RAM. The timings printed to standard error by the listings are
+measured there.
+\end{costbox}
+
+\section{One operation looks across positions}
+
+Everything else in a transformer is arithmetic inside a single position's
+vector. Attention is the only operation that looks at more than one
+position at a time, and it is the operation the architecture is named
+after. Everything in this chapter is about one question: how does a
+position decide how much of every other position to take?
+
+\section{Scaled dot-product attention, from scratch}
+
+The rule is short. Take the query at a position and the keys at every
+position, scale them, and turn the scores into weights with a softmax. The
+weights then say how much of each value to take.
+
+Four shapes do all the work:
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,
+font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[query, key, value] each of shape (batch, time, channels). The last
+axis is the model's width, and it is not the vocabulary.
+
+\item[split heads] the channel axis is cut into \textsf{heads} pieces and
+each piece is moved to its own axis, giving (batch, heads, time, dim). The
+scale in the next step depends on this dim, not on the full width.
+
+\item[scores] a matrix multiplication of the split queries against the
+split keys, giving (batch, heads, q, k) --- every query against every
+key.
+
+\item[weights] a softmax over the key axis, giving a distribution over
+positions for each query.
+\end{description}
+
+\codelisting{../code/part1/ch06_attention.py}
+
+\codeoutput{../code/expected/part1_ch06_attention.txt}
+
+\section{The check is the point}
+
+The listing compares its own implementation against
+\texttt{torch.nn.functional.scaled\_dot\_product\_attention} and prints
+the largest disagreement between them: 2.384e-07. That is float32
+round-off on values of order one. The two implementations are the same
+function.
+
+That comparison is worth more than it looks. A hand-written attention
+layer is easy to get subtly wrong in four ways --- the scale, the head
+split, the axis of the softmax, and the mask --- and every one of those
+four mistakes produces output of the right shape and plausible values.
+The listing checks against the reference implementation so that, when
+something later goes wrong, it is not this.
+
+One detail the listing makes explicit, because it cost the author an
+hour: PyTorch's three-dimensional form of the routine treats the whole
+width as a single head, so its scale is $1/\sqrt{E}$ rather than
+$1/\sqrt{E/\text{heads}}$. Comparing a hand-written multi-head
+implementation against the three-dimensional form produces a
+disagreement of about 0.78 --- which is not a subtle numerical issue but
+two different functions.
+
+\section{The mask is the entire causal argument}
+
+A decoder-only transformer is trained to predict the next token. The
+obvious way to build that is to give the model the whole sequence and ask
+it to predict the next token at every position at once --- which would let
+it peek. At position 4, the answer is at position 5, and a model that can
+see position 5 does not have to predict anything.
+
+The mask is what stops it. It is a lower-triangular boolean matrix: a
+position may attend to itself and to everything before it, and to nothing
+after. The listing shows the consequence directly: with a causal mask,
+every value above the diagonal is exactly zero, and the first row of the
+attention matrix is a single one.
+
+That is the whole argument for the causal architecture, and it is worth
+sitting with. There is nothing else preventing the leak. The model is not
+given a special token saying "predict the next one"; the loss function is
+not given a mask; the data is not filtered. A matrix of zeros in the
+right place does it.
+
+\begin{keytakeaways}
+\item Attention is a weighted sum over positions, and the weights are
+produced by a softmax over similarity scores scaled by
+$1/\sqrt{\text{d}}$.
+\item The scale depends on the \emph{head} dimension, not the model width.
+Getting this wrong produces plausible output that is quietly wrong.
+\item Check a hand-written attention layer against the framework's. The
+four ways to get it subtly wrong all produce the right shape.
+\item The causal mask is the entire reason next-token training does not
+leak. It is a matrix of zeros in the right place.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{Why one head with one channel is nearly useless.} A head with a
+single channel computes a rank-one similarity: every score is a multiple
+of the same number, and the softmax of a rank-one set of scores puts most
+of its weight on one position. Such a head is a hard pointer. Several
+heads with one channel each can point at several positions at once, and
+that is the entire argument for splitting the channel dimension into
+heads rather than widening it. It is also why the head dimension is a
+design parameter and not a derived one: the number of heads times the
+head dimension is the model width, but the number of heads on its own
+determines how many different things the model can attend to at the same
+time.
+\end{deeper}

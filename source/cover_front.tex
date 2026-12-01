@@ -1,0 +1,78 @@
+% =====================================================================
+%  Front cover — The Raw Model
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  The plate beneath is a technical drawing on a dark sheet: five
+%  stations along the arc, a dimension line over them, and a drawing
+%  title block.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\definecolor{ground}{HTML}{0C1016}
+
+\input{identity.tex}
+\definecolor{ink}{HTML}{E6EBEF}
+\definecolor{inkdim}{HTML}{8B9BA7}
+\definecolor{accent}{HTML}{E0A458}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_front_art.png}};
+
+  \node[anchor=south west,inner sep=0,text=accent,text width=4.55in,align=left] at ([xshift=0.62in,yshift=4.08in]current page.south west)
+    {\fontsize{7.4}{8.8}\selectfont\sffamily
+     \addfontfeatures{LetterSpace=22}\MakeUppercase{A handbook for building language models}};
+
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=3.60in]current page.south west)
+    {\fontsize{32}{36}\selectfont\sffamily\bfseries THE RAW MODEL};
+
+  \fill[accent] ([xshift=0.62in,yshift=3.43in]current page.south west)
+         rectangle ([xshift=2.46in,yshift=3.445in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=ink,text width=4.5in,align=left] at ([xshift=0.62in,yshift=2.98in]current page.south west)
+    {\fontsize{12.0}{15.2}\selectfont\sffamily
+     From Bytes to Endpoints};
+
+  \node[anchor=south west,inner sep=0,text=inkdim,text width=4.5in,align=left] at ([xshift=0.62in,yshift=2.06in]current page.south west)
+    {\fontsize{9.0}{12.4}\selectfont\sffamily\itshape
+     One model, built in public, with every listing executed and every
+     chapter costed};
+
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=1.38in]current page.south west)
+    {\fontsize{11.6}{13.6}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+
+  \fill[accent] ([xshift=0.62in,yshift=1.04in]current page.south west)
+         rectangle ([xshift=1.20in,yshift=1.095in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=inkdim,text width=3.1in,align=left] at ([xshift=0.62in,yshift=0.34in]current page.south west)
+    {\fontsize{8.0}{11.4}\selectfont\sffamily
+     \bookImprint\\
+     \bookEdition\\
+     Licensed under the \bookLicense\\
+     DOI \bookDOI};
+\end{tikzpicture}
+\null
+\end{document}

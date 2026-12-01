@@ -1,0 +1,88 @@
+\chapter{Bytes to a Corpus}
+\label{ch:corpus}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about one second of compute, and 184 kilobytes of
+text. The corpus is in the repository under \texttt{code/data/} and is
+built by \texttt{build/make\_corpus.py}, which is part of the build.
+Nothing here needs a network connection, a GPU, or an account.
+
+\end{costbox}
+
+\section{Everything is a file until it is not}
+
+A text file is bytes. A training corpus is a list of bytes that have been
+chosen, ordered, chunked and tokenised, and every one of those four
+operations is a decision that somebody made and that somebody else will
+have to live with.
+
+The corpus this book uses is three documents that are deliberately unlike
+each other: ordinary English prose, the space treaties as the United Nations
+publishes them, and Python source. It is small --- about 184 kilobytes ---
+and it is not a training corpus. It is a laboratory specimen, and it is
+enough to make every point in this part of the book that a larger corpus
+would make.
+
+\codelisting{../code/part0/ch01_corpus.py}
+
+\codeoutput{../code/expected/part0_ch01_corpus.txt}
+
+\section{What the listing is actually saying}
+
+Three things come out of that output, and they are worth separating.
+
+\textbf{The byte histogram is not uniform.} The most common byte in the
+corpus covers just over seventeen per cent of it. That single fact is why
+compression works, why tokenizers have a vocabulary at all, and why a
+language model can be good at English without having seen every possible
+string. The tail of the distribution is where the interesting bytes live,
+and a tokenizer\idx{Tokeniser}'s job is to spend its finite vocabulary on the head and
+handle the tail gracefully.
+
+\textbf{The byte-to-character ratio is 1.00 here, and it is not always.} The
+corpus happens to be pure ASCII once the LaTeX has been stripped out of the
+prose. Real corpora are not: a corpus with any non-Latin script in it has
+a bytes-per-character ratio above one, and every byte that is not ASCII is
+a byte that has to be represented in the vocabulary or escaped. The
+chapter on tokenizers returns to this, because it is the single most
+underrated cost in the whole pipeline.
+
+\textbf{The mixture\idx{Mixture} is a choice, and it is yours.} The listing ends by
+sampling the same three components at three temperatures. At a
+temperature of one, the corpus is what you get if you take everything
+that exists. At a temperature of two, the small components get pulled up.
+At a temperature of one half, the large component gets pulled down until
+the corpus stops being representative of the world and starts being
+representative of one document.
+
+Nobody agrees on the right temperature, which is itself informative. It
+means that the mixture is a judgement, that the judgement is usually made
+by whoever is closest to the data, and that it is worth writing down. A
+corpus manifest --- a file saying what went in, in what proportions, and
+why --- is a document a lab can publish and a reader can check. It is also
+a document that a lab frequently does not publish.
+
+\begin{keytakeaways}
+\item A corpus is four decisions: what to include, in what proportion, in
+what order, and tokenised how. The first two are usually undocumented.
+\item The byte histogram of natural text is heavily skewed, and the skew is
+the reason a vocabulary of tens of thousands of tokens can cover a corpus
+of trillions of bytes.
+\item A non-ASCII corpus pays a bytes-per-character tax on every token\idx{Token}.
+The tax is invisible in the token count and visible in the bill.
+\item Mixture temperature is a judgement call. Write the judgement down.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{What this book does not claim about scale.} Nothing in this listing
+scales. A corpus of 184 kilobytes is three orders of magnitude below the
+smallest useful training run and seven below a frontier one. The purpose
+here is that a corpus you can read in an afternoon teaches you the same
+concepts a corpus you cannot read teaches you, because the concepts do not
+depend on the size --- they depend on your attention\idx{Attention}. The techniques that
+only work at scale, deduplication across billions of documents and mixture
+design over thousands of sources, get their own chapter in Part~II with the
+published numbers attached, and they get it because at that scale the
+arithmetic of what you can afford to do is the thing that decides what you
+do.
+\end{deeper}

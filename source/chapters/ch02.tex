@@ -1,0 +1,97 @@
+\chapter{Tensors, Shapes, and Three Operations}
+\label{ch:tensors}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, under a second. One dependency: NumPy. If you have
+never written a tensor by hand, this chapter is the one to read slowly.
+
+\end{costbox}
+
+\section{Why this chapter comes before any model does}
+
+There is a particular kind of bug that accounts for a large share of the
+time people lose in their first month with a framework. It is not a bug in
+the model. It is a bug in a shape, and the symptom is an error message
+that mentions broadcasting, or a tensor of the wrong rank, or a loss\idx{Loss} that
+is \texttt{nan} for no reason anybody can find.
+
+The cure is not memorising a shape table. The cure is being able to look at
+a tensor and say what it means. This chapter builds three of them and asks
+what each one says.
+
+\codelisting{../code/part0/ch02_tensors.py}
+
+\codeoutput{../code/expected/part0_ch02_tensors.txt}
+
+\section{One token, three representations}
+
+The listing takes a single sentence of token\idx{Token} identifiers and shows it
+three ways.
+
+As an \emph{index}, a token is an integer. That is what a tokenizer\idx{Tokeniser}
+produces and what a tensor of shape \texttt{(batch, time)} holds. The
+vocabulary size is the width of the integer range. Nothing more.
+
+As a \emph{one-hot vector}, a token is a row of a matrix with one
+non-zero entry. This is the representation that makes the first matrix
+multiplication in a transformer\idx{Transformer} a no-op, and nobody uses it for that
+reason. At a vocabulary of thirty thousand it spends thirty thousand
+numbers to say `token 47`, and at the scale of a training run that is
+the difference between a model that fits in memory and one that does not.
+
+As an \emph{embedding\idx{Embedding}}, a token is a learned vector of dimension
+\textsf{d}. The lookup table has shape \texttt{(vocab, d)} and the token is
+a row of it. This is the representation the rest of the book is about. The
+important property is not the numbers --- they are arbitrary at
+initialisation --- but the fact that the mapping is fixed: token 47 is the
+same vector everywhere it appears, and learning that vector is a large
+part of what the model does.
+
+\section{The three operations}
+
+The listing ends with the three things a transformer block is made of, and
+the naming matters more than it looks.
+
+\textbf{Mix} is a matrix multiplication: \texttt{x @ W}. It combines
+information across the feature dimension, and it is the operation that
+makes a token's representation depend on the other tokens' representations
+through the weights\idx{Weights} that are learned.
+
+\textbf{Gate} is a nonlinearity: \texttt{tanh(x)}. Without it, any number
+of stacked matrix multiplications collapses into a single matrix
+multiplication, and the model is a linear map no matter how deep it is.
+The gate is what buys depth.
+
+\textbf{Attend} is a weighted sum over the time axis, with the weights
+produced by a softmax\idx{Softmax} over similarity scores. This is the operation that
+makes the model a transformer rather than a feed-forward network: the
+representation of a position is a function of the positions around it,
+with weights the model computes for itself.
+
+Everything after this chapter is a consequence of those three operations
+and of the shapes they need.
+
+\begin{keytakeaways}
+\item A token is an integer. An embedding is that integer looked up in a
+learned table. The rest of the model is arithmetic on the looked-up rows.
+\item Padding is not optional. A batch\idx{Batch} is a rectangular tensor, and a ragged
+batch does not exist.
+\item Mix, gate, attend. A transformer block is these three with residual
+streams and normalisation around them.
+\item The nonlinearity is what makes depth worth having. Without it, depth
+is a rhetorical choice.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{On broadcasting, which will bite you.} NumPy's broadcasting rules
+let a shape of \texttt{(1, n)} interact with \texttt{(m, k)} without an
+explicit operation, and the result is usually what you wanted and
+occasionally not. The two rules that cover most of it: a dimension of size
+one is stretched to match, and a missing leading dimension is treated as
+size one. So \texttt{(3, 1)} plus \texttt{(1, 4)} is \texttt{(3, 4)}, and
+\texttt{(3,)} plus \texttt{(3, 4)} is an error rather than a broadcast,
+because the first operand cannot be stretched along the axis the second
+needs. A tensor library will tell you about the second case. Most of the
+time, the first case is where the bug lives, because it succeeds
+silently.
+\end{deeper}

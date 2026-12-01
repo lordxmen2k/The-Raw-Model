@@ -1,0 +1,92 @@
+\chapter{The Block, and the Model Made of Blocks}
+\label{ch:model}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about two seconds. PyTorch, CPU build. The model
+built here has 120,576 parameters and its forward pass takes
+milliseconds.
+\end{costbox}
+
+\section{Attention, a feed-forward network, and a stream}
+
+A transformer block is three things and a residual connection. Attention
+mixes information across positions. A feed-forward network mixes information
+across the feature axis, independently at each position. A residual
+connection carries the signal past both. And a layer normalisation sits in
+front of each sub-block, which is the \emph{pre-norm} arrangement and is
+now the default for good reasons that Chapter~IX explains.
+
+The feed-forward network is worth a moment. It is two linear layers with a
+nonlinearity between them, and the inner one is typically four times wider
+than the model. At the dimensions in this chapter, that means the block's
+parameters are dominated by the feed-forward network rather than by the
+attention, which surprises people who think of a transformer as an
+attention machine.
+
+\section{The whole model, and where its parameters go}
+
+\codelisting{../code/part1/ch07_model.py}
+
+\codeoutput{../code/expected/part1_ch07_model.txt}
+
+The parameter table is the useful part. Of the 120,576 parameters, 99,968 ---
+82.9 per cent --- are in the two blocks, and only 16,384 --- 13.6 per cent ---
+are in the token embedding. The output matrix is tied to the input
+embedding, so it is counted once. A model with a vocabulary of 256 and a
+width of 64 is mostly blocks; a model with a vocabulary of 128,000 and a
+width of 4,096 is mostly embedding, and the arithmetic of what to train
+changes completely.
+
+\section{The first loss is a diagnostic}
+
+The listing prints the loss on a random batch before any training, and it
+prints the uniform loss beside it: 5.5481 against 5.5452, which is
+$\log 256$.
+
+A model that has learned nothing must assign every token the same
+probability, so its loss must be $\log V$ and its perplexity must be
+$V$. Anything else means the initialisation is wrong. This is not a
+theoretical nicety: a model whose output logits are scaled badly can start
+at a loss of forty, and it will spend the first hundred steps undoing a
+mistake that training did not cause.
+
+So the first loss is a diagnostic, and it should be the first number you
+look at. If it is not near $\log V$, find out why before you start
+training, because the run will otherwise be a slow, expensive way of
+discovering the same thing.
+
+\section{The residual stream}
+
+The listing ends by measuring the norm of the residual stream at three
+points: 0.2217 after the embedding, 0.2637 after attention, and 0.2812
+after the feed-forward network.
+
+The stream grows. It is not replaced by each sub-block; each one adds a
+correction to a value that is already there. That is what makes depth
+possible. A hundred blocks can add a hundred small corrections without
+any one of them having to carry the whole signal, and the scaling of the
+initialisation is what keeps the stream from exploding as they accumulate.
+
+\begin{keytakeaways}
+\item A block is attention, a feed-forward network, two residual
+connections and two normalisations. That is the whole of it.
+\item With tied weights and a small vocabulary, the embedding is a modest
+share of the parameters. With a large vocabulary it dominates, and the
+economics change.
+\item The first loss should be $\log V$. If it is not, the initialisation
+is wrong, and training will waste steps undoing it.
+\item The residual stream grows rather than being replaced. That is what
+makes depth work.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{On weight tying.} Tying the output matrix to the input embedding
+saves the entire output layer --- 16,384 parameters in this model --- and
+it is close to free in quality. It is also a constraint worth being aware
+of: the same vector has to serve as "this token's identity" when it is
+read in and as "every token's weight against this hidden state" when it
+is read out. For a large vocabulary that constraint is more costly, and
+some models untie the two for that reason. The listing ties them, and
+counts the tied weight once, which is why the parameter total is 120,576
+and not 136,960.
+\end{deeper}

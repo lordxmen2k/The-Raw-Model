@@ -1,0 +1,91 @@
+\chapter{Tokens: Byte Pairs from First Principles}
+\label{ch:tokenizer}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about eight seconds. Pure Python. The corpus is
+184 kilobytes, so the tokenizer\idx{Tokeniser} trains on the whole of it in the time it
+takes to read this paragraph.
+
+\end{costbox}
+
+\section{A tokenizer is a compression algorithm with a lookup table}
+
+Start with the 256 possible bytes. Your text is a sequence of them. Count
+adjacent pairs. Merge the most frequent pair into a new token\idx{Token}. Repeat until
+the vocabulary is the size you wanted. That is byte-pair\idx{Byte-pair encoding} encoding, and it
+is the whole idea.
+
+The reason the byte level is the right starting point is that it is
+complete: every possible string of bytes can be represented, so the
+tokenizer never has to fail. Everything after that is about spending the
+vocabulary well.
+
+\codelisting{../code/part0/ch04_tokenizer.py}
+
+\codeoutput{../code/expected/part0_ch04_tokenizer.txt}
+
+\section{What the round trip proves and what it does not}
+
+The round trip is exact: four hundred characters in, two hundred and
+seventy-eight tokens, four hundred characters out, byte for byte. This is
+not a nicety. A tokenizer that cannot decode what it encodes is a
+production incident waiting for a customer to find, and the failure is
+silent, because the model still produces plausible text.
+
+What the round trip does not prove is that the tokens are useful. The
+listing's first twelve tokens are single characters --- \texttt{[er]},
+\texttt{[l]}, \texttt{[u]}, \texttt{[n]}, \texttt{[e]}, \texttt{[']},
+\texttt{[s]}, \texttt{[(break)]}, \texttt{[f]}, \texttt{[u]}, \texttt{[l]},
+\texttt{[l]} --- and read together they spell the tail of a word, a
+possessive and a line break. That is exactly what a frequency-based merge
+produces when the vocabulary is tiny: the algorithm has found the common
+pairs and has no budget left for anything that carries meaning. That is the
+honest state of a 300-token vocabulary trained on 152 kilobytes. It is fine
+for teaching the mechanism and it is hopeless as a tokenizer, and the
+listing says both.
+
+\section{The measurement at the end is the one that matters}
+
+The final table applies one vocabulary to three documents: the prose it
+was trained on, the treaties, and the code. The prose costs 0.667 tokens
+per byte. The treaties cost 0.702. Those are close, and that is a
+surprise worth pausing on, because the treaties are legal English and the
+prose is ordinary English and one might expect a bigger gap.
+
+The third row is the one that makes the point, and it is not a subtle
+difference. The same vocabulary that costs 0.667 tokens per byte on the
+prose it was trained on costs 0.834 on the code: 	extbf{a quarter more
+tokens for the same bytes.} The most common bigrams in prose are not the
+most common bigrams in code, the vocabulary is the same size either way,
+and the difference is paid on every single token of every document the
+model is asked to read.
+
+\begin{keytakeaways}
+\item Byte-pair encoding is: count adjacent pairs, merge the most frequent,
+repeat. The byte level is the starting point because it is complete.
+\item The round trip is a correctness property and must be tested. It says
+nothing about whether the tokens are useful.
+\item One vocabulary, many documents, many costs. A tokenizer trained on
+English prose carries code and law at their own rates, and the mixture\idx{Mixture}
+you train on is the mixture you pay for.
+\item Fertility --- tokens per byte --- is the number to report. It is not
+in any benchmark, and it is the number that decides your bill.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{The arithmetic nobody publishes.} Suppose a training run consumes
+fourteen trillion tokens. At 0.667 tokens per byte, that is about twenty-one
+terabytes of text. At 1.2 tokens per byte --- roughly what a vocabulary
+trained on English prose costs on code, or on any language it was not
+trained on --- the same token budget buys about eleven and a half
+terabytes. The token count is identical. The corpus is nearly half the
+size. Everything downstream --- the data pipeline, the storage, the
+deduplication pass, the calendar time of the data work, which is the
+largest single component of a pretraining project's schedule --- scales
+with the corpus, not with the tokens.
+
+This is the mechanism behind the finding that a vocabulary trained on one
+language carries a measurable tax on another. It is not a curiosity about
+multilinguality. It is a multiplier on the size of the corpus you can
+afford, and the corpus is what the model learns from.
+\end{deeper}

@@ -1,0 +1,82 @@
+\chapter{The Loss, the Perplexity, and What a Model Claims}
+\label{ch:loss}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, under a second. NumPy only.
+
+\end{costbox}
+
+\section{One formula}
+
+Everything a language model is scored by is one formula. Write it down
+once and every number in the field becomes interpretable.
+
+\begin{equation*}
+p_i = \frac{e^{z_i}}{\sum_j e^{z_j}}, \qquad
+\mathcal{L} = -\log p_{\mathrm{target}}, \qquad
+\mathrm{ppl} = e^{\mathcal{L}}
+\end{equation*}
+
+The logits come out of the model. The softmax\idx{Softmax} turns them into a
+distribution over the vocabulary. The loss\idx{Loss} is the negative log
+probability of the token\idx{Token} that actually appeared. The perplexity\idx{Perplexity} is the loss
+exponentiated.
+
+\codelisting{../code/part0/ch05_loss.py}
+
+\codeoutput{../code/expected/part0_ch05_loss.txt}
+
+\section{Perplexity is a count of effective choices}
+
+The table in the listing is the one to keep. A model that knows nothing at
+all about a vocabulary of size \texttt{V} assigns every token probability
+\texttt{1/V}, so its loss is \texttt{log(V)} and its perplexity is exactly
+\texttt{V}. A model with a vocabulary of a hundred and twenty-eight
+thousand that knows nothing has a perplexity of a hundred and
+twenty-eight thousand: it is as uncertain as a hundred and twenty-eight
+thousand-way guess.
+
+So perplexity is not a measure of quality. It is a measure of how many
+choices the model actually had, and reducing it means removing choices.
+Every point of loss you buy removes a factor of \texttt{e} from the
+effective number of choices the model was making. That is the whole
+interpretation, and it is worth holding on to when a benchmark reports a
+perplexity improvement of 0.4 and a press release calls it a breakthrough.
+
+\section{What the loss does not tell you}
+
+The listing computes two losses that are close together and mean very
+different things: a model that is confidently wrong, and a model that is
+perfectly uncertain. Both score badly in different ways. A loss number
+does not distinguish them, and neither does a training curve.
+
+The last section makes the same point in the form that actually bites in
+practice. Averaging a loss over a long sequence is the mean of the losses
+at each position. It is not the loss of the average distribution.
+Averaging inside the softmax instead of outside it produces a number that
+looks reasonable, trains to a plausible curve, and is wrong --- and it is one
+of the most common bugs in fine-tuning code, because it is a one-character
+change from the correct version.
+
+\begin{keytakeaways}
+\item Loss and perplexity are the same information. Perplexity is the
+number of effective choices the model had.
+\item A model's perplexity is bounded below by what it knows, not by its
+vocabulary. The vocabulary only sets the starting point.
+\item A loss number does not distinguish confidently wrong from uncertain.
+Do not read a curve and conclude the model is good.
+\item The mean over positions is the mean of the losses, not the loss of
+the mean. Getting this wrong is easy and silent.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{On the shift in the softmax.} The listing subtracts the maximum
+logit before exponentiating. This changes nothing mathematically --- the
+term cancels in the ratio --- and it is the difference between a working
+softmax and an overflow. With a vocabulary of a hundred and twenty-eight
+thousand and logits of order ten, \texttt{exp(10)} is fine; with logits of
+order a thousand it is not, and you get \texttt{inf} and then \texttt{nan}.
+The nan appears three layers away, in a loss you were not looking at, and
+the fix is one line. Every numerical recipe in every framework has a line
+like this in it, and the line is always load-bearing.
+\end{deeper}

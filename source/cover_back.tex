@@ -1,0 +1,77 @@
+% =====================================================================
+%  Back cover — The Raw Model
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\definecolor{ground}{HTML}{0C1016}
+
+\input{identity.tex}
+\definecolor{ink}{HTML}{E6EBEF}
+\definecolor{inkdim}{HTML}{8B9BA7}
+\definecolor{accent}{HTML}{E0A458}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_back_art.png}};
+
+  \node[anchor=south west,inner sep=0,text=accent,text width=4.55in,align=left] at ([xshift=0.62in,yshift=2.86in]current page.south west)
+    {\fontsize{7.2}{8.6}\selectfont\sffamily
+     \addfontfeatures{LetterSpace=20}\MakeUppercase{Every listing in this book ran}};
+
+  \node[anchor=south west,inner sep=0,text=ink,text width=4.62in,align=left] at ([xshift=0.62in,yshift=1.02in]current page.south west)
+    {\fontsize{9.2}{12.8}\selectfont\sffamily
+     A language model is not a mystery and it is not a black box. It is
+     bytes, a vocabulary, a tensor, a loss function, an optimiser and a
+     loop --- and every one of those can be written down, run on a
+     laptop, and broken deliberately until it works.\par
+     \vspace{5pt}
+     This handbook builds one model in public, from a raw corpus to an
+     endpoint, and it costs the reader nothing to check: the listing in
+     the book is the file that ran, the build re-executes it, and the
+     build fails if the output moves.\par
+     \vspace{5pt}
+     Three tracks on one spine --- a laptop, a workstation, a cluster ---
+     every chapter labelled with what it costs in time and money, and the
+     frontier techniques placed where they belong: not in the marketing
+     chapter, but in the chapter that says what they are for and what
+     they cost to run.};
+
+  \fill[accent] ([xshift=0.62in,yshift=0.74in]current page.south west)
+         rectangle ([xshift=1.20in,yshift=0.755in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=0.36in]current page.south west)
+    {\fontsize{10.2}{12.2}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+
+  \node[anchor=south east,inner sep=0,text=inkdim,text width=2.0in,align=right] at ([xshift=-0.62in,yshift=0.36in]current page.south east)
+    {\fontsize{7.4}{10.2}\selectfont\sffamily
+     \bookImprint\\
+     \bookEdition\\
+     DOI \bookDOI};
+\end{tikzpicture}
+\null
+\end{document}

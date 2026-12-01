@@ -1,0 +1,34 @@
+\documentclass[11pt,twoside,openany]{book}
+
+\input{preamble}
+
+\newcommand{\fullbleed}[1]{%
+  \AddToShipoutPictureBG*{%
+    \AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{#1}}}%
+}
+
+\begin{document}
+
+% ---- COVER: page 1, full bleed -------------------------------------------
+\setcounter{page}{1}
+\fullbleed{../figures/cover_front.pdf}
+\thispagestyle{empty}
+\null
+\newpage
+
+% ---- Front matter, roman numerals ----------------------------------------
+\pagestyle{plain}
+\pagenumbering{roman}
+\setcounter{page}{1}
+\input{frontmatter}
+\input{body}
+\input{backmatter}
+
+% ---- BACK COVER: final page, full bleed ----------------------------------
+\clearpage
+\fullbleed{../figures/cover_back.pdf}
+\thispagestyle{empty}
+\null
+\ClearShipoutPictureBG
+
+\end{document}
