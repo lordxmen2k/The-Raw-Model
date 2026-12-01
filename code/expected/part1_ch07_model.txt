@@ -1,0 +1,51 @@
+THE MODEL
+====================================================================
+  vocabulary            256
+  model width           64
+  heads                 4
+  blocks                2
+  context               64
+  feed-forward width    256
+  parameters            120,576
+
+WHERE THE PARAMETERS GO
+====================================================================
+  blocks (all)           99,968   82.9%
+  tok.weight             16,384   13.6%
+  pos.weight              4,096    3.4%
+  ln_f.weight                64    0.1%
+  ln_f.bias                  64    0.1%
+
+  the embedding and the output matrix are tied, so the
+  embedding is counted once. With a vocabulary this small the
+  lookup table is a large share of the model, and the rest is
+  the blocks that do the work.
+
+A FORWARD PASS
+====================================================================
+  input                 (2, 16)
+  logits                (2, 16, 256)
+  loss                  5.5481
+  uniform loss          5.5452   (= log 256)
+
+  a correctly initialised model starts at the uniform loss,
+  because it has no information to distribute yet. If the first
+  loss is far above log(vocabulary), the initialisation is
+  wrong, and the model will waste its first hundred steps
+  undoing a mistake that training did not cause.
+
+  the loss is over positions 0..14 predicting positions 1..15:
+  30 predictions from 32 positions, and the last position of
+  each row is dropped because there is nothing after it.
+
+THE RESIDUAL STREAM
+====================================================================
+  norm of the stream  after the embedding    0.2217
+  norm of the stream  after attention        0.2637
+  norm of the stream  after the feed-forward 0.2812
+
+  the stream grows rather than being replaced. That is what
+  makes depth possible: a block adds a correction to a value
+  that is already there, and a hundred blocks can add a
+  hundred small corrections without any one of them having to
+  carry the whole signal.

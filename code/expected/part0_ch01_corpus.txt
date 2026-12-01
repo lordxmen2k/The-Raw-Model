@@ -1,0 +1,45 @@
+THE THREE DOCUMENTS
+====================================================================
+  plain     151818 bytes     151818 chars    24740 words    3393 lines
+           1.00 bytes/char   5.06 chars/word       0 non-ASCII chars
+  law         7838 bytes       7838 chars      970 words     173 lines
+           1.00 bytes/char   5.74 chars/word       0 non-ASCII chars
+  code       24411 bytes      24405 chars     3188 words     753 lines
+           1.00 bytes/char   5.48 chars/word       3 non-ASCII chars
+
+THE BYTE HISTOGRAM IS NOT UNIFORM
+====================================================================
+  94 distinct byte values occur
+    ' '           31413  17.07%
+    'e'           16534   8.98%
+    't'           14165   7.70%
+    'a'           11464   6.23%
+    'n'           10451   5.68%
+    'i'           10175   5.53%
+    'o'            9952   5.41%
+    's'            9063   4.92%
+  the most common byte covers 17.07% of the corpus
+
+THE MIXTURE IS A CHOICE
+====================================================================
+  a corpus sampled in proportion to size would be:
+    plain   82.5%
+    law      4.3%
+    code    13.3%
+
+  the same components, sampled at three temperatures:
+  temperature 0.5
+      plain   97.2%
+      law      0.3%
+      code     2.5%
+  temperature 1.0
+      plain   82.5%
+      law      4.3%
+      code    13.3%
+  temperature 2.0
+      plain   61.4%
+      law     14.0%
+      code    24.6%
+
+  A tokenizer trained on this mixture is judged on the mixture.
+  Change the mixture and you change the model. This is the point

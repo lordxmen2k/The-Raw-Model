@@ -1,0 +1,753 @@
+"""Listing 1.1 — what a corpus is before it is a corpus.
+
+Run from code/:  python3 part0/ch01_corpus.py
+
+Every corpus is a decision about what to leave out. This listing takes the
+three documents the book ships, measures them, and then shows what happens
+to the mixture when the sampling policy changes.
+"""
+import collections
+import pathlib
+import unicodedata
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
+DOCS = [("plain", "plain.txt"), ("law", "law.txt"), ("code", "code.txt")]
+
+
+def read(name):
+    p = DATA / name
+    if not p.exists():
+        return None
+    return p.read_text(encoding="utf-8")
+
+
+def stats(text):
+    b = text.encode("utf-8")
+    words = text.split()
+    lines = text.splitlines()
+    multibyte = sum(1 for ch in text if ord(ch) > 127)
+    return {
+        "bytes": len(b),
+        "chars": len(text),
+        "words": len(words),
+        "lines": len(lines),
+        "multibyte_chars": multibyte,
+        "bytes_per_char": len(b) / max(1, len(text)),
+        "mean_word_len": sum(len(w) for w in words) / max(1, len(words)),
+    }
+
+
+def show(name, s):
+    print("  %-6s %9d bytes  %9d chars  %7d words  %6d lines"
+          % (name, s["bytes"], s["chars"], s["words"], s["lines"]))
+    print("         %6.2f bytes/char  %5.2f chars/word  %6d non-ASCII chars"
+          % (s["bytes_per_char"], s["mean_word_len"], s["multibyte_chars"]))
+
+
+def mixture(texts, weights, temperature):
+    """Sample from the components with temperature-scaled probabilities.
+
+    temperature -> 0 concentrates on one component; temperature -> 1 keeps
+    the stated weights; large temperature flattens toward uniform.
+    """
+    import math
+    ws = [w ** (1.0 / temperature) for w in weights]
+    total = sum(ws)
+    return [w / total for w in ws]
+
+
+def main():
+    print("THE THREE DOCUMENTS")
+    print("=" * 68)
+    loaded = {}
+    for name, fn in DOCS:
+        t = read(fn)
+        if t is None:
+            print("  %-6s (not present yet)" % name)
+            continue
+        loaded[name] = t
+        show(name, stats(t))
+
+    if not loaded:
+        print()
+        print("  No corpus present. Run: python3 build/make_corpus.py")
+        return
+
+    print()
+    print("THE BYTE HISTOGRAM IS NOT UNIFORM")
+    print("=" * 68)
+    counts = collections.Counter()
+    for t in loaded.values():
+        counts.update(t.encode("utf-8"))
+    total = sum(counts.values())
+    print("  %d distinct byte values occur" % len(counts))
+    top = counts.most_common(8)
+    for byteval, n in top:
+        ch = chr(byteval)
+        label = repr(ch) if 32 <= byteval < 127 else "non-ASCII"
+        print("    %-10s %8d  %5.2f%%" % (label, n, 100.0 * n / total))
+    print("  the most common byte covers %.2f%% of the corpus"
+          % (100.0 * top[0][1] / total))
+
+    print()
+    print("THE MIXTURE IS A CHOICE")
+    print("=" * 68)
+    names = [n for n, _ in DOCS if n in loaded]
+    sizes = [len(loaded[n].encode("utf-8")) for n in names]
+    raw = [s / sum(sizes) for s in sizes]
+    print("  a corpus sampled in proportion to size would be:")
+    for n, r in zip(names, raw):
+        print("    %-6s %5.1f%%" % (n, 100 * r))
+    print()
+    print("  the same components, sampled at three temperatures:")
+    for temp in (0.5, 1.0, 2.0):
+        ps = mixture([1.0] * len(names), raw, temp)
+        label = "  temperature %.1f" % temp
+        print(label)
+        for n, p in zip(names, ps):
+            print("      %-6s %5.1f%%" % (n, 100 * p))
+
+    print()
+    print("  A tokenizer trained on this mixture is judged on the mixture.")
+    print("  Change the mixture and you change the model. This is the point")
+
+
+if __name__ == "__main__":
+    main()
+
+
+"""Listing 2.1 — tensors, shapes, and the three operations.
+
+Run from code/:  python3 part0/ch02_tensors.py
+
+A transformer is not complicated. It is a small number of operations
+repeated many times, and every bug in a training stack is a shape bug or a
+dtype bug wearing a costume. This listing builds the vocabulary-to-embedding
+step by hand so that the shapes are visible.
+"""
+import numpy as np
+
+np.set_printoptions(precision=3, suppress=True, linewidth=100)
+
+VOCAB = 11
+BATCH = 2
+T = 4
+D = 3
+
+
+def one_hot(ids, vocab):
+    out = np.zeros((len(ids), vocab), dtype=np.float64)
+    for r, i in enumerate(ids):
+        out[r, i] = 1.0
+    return out
+
+
+def embed(ids, vocab, dim, seed=0):
+    """A lookup table. The weight matrix is (vocab, dim); a token is a row."""
+    rng = np.random.default_rng(seed)
+    table = rng.normal(0.0, 1.0, size=(vocab, dim))
+    return table[ids]
+
+
+def main():
+    print("ONE TOKEN IS AN INDEX")
+    print("=" * 68)
+    ids = [[1, 4, 7, 2], [3, 3, 9, 10]]
+    for row in ids:
+        print("    %s" % row)
+    print("  the vocabulary has %d tokens, so every token is an int in [0, %d]"
+          % (VOCAB, VOCAB - 1))
+
+    print()
+    print("ONE TOKEN AS A ONE-HOT VECTOR")
+    print("=" * 68)
+    oh = one_hot(ids[0], VOCAB)
+    print("    shape %s" % (oh.shape,))
+    print(oh)
+    print("  %d numbers to carry one symbol. This is why nobody does it."
+          % VOCAB)
+
+    print()
+    print("ONE TOKEN AS AN EMBEDDING")
+    print("=" * 68)
+    e = embed(np.array(ids[0]), VOCAB, D)
+    print("    shape %s" % (e.shape,))
+    print(e)
+    print("  %d numbers to carry one symbol, and they can be learned."
+          % D)
+    print("  the same token always gets the same vector: that is the lookup.")
+
+    print()
+    print("A BATCH IS A STACK OF THOSE")
+    print("=" * 68)
+    e_all = embed(np.array(ids), VOCAB, D)
+    print("    shape %s   (batch, time, dim)" % (e_all.shape,))
+    print("  note that the middle axis is time, and every row is padded")
+    print("  to the same length. Padding is not optional; ragged batches")
+    print("  do not exist in a tensor.")
+
+    print()
+    print("THE THREE THINGS A TRANSFORMER DOES")
+    print("=" * 68)
+    # 1. mix: a matrix multiply
+    W = np.arange(1, 4 * 4 + 1, dtype=np.float64).reshape(4, 4) / 10.0
+    x = np.arange(1, 4 + 1, dtype=np.float64)
+    print("  1. mix      (x @ W)        %s -> %s" % (x.shape, (x @ W).shape))
+    print("     ", x @ W)
+
+    # 2. gate: a nonlinearity
+    g = np.tanh(x)
+    print("  2. gate     (tanh(x))      %s -> %s" % (x.shape, g.shape))
+    print("     ", g)
+
+    # 3. attend: a weighted sum over the time axis
+    scores = np.array([0.1, 0.9, 0.2, 0.3])
+    ex = np.exp(scores - scores.max())
+    att = ex / ex.sum()
+    print("  3. attend  (softmax over time)")
+    print("      scores  ", scores)
+    print("      weights ", np.round(att, 3), " sum =", round(att.sum(), 12))
+    print("      value   ", np.round(att @ np.arange(4.0), 3))
+
+    print()
+    print("  A transformer block is these three, with residual streams")
+    print("  and normalisation wrapped around them. Everything else in")
+    print("  this book is a consequence of the shape.")
+
+
+if __name__ == "__main__":
+    main()
+
+
+"""Listing 3.1 — an automatic differentiation engine, written by hand.
+
+Run from code/:  python3 part0/ch03_autodiff.py
+
+No PyTorch here. Every gradient in this listing is produced by a closure
+that was written by the person who wrote the forward pass. The engine is
+about a hundred lines, and it is the same design PyTorch, JAX and
+micrograd all use: a tape of operations, and a backward pass that walks it
+in reverse calling each operation's own derivative rule.
+
+The point of building it is not that you will use this in production. The
+point is that afterwards, when a gradient is wrong, you know which of the
+three places it can be wrong: the forward pass, the derivative rule, or the
+order of the backward pass.
+"""
+import math
+import random
+
+
+class Value:
+    """A number that remembers how it was made."""
+
+    __slots__ = ("data", "grad", "_backward", "_prev", "_op")
+
+    def __init__(self, data, _children=(), _op=""):
+        self.data = float(data)
+        self.grad = 0.0
+        self._backward = lambda: None
+        self._prev = set(_children)
+        self._op = _op
+
+    def __repr__(self):
+        return "Value(%.6f, grad=%.6f)" % (self.data, self.grad)
+
+    # ---- helpers ---------------------------------------------------------
+    def __add__(self, other):
+        other = other if isinstance(other, Value) else Value(other)
+        out = Value(self.data + other.data, (self, other), "+")
+
+        def _backward():
+            self.grad += out.grad
+            other.grad += out.grad
+
+        out._backward = _backward
+        return out
+
+    def __mul__(self, other):
+        other = other if isinstance(other, Value) else Value(other)
+        out = Value(self.data * other.data, (self, other), "*")
+
+        def _backward():
+            self.grad += out.grad * other.data
+            other.grad += out.grad * self.data
+
+        out._backward = _backward
+        return out
+
+    def __pow__(self, power):
+        out = Value(self.data ** power, (self,), "**%s" % power)
+
+        def _backward():
+            self.grad += out.grad * power * (self.data ** (power - 1))
+
+        out._backward = _backward
+        return out
+
+    def __radd__(self, other):
+        """0 + value, so that the builtin sum() works on a list of them."""
+        return self + other
+
+    def __neg__(self):
+        return self * -1.0
+
+    def __sub__(self, other):
+        return self + (-other)
+
+    def __rsub__(self, other):
+        return (-self) + other
+
+    def __truediv__(self, other):
+        return self * (other ** -1)
+
+    def __rtruediv__(self, other):
+        """other / self, where other arrives first. "1 / v" needs this."""
+        return Value(other) * (self ** -1)
+
+    def exp(self):
+        out = Value(math.exp(self.data), (self,), "exp")
+
+        def _backward():
+            self.grad += out.grad * out.data
+
+        out._backward = _backward
+        return out
+
+    def log(self):
+        out = Value(math.log(self.data), (self,), "log")
+
+        def _backward():
+            self.grad += out.grad / self.data
+
+        out._backward = _backward
+        return out
+
+    def tanh(self):
+        t = math.tanh(self.data)
+        out = Value(t, (self,), "tanh")
+
+        def _backward():
+            self.grad += out.grad * (1 - t * t)
+
+        out._backward = _backward
+        return out
+
+    def sum(self):
+        out = Value(self.data, (self,), "sum")
+
+        def _backward():
+            self.grad += out.grad
+
+        out._backward = _backward
+        return out
+
+    # ---- the backward pass ------------------------------------------------
+    def backward(self):
+        """Walk the tape in reverse topological order."""
+        topo, seen = [], set()
+
+        def build(v):
+            if v in seen:
+                return
+            seen.add(v)
+            for c in v._prev:
+                build(c)
+            topo.append(v)
+
+        build(self)
+        self.grad = 1.0
+        for v in reversed(topo):
+            v._backward()
+
+
+def gradient_check(fn, x, eps=1e-6):
+    """Compare the analytic gradient with a finite difference."""
+    x.grad = 0.0
+    out = fn(x)
+    out.backward()
+    analytic = x.grad
+    numeric = (fn(x + eps).data - fn(x - eps).data) / (2 * eps)
+    return analytic, numeric
+
+
+# ---------------------------------------------------------------------------
+# A tiny multilayer perceptron on the same engine.
+# ---------------------------------------------------------------------------
+class Neuron:
+    def __init__(self, nin, rng):
+        self.w = [Value(rng.uniform(-1, 1), ()) for _ in range(nin)]
+        self.b = Value(0.0, ())
+
+    def __call__(self, x):
+        total = self.b
+        for wi, xi in zip(self.w, x):
+            total = total + wi * xi
+        return total.tanh()
+
+
+class Layer:
+    def __init__(self, nin, nout, rng):
+        self.neurons = [Neuron(nin, rng) for _ in range(nout)]
+
+    def __call__(self, x):
+        return [n(x) for n in self.neurons]
+
+
+class MLP:
+    def __init__(self, nin, layers, rng):
+        self.layers = [Layer(nin, layers[0], rng)]
+        for a, b in zip(layers, layers[1:]):
+            self.layers.append(Layer(a, b, rng))
+
+    def __call__(self, x):
+        for layer in self.layers:
+            x = layer(x)
+        return x
+
+    def parameters(self):
+        for layer in self.layers:
+            for neuron in layer.neurons:
+                yield from neuron.w
+                yield neuron.b
+
+
+def main():
+    print("A TAPE OF OPERATIONS")
+    print("=" * 68)
+    a = Value(0.7)
+    b = Value(1.3)
+    c = a * b
+    print("  c = a * b  ->  %s   op=%s" % (c, c._op))
+    d = c + a
+    e = d.tanh()
+    print("  e = tanh(d)->  %s   op=%s" % (e, e._op))
+    e.backward()
+    print("  after backward: da=%.6f  db=%.6f" % (a.grad, b.grad))
+    print("  check: d/da of tanh(a*b+a) = (1-t^2)*(b+1) = %.6f"
+          % ((1 - e.data ** 2) * (b.data + 1)))
+    print()
+    print("  note the saturation: tanh'(x) is (1 - tanh(x)^2), and tanh(16)")
+    print("  is 1.0 to float precision, so the gradient is 0. A saturating")
+    print("  activation in a deep network kills the signal. This is the")
+    print("  reason the first published transformer used ReLU and why")
+    print("  LayerNorm was needed before pre-norm blocks worked at all.")
+
+    print()
+    print("THE GRADIENT CHECK IS THE POINT")
+    print("=" * 68)
+    x = Value(1.7)
+    for name, fn in [
+        ("x*x", lambda v: v * v),
+        ("exp(x)", lambda v: v.exp()),
+        ("log(x)", lambda v: v.log()),
+        ("tanh(x)", lambda v: v.tanh()),
+        ("x*x*x + 1/x", lambda v: v * v * v + 1 / v),
+    ]:
+        an, num = gradient_check(fn, x)
+        rel = abs(an - num) / max(1e-9, abs(num))
+        print("  %-12s analytic %+.8f   numeric %+.8f   rel err %.2e"
+              % (name, an, num, rel))
+
+    print()
+    print("TRAINING A NEURON ON THE ENGINE")
+    print("=" * 68)
+    rng = random.Random(42)
+
+    # Four points; learn the target y = sum of inputs. The targets are
+    # kept inside (-1, 1) because tanh cannot leave that range, and a toy
+    # task the network cannot represent teaches the wrong lesson.
+    inputs = [[0.4, 0.6], [0.6, -0.2], [0.2, 0.2], [0.8, 0.1]]
+    targets = [1.0, 0.4, 0.4, 0.9]
+
+    model = MLP(2, [4, 1], rng)
+    params = list(model.parameters())
+    print("  parameters: %d" % len(params))
+
+    def loss():
+        preds = [model([Value(v) for v in x])[0] for x in inputs]
+        errs = [(p - Value(t)) ** 2 for p, t in zip(preds, targets)]
+        return sum(e.sum() for e in errs) / len(errs)
+
+    print("  step   loss        (target mean squared error)")
+    for step in range(301):
+        l = loss()
+        if step % 50 == 0:
+            print("  %4d   %.6f" % (step, l.data))
+        l.backward()
+        for p in params:
+            p.data -= 0.05 * p.grad
+            p.grad = 0.0
+
+    print()
+    print("  A framework does exactly this. The difference is that a")
+    print("  framework multiplies matrices, calls BLAS, and runs on a GPU.")
+
+    print()
+    print("WHAT THE ENGINE DOES NOT DO")
+    print("=" * 68)
+    print("  It does not do matrix multiplication, so it does not call")
+    print("  BLAS, so it does not use a GPU. That is the whole difference")
+    print("  between this and a framework, and it is a difference in speed")
+    print("  large enough to matter and small enough to be measured.")
+    print("  Everything else -- the tape, the closure per operation, the")
+    print("  reverse topological order -- is the same design.")
+
+
+if __name__ == "__main__":
+    main()
+
+
+"""Listing 4.1 - byte-pair encoding, from first principles.
+
+Run from code/:  python3 part0/ch04_tokenizer.py
+
+A byte-pair encoder is a compression algorithm that happens to be usable as
+a tokenizer. You start with the 256 possible bytes, count adjacent pairs,
+merge the most frequent pair, and repeat until the vocabulary is the size
+you wanted. Everything else about it is bookkeeping.
+
+The payoff is at the end of this listing: the same vocabulary, applied to
+three different documents, costs a different number of tokens in each. That
+difference is what a corpus mixture is really buying you, and it is the
+reason a tokenizer trained on English prose can be quietly expensive on
+code.
+"""
+import collections
+import pathlib
+import sys
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
+
+
+class BytePairEncoder:
+    """Byte-level BPE. The vocabulary always starts as the 256 bytes."""
+
+    def __init__(self, vocab_size=300):
+        if vocab_size < 256:
+            raise ValueError("a byte-level vocabulary cannot be smaller than 256")
+        self.vocab_size = vocab_size
+        self.merges = []          # list of (left_id, right_id) -> new_id
+        self.inv = {i: bytes([i]) for i in range(256)}
+        self._table = None
+
+    # ---- training ---------------------------------------------------------
+    def _symbols(self, ids):
+        return tuple(ids)
+
+    def train(self, text, verbose=False):
+        ids = list(text.encode("utf-8"))
+        n_merges = self.vocab_size - 256
+        for step in range(n_merges):
+            pairs = collections.Counter(
+                zip(self._symbols(ids)[:-1], self._symbols(ids)[1:]))
+            if not pairs:
+                break
+            (a, b), count = pairs.most_common(1)[0]
+            new_id = 256 + len(self.merges)
+            self.merges.append((a, b))
+            self.inv[new_id] = self.inv[a] + self.inv[b]
+
+            # rewrite the sequence
+            out, i = [], 0
+            syms = list(self._symbols(ids))
+            while i < len(syms):
+                if i < len(syms) - 1 and syms[i] == a and syms[i + 1] == b:
+                    out.append(new_id)
+                    i += 2
+                else:
+                    out.append(syms[i])
+                    i += 1
+            ids = out
+            if verbose and step % 50 == 0:
+                print("    merge %3d: %r + %r -> %r  (%d occurrences)"
+                      % (step, self.inv[a], self.inv[b], self.inv[new_id], count))
+        self._cache = {}
+        return self
+
+    # ---- encoding ---------------------------------------------------------
+    def _encode_symbols(self, ids):
+        out = list(ids)
+        for a, b, new_id in self._merge_table():
+            merged = []
+            i = 0
+            while i < len(out):
+                if i < len(out) - 1 and out[i] == a and out[i + 1] == b:
+                    merged.append(new_id)
+                    i += 2
+                else:
+                    merged.append(out[i])
+                    i += 1
+            out = merged
+        return out
+
+    def _merge_table(self):
+        """(left, right, new_id) for each merge, in order."""
+        if getattr(self, "_table", None) is None:
+            self._table = [(a, b, 256 + i)
+                           for i, (a, b) in enumerate(self.merges)]
+        return self._table
+
+    def encode(self, text):
+        return self._encode_symbols(list(text.encode("utf-8")))
+
+    def decode(self, ids):
+        return b"".join(self.inv[i] for i in ids).decode("utf-8", "replace")
+
+    # ---- the measurement that matters -------------------------------------
+    def fertility(self, text):
+        """Tokens per byte. Lower is better for this document."""
+        raw = len(text.encode("utf-8"))
+        n = len(self.encode(text))
+        return (n / raw if raw else 0.0), n, raw
+
+
+def main():
+    plain = DATA / "plain.txt"
+    law = DATA / "law.txt"
+    code = DATA / "code.txt"
+
+    if not plain.exists():
+        print("  corpus not built. Run: python3 build/make_corpus.py")
+        return
+
+    corpus = plain.read_text(encoding="utf-8")
+    print("TRAINING THE ENCODER")
+    print("=" * 68)
+    print("  corpus: %d bytes of English prose" % len(corpus.encode("utf-8")))
+    bpe = BytePairEncoder(vocab_size=300)
+    bpe.train(corpus, verbose=True)
+    print("  vocabulary: %d tokens (%d merges over the 256 bytes)"
+          % (256 + len(bpe.merges), len(bpe.merges)))
+
+    print()
+    print("ROUND TRIP")
+    print("=" * 68)
+    sample = corpus[5000:5400]
+    ids = bpe.encode(sample)
+    back = bpe.decode(ids)
+    print("  %d characters -> %d tokens -> %d characters" % (len(sample), len(ids), len(back)))
+    print("  identical: %s" % (back == sample))
+    print("  the first few tokens, decoded back to text:")
+    print("    %r" % "".join(bpe.inv[i].decode("utf-8", "replace") for i in ids[:12]))
+
+    print()
+    print("THE SAME VOCABULARY, THREE DOCUMENTS")
+    print("=" * 68)
+    print("  %-8s %10s %10s %10s" % ("document", "bytes", "tokens", "tokens/byte"))
+    rows = [("plain", plain), ("law", law), ("code", code)]
+    for name, path in rows:
+        if not path.exists():
+            print("  %-8s (not present yet)" % name)
+            continue
+        text = path.read_text(encoding="utf-8")
+        f, n, raw = bpe.fertility(text)
+        print("  %-8s %10d %10d %10.4f" % (name, raw, n, f))
+    print()
+    print("  The encoder was trained on one of these. The others are")
+    print("  what the mixture has to pay for.")
+
+
+if __name__ == "__main__":
+    main()
+
+
+"""Listing 5.1 - cross-entropy, perplexity, and what a model actually claims.
+
+Run from code/:  python3 part0/ch05_loss.py
+
+Everything a language model scores is one formula. Knowing it by hand is
+what lets you read a training curve and know whether a number is a bug or
+a fact.
+"""
+import math
+
+import numpy as np
+
+
+def softmax(logits):
+    z = np.asarray(logits, dtype=np.float64)
+    z = z - z.max()          # the shift that stops exp() from overflowing
+    e = np.exp(z)
+    return e / e.sum()
+
+
+def cross_entropy(logits, target):
+    """-log p(target). One number per example."""
+    p = softmax(logits)
+    return -math.log(max(p[target], 1e-300))
+
+
+def perplexity(loss):
+    """exp(loss). The number of effective choices the model had."""
+    return math.exp(loss)
+
+
+def main():
+    print("THE FORMULA")
+    print("=" * 68)
+    print("  p_i = exp(z_i) / sum_j exp(z_j)")
+    print("  loss = -log p_target")
+    print("  perplexity = exp(loss)")
+
+    print()
+    print("A CONFIDENT WRONG MODEL AND AN UNSURE RIGHT ONE")
+    print("=" * 68)
+    cases = [
+        ("target is the top logit, but not by much",
+         [3.0, 2.0, 0.5], 0),
+        ("target is the top logit, decisively",
+         [8.0, 1.0, 0.5], 0),
+        ("target is the worst logit",
+         [8.0, 1.0, 0.5], 2),
+    ]
+    for label, logits, target in cases:
+        p = softmax(logits)
+        l = cross_entropy(logits, target)
+        print("  %s" % label)
+        print("    p = [%s]   loss = %.6f   ppl = %.3f"
+              % (", ".join("%.4f" % v for v in p), l, perplexity(l)))
+
+    print()
+    print("PERPLEXITY IS A COUNT OF EFFECTIVE CHOICES")
+    print("=" * 68)
+    print("  %-14s %10s %12s" % ("vocabulary", "loss", "perplexity"))
+    for vocab in (2, 10, 100, 1000, 32000, 128256):
+        uniform_loss = math.log(vocab)
+        print("  %-14d %10.4f %12.2f" % (vocab, uniform_loss, vocab))
+    print()
+    print("  A model that knows nothing about a vocabulary of size V has")
+    print("  loss log(V) and perplexity V. Every point of loss bought is a")
+    print("  factor of e removed from the effective number of choices.")
+
+    print()
+    print("WHAT THE LOSS DOES NOT TELL YOU")
+    print("=" * 68)
+    # A model that is confidently wrong and one that is uncertain: same loss
+    wrong_confident = cross_entropy([10.0, 0.0], 1)
+    uncertain = cross_entropy([0.0, 0.0], 1)
+    print("  confidently wrong: loss %.6f" % wrong_confident)
+    print("  perfectly uncertain: loss %.6f" % uncertain)
+    print("  a loss of %.4f can come from many different models. This is"
+          % wrong_confident)
+    print("  why a training curve alone never tells you the model is good,")
+    print("  only that it is fitting whatever it is being scored on.")
+
+    print()
+    print("THE LOSS OVER A WHOLE SEQUENCE")
+    print("=" * 68)
+    rng = np.random.default_rng(0)
+    T = 12
+    logits = rng.normal(0.0, 2.0, size=(T, 50))
+    targets = rng.integers(0, 50, size=T)
+    losses = [cross_entropy(logits[t], int(targets[t])) for t in range(T)]
+    mean_loss = sum(losses) / T
+    print("  %d positions, mean loss %.6f, perplexity %.3f"
+          % (T, mean_loss, perplexity(mean_loss)))
+    print("  the mean over positions is the mean over positions, not the")
+    print("  loss of the mean. A long document is not one example and")
+    print("  averaging inside the softmax is a classic bug.")
+
+
+if __name__ == "__main__":
+    main()

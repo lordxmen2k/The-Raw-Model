@@ -1,0 +1,46 @@
+ONE TOKEN IS AN INDEX
+====================================================================
+    [1, 4, 7, 2]
+    [3, 3, 9, 10]
+  the vocabulary has 11 tokens, so every token is an int in [0, 10]
+
+ONE TOKEN AS A ONE-HOT VECTOR
+====================================================================
+    shape (4, 11)
+[[0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0.]
+ [0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0.]]
+  11 numbers to carry one symbol. This is why nobody does it.
+
+ONE TOKEN AS AN EMBEDDING
+====================================================================
+    shape (4, 3)
+[[ 0.105 -0.536  0.362]
+ [-2.325 -0.219 -1.246]
+ [ 1.366 -0.665  0.352]
+ [ 1.304  0.947 -0.704]]
+  3 numbers to carry one symbol, and they can be learned.
+  the same token always gets the same vector: that is the lookup.
+
+A BATCH IS A STACK OF THOSE
+====================================================================
+    shape (2, 4, 3)   (batch, time, dim)
+  note that the middle axis is time, and every row is padded
+  to the same length. Padding is not optional; ragged batches
+  do not exist in a tensor.
+
+THE THREE THINGS A TRANSFORMER DOES
+====================================================================
+  1. mix      (x @ W)        (4,) -> (4,)
+      [ 9. 10. 11. 12.]
+  2. gate     (tanh(x))      (4,) -> (4,)
+      [0.762 0.964 0.995 0.999]
+  3. attend  (softmax over time)
+      scores   [0.1 0.9 0.2 0.3]
+      weights  [0.18  0.401 0.199 0.22 ]  sum = 1.0
+      value    1.459
+
+  A transformer block is these three, with residual streams
+  and normalisation wrapped around them. Everything else in
+  this book is a consequence of the shape.

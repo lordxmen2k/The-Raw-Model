@@ -1,0 +1,43 @@
+THE FORMULA
+====================================================================
+  p_i = exp(z_i) / sum_j exp(z_j)
+  loss = -log p_target
+  perplexity = exp(loss)
+
+A CONFIDENT WRONG MODEL AND AN UNSURE RIGHT ONE
+====================================================================
+  target is the top logit, but not by much
+    p = [0.6897, 0.2537, 0.0566]   loss = 0.371539   ppl = 1.450
+  target is the top logit, decisively
+    p = [0.9985, 0.0009, 0.0006]   loss = 0.001464   ppl = 1.001
+  target is the worst logit
+    p = [0.9985, 0.0009, 0.0006]   loss = 7.501464   ppl = 1810.691
+
+PERPLEXITY IS A COUNT OF EFFECTIVE CHOICES
+====================================================================
+  vocabulary           loss   perplexity
+  2                  0.6931         2.00
+  10                 2.3026        10.00
+  100                4.6052       100.00
+  1000               6.9078      1000.00
+  32000             10.3735     32000.00
+  128256            11.7618    128256.00
+
+  A model that knows nothing about a vocabulary of size V has
+  loss log(V) and perplexity V. Every point of loss bought is a
+  factor of e removed from the effective number of choices.
+
+WHAT THE LOSS DOES NOT TELL YOU
+====================================================================
+  confidently wrong: loss 10.000045
+  perfectly uncertain: loss 0.693147
+  a loss of 10.0000 can come from many different models. This is
+  why a training curve alone never tells you the model is good,
+  only that it is fitting whatever it is being scored on.
+
+THE LOSS OVER A WHOLE SEQUENCE
+====================================================================
+  12 positions, mean loss 5.480822, perplexity 240.044
+  the mean over positions is the mean over positions, not the
+  loss of the mean. A long document is not one example and
+  averaging inside the softmax is a classic bug.

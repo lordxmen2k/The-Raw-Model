@@ -1,0 +1,22 @@
+TRAINING THE ENCODER
+====================================================================
+  corpus: 151818 bytes of English prose
+    merge   0: b'e' + b' ' -> b'e '  (4289 occurrences)
+  vocabulary: 300 tokens (44 merges over the 256 bytes)
+
+ROUND TRIP
+====================================================================
+  400 characters -> 278 tokens -> 400 characters
+  identical: True
+  the first few tokens, decoded back to text:
+    [er] [l] [u] [n] [e] ['] [s] [(break)] [f] [u] [l] [l]
+
+THE SAME VOCABULARY, THREE DOCUMENTS
+====================================================================
+  document      bytes     tokens tokens/byte
+  plain        151818     101308     0.6673
+  law            7838       5498     0.7015
+  code          24411      20360     0.8341
+
+  The encoder was trained on one of these. The others are
+  what the mixture has to pay for.

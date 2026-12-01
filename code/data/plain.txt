@@ -1,0 +1,3393 @@
+ 
+ 
+
+Every few months a headline announces that the Moon contains something worth
+a fortune. Platinum-group metals in the polar regolith. Titanium. Rare earths.
+Water ice in craters that have not seen sunlight in four billion years. And
+helium-3 , which is the one that gets the best coverage, because it sounds like
+the opening line of a fusion story.
+
+Here is what the arithmetic says. As at 1 December 2026, the entire
+commercial market for all of it --- not the market that will exist, the one
+that exists --- is a single order book at one small Seattle company, and the
+largest item on that order book is for helium-3 that will be sold to a
+manufacturer of cryogenic refrigerators. That is Chapter . This
+chapter is about why the other headlines are not where the money is, and about a
+distinction that the entire public conversation about lunar resources keeps
+skipping.
+
+ 
+
+A is a substance that exists in a place. A is
+a substance that somebody buys. Between the two there are three requirements,
+and each of them is harder than it sounds.
+
+The first is a buyer who is not a government. A government can buy a
+prospecting service; it cannot consume helium-3, and it does not want water
+delivered to the Moon, because the Moon has water, or will have, once someone
+has dug it out. Government demand in the lunar economy is demand for
+ : for a lander to fly, for a rover to drive, for a crew to
+ride, for a habitat to be built. It is a customer buying work.
+
+The second is a price that is set by something other than the buyer. A contract
+between one government and one contractor has a price, but the price is a
+budget negotiation, not a market. It moves when a budget moves.
+
+The third is a delivery date that depends on the commodity rather than on the
+calendar. If the delivery schedule is set by a spacecraft that has not been
+built, then the commodity price contains a discount for the possibility that it
+never arrives, and the discount is not small.
+
+ 
+ A resource is something that exists; a commodity is something that
+somebody buys. Three things separate the two: a non-government buyer, a price
+set by something other than a negotiation, and a delivery date that depends on
+the good rather than on the schedule.
+ Two distinct businesses are being called ``lunar resources''. One is
+ : using what is on the Moon to survive and
+propel, which is a logistics decision. The other is : mining the
+Moon to sell something to Earth. They have different customers, different
+economics and different laws.
+ As at 1 December 2026, nobody buys lunar water or lunar oxygen
+commercially. The only priced lunar commodity with a named buyer, a named
+volume and a delivery schedule is helium-3.
+ Everything else in the public conversation --- the platinum, the rare
+earths, the fusion fuel --- is a projection or a physical possibility. This
+book does not use either as evidence.
+ 
+
+ 
+
+The phrase ``lunar resources'' covers two operations that have almost nothing
+in common, and the confusion between them is the single most common error in
+the field.
+
+The first is , usually abbreviated ISRU.
+ISRU means using local material to support the activity that is already
+there: mining ice to make rocket propellant, so that a lander does not have to
+carry the propellant from Earth; sintering regolith into landing pads, so that
+a site does not have to be shipped. In ISRU the customer is the mission. The
+"market" is a mass budget, and the relevant arithmetic is kilograms delivered
+per dollar of launch cost, which is a number NASA publishes.
+
+The second is : extracting a material and selling it to Earth. In
+export the customer is somebody at a desk on Earth who wants the material for
+its own reasons. The relevant arithmetic is price per unit against extraction
+cost against delivery cost, and the buyer has to want the thing badly enough
+to sign for it a decade before it exists.
+
+NASA's own architecture document for the Moon Base , published in April 2026,
+treats ISRU as an enabling capability rather than a product. It notes that
+mobility systems will need to traverse deep craters ``to access frozen
+volatiles in permanently shadowed regions'', and lists among its functional
+gaps the need for ``in-situ resource utilization activities'' to be enabled.
+That is the language of a logistics problem. Nobody is buying regolith.
+
+ 
+
+ sets out the requirement list. It is worth reading
+slowly, because the right-hand column is the part of the field that is
+usually missing.
+
+ [htbp]
+ 
+ 
+ 
+ 
+ @ p 0.30 X@ 
+ 
+ 
+ 
+A buyer who consumes the material Exactly one identified: a dilution
+refrigerator manufacturer, plus a smaller quantum firm and the United States
+Department of Energy . 
+A price not set by a budget negotiation One contract with a stated value
+above 300 million, published by the buyer. No other. 
+A delivery schedule One, and it is the strongest part of the case:
+deliveries from 2028 to 2037, contracted years in advance. 
+A producer that has yet to land The producer has not flown. Interlune 's
+full-scale excavator is a prototype; its first lunar payload has not
+launched. 
+ 
+ 
+ 
+
+Only helium-3 currently satisfies three of the four, and it satisfies the
+fourth only in the sense that the gap is scheduled rather than ignored. That
+is a genuinely important fact and it is also easy to miss, because it is
+buried in a corporate press release rather than in a space policy document.
+
+Everything else the Moon contains is, at present, a proposal.
+
+ 
+ 
+
+The first half is a forecast about a power industry that does not exist at the
+scale required. The second half follows from it. Neither is a statement about
+a market. The helium-3 that has actually been contracted --- and there is a
+real, binding contract --- has been bought to cool superconducting quantum
+computers, and the company selling it has said so itself: its Cold Capture
+technology is described as addressing ``the immediate demand for Helium-3''
+from quantum computing, with the lunar extraction technology to follow. The
+buyer is a cryogenics company. The fusion story is a separate, later,
+speculative market that has no signed contracts in it at all.
+ 
+
+ 
+
+Water ice is the resource that gets the most engineering attention, and it
+deserves it, because it is the enabling resource. Split it and you have
+hydrogen and oxygen: hydrogen is the most efficient chemical propellant there
+is, and oxygen is both reaction mass and, in bulk, the cheapest possible
+shielding against the one thing that kills people on the Moon, which is
+radiation from the surface.
+
+That makes ice a logistics decision, not a commodity. If a lander can make its
+own propellant on the Moon, it does not have to launch that propellant, and
+the launch mass falls. That is a saving on NASA's budget and a saving on
+ESA's, and it is a saving on nobody's electricity bill, because the ice is
+going to be consumed by the mission that dug it.
+
+The distinction matters because of the legal question in Chapter .
+If the thing being produced is used on the Moon by the party that produced it,
+then the question of who owns the produced material is largely beside the
+point: the producer consumed it. If the thing being produced is exported, then
+the question of ownership is the entire question, and it is a question the
+current instruments answer badly.
+
+So the honest position as at the end of 2026 is this. There is one lunar
+commodity market, it is small, it is one product, and its buyer is a
+manufacturer of refrigerators for quantum computers. The much larger activity
+that the word ``lunar economy'' usually refers to is a government procurement
+programme in which the United States is the customer and the contractors are
+the beneficiaries.
+
+Chapter puts a number on that programme and shows where every
+dollar of it goes.
+
+ 
+ Regolith does contain
+platinum-group metals, and the temptation to quote a per-tonne figure is
+strong, because a per-tonne figure is a number and a number is publishable.
+But a per-tonne figure needs three things this book cannot supply from a
+primary source: an extraction cost, a recovery rate, and a buyer. The first
+two are engineering estimates, and the third does not exist at scale for
+platinum because Earth has plenty of platinum and the energy cost of
+round-tripping lunar material to a terrestrial refinery is not obviously
+beaten by the price of the metal. Where a figure is not supported by a
+contract, a budget line, or a treaty count, this book does not print it.
+ 
+
+
+ 
+ 
+
+It is now a standard move to open a piece about the lunar economy with a
+market-size number. This book does not, and the reason is worth a paragraph,
+because the reason is the argument.
+
+Market-research houses publish projections for the value of the lunar economy.
+Two figures circulate: that it is worth about 8.5 billion in 2026, and that
+it will be worth about 30 billion by the middle of the next decade. This
+book names them as projections, notes that they are produced by firms whose
+business is forecasting rather than accounting, and then does not rely on them
+for anything at all. The original reports were not obtained for this book, so
+the figures are not verified here, and a number that is not verified does not
+get to carry an argument.
+
+What follows instead is arithmetic from documents that can be checked: agency
+fact sheets, an inspector general's memorandum, a procurement notice, and an
+architecture guide with the mass figures printed on it.
+
+ 
+
+Here is the whole market. As at 1 December 2026, the largest identifiable
+purchaser of lunar goods and services in the world is the United States
+government, acting through NASA. That is not a criticism; it is a description
+of a stage. Every large dollar in the lunar economy is a contract with an
+agency, and the agencies are in the United States, in Europe, and increasingly
+in China.
+
+The numbers come from NASA's fact sheet of 24 March 2026, the
+agency's own summary of the plan it announced that day.
+
+ [htbp]
+ 
+ 
+ 
+ 
+ @ p 0.40 X@ 
+ 
+ 
+ 
+Moon Base , phases one and two Approximately 20 billion over seven years 
+CLPS 2.0, the follow-on procurement Capped at 6 billion, a ten-year
+ordering period and a fifteen-year execution timeline 
+Robotic landings Targeting up to 30 robotic landings starting in 2027 
+Artemis III 2027; a focused test mission in Earth orbit, docking with one
+or both lunar landing systems 
+Artemis IV and V 2028; completion of the lunar landings 
+Gateway To be paused in its current form; focus shifts to surface
+infrastructure 
+ 
+ 
+ 
+
+The agency is explicit about the reasoning.
+
+ [htbp]
+ 
+ 
+ fact sheet, 24 March 2026; NASA release 23-056, 19 May 2023; NASA OIG memorandum ML-26-002, 24 June 2026; Bluefors press release, 16 September 2025. 
+ 
+ 
+
+ Its own architecture deck, issued
+in March 2026, says that the February restructuring ``creates a more credible
+and repeatable plan'', and that the key point is that ``the astronaut lunar
+landing date remains 2028''. The credibility comes from adding a test rather
+than from adding a capability.
+
+The mass figures are the most useful numbers in the whole file, because they
+are what the money is actually buying. NASA's ,
+published in April 2026, prints the three phases as a table of launches,
+landings and delivered mass.
+
+ reproduces it.
+
+ [htbp]
+ 
+ 
+ , April 2026. Mass figures are payload to the lunar surface. 
+ 
+ @ p 0.19 p 0.13 p 0.13 X@ 
+ 
+ 
+ 
+Phase 1 25 21 About 4,000 kg 
+Phase 2 27 24 About 60,000 kg 
+Phase 3 29 28 About 150,000 kg 
+ 
+ 
+ 
+
+Read the mass column, not the dollar column.
+
+ [htbp]
+ 
+ 
+ , April 2026. 
+ 
+ 
+
+ Phase one delivers about four
+tonnes to the surface across twenty-one landings --- roughly two hundred
+kilograms per landing, which is a rover and its support equipment. Phase two
+delivers about sixty tonnes across twenty-four landings and raises the CLPS
+payload mass capability to five metric tonnes per lander. Phase three delivers
+about one hundred and fifty tonnes across twenty-eight landings, with the
+capability raised to eight metric tonnes, and adds uncrewed cargo return.
+
+That progression is the market. Every kilogram in that table is being bought
+by NASA or by ESA or by another agency, and the people who are paid are the
+ones who build the landers, the rovers, the power systems and the habitats.
+
+ 
+
+Now the other side of the ledger, which is where the honest book has to go.
+
+On 24 June 2026 NASA's Office of Inspector General published an interim
+memorandum, ML-26-002, on what the Artemis restructuring cost. It examined
+four systems that NASA had announced plans to cancel or repurpose: the
+Exploration Upper Stage, the Universal Stage Adapter, Mobile Launcher 2, and
+Gateway's Habitation and Logistics Outpost.
+
+The memorandum's own sentence is the one to quote:
+
+ 
+``Over the course of their life cycles, the combined contract values for these
+efforts ballooned from nearly 2.8 billion to 5.9 billion and NASA extended
+their contracted delivery dates by up to 7 years.''
+ 
+
+There is a number that circulates more widely than the memorandum's own, and
+it is worth being precise about where it comes from. 2.9 billion is not the
+starting figure for the four systems. It is Boeing's March 2026 estimate, in
+its financial management report, of what the first Exploration Upper Stage
+would cost by the time it was complete. The memorandum's aggregate is 2.8
+billion. The commonly quoted figure of ``more than 5.3 billion in
+overruns'' is an analyst's derivation from the memo's numbers; the memorandum
+does not print that aggregate itself.
+
+ gives the memorandum's own particulars.
+
+ [htbp]
+ 
+ 
+ 
+ 
+ @ p 0.36 X@ 
+ 
+ 
+ 
+Four systems in scope Exploration Upper Stage, Universal Stage Adapter,
+Mobile Launcher 2, Gateway Habitation and Logistics Outpost 
+Combined contract values From nearly 2.8 billion to 5.9 billion 
+Delivery dates Extended by up to 7 years 
+HALO contract 187 million sole-source in 2019; 1.3 billion firm
+fixed price; 1.8 billion on conversion to cost-plus in September 2024;
+ 1.9 billion at the April 2026 stop-work order 
+HALO schedule Projected delivery July 2031; Gateway not operational before
+at least 2032 
+Estimated cost to complete At least 8.1 billion 
+ 
+ 
+ 
+
+Put the two halves together, because the comparison is the point.
+
+ 
+ The Moon Base's first two phases are budgeted at about 20 billion over
+seven years. The four Artemis systems NASA cancelled or repurposed carry a
+combined contract value of 5.9 billion. The hardware NASA walked away from
+is worth about three years of the base programme --- at a value that had
+already doubled.
+ 2.9 billion is Boeing's estimate for the Exploration Upper Stage
+alone. The memorandum's aggregate starting figure is 2.8 billion. The
+figures are different numbers about different things.
+ Nobody buys lunar water or lunar oxygen commercially. The phrase
+``lunar economy'' describes a customer, not a market.
+ 
+
+ 
+
+There is one more number worth having, and it is the one the whole
+conversation is really about.
+
+The NASA fact sheet describes a CLPS 2.0 request for proposals with a
+ten-year ordering period and a fifteen-year execution timeline, capped at 6
+billion. CLPS 2.0 is a follow-on to the original Commercial Lunar Payload
+Services initiative, which was structured as a public-private partnership:
+NASA buys a delivery, and the contractor is expected to find non-NASA
+customers to close the business case.
+
+That is the mechanism by which a lunar market was supposed to arrive, and it
+is the mechanism by which several companies have been funded for a decade. It
+is also a mechanism that requires a customer to exist.
+
+As at 1 December 2026 the only lunar commodity with a contracted, dated,
+non-government buyer is helium-3 , and it is one product sold by one company.
+Everything else is a government buying a service.
+
+That is the market. It is not nothing --- it is 20 billion of committed
+public spending and several thousand tonnes of delivery mass over ten years.
+But it is a customer relationship, and the question of who shares the proceeds
+from lunar activity cannot be answered by a market that has not formed. It has
+to be answered by a rule.
+
+ 
+ It would have been easy to fit a
+curve: the 8.5 billion in 2026, the 30 billion in 2036, and a projection
+that the market compounds at roughly 13 per cent a year for a decade. That
+curve would look like an argument and would be worth nothing. It assumes a
+commercial buyer appears; it does not show which one, at what price, for
+which product, delivered by whom, and from which of the two poles. Every one
+of those questions has to be answered by an agency, and the agencies have not
+answered them yet. A forecast that assumes the conclusion of the book is not
+evidence for it.
+ 
+
+
+ 
+ 
+
+On 16 September 2025 a Finnish company that makes dilution refrigerators
+announced that it had agreed to buy helium-3 mined on the Moon. The press
+release is short and it is the most important document in the lunar resource
+field, because it is the only one in which a buyer with an obvious commercial
+need for a specific material states what it wants, how much, and by when.
+
+ 
+
+The physics is worth a paragraph, because it explains what kind of business
+this is.
+
+The solar wind is a stream of charged particles thrown off the Sun. Among them
+are nuclei of helium-3, an isotope that is stable, scarce, and chemically
+almost inert. On Earth, the magnetic field deflects that wind, and the
+atmosphere scatters it, so very little of it reaches the ground. The Moon has
+neither. It has been collecting solar wind on its surface for four billion
+years.
+
+And the polar craters make it permanent. In permanently shadowed regions the
+temperature never rises, so the implanted helium-3 does not boil away. That
+is the same reason those craters hold water ice, and it is why the whole
+resource business, if it exists, happens at the poles.
+
+None of this is exotic. Helium-3 is not a fuel for anything that exists today.
+It is a : a working fluid. A dilution refrigerator uses a
+mixture of helium-3 and helium-4, circulating in a very narrow column at the
+coldest point of the machine, to reach temperatures of a few millikelvin ---
+roughly a few hundredths of a degree above absolute zero. Superconducting
+quantum processors have to sit at those temperatures to work, and a
+refrigerator large enough for a data-centre-scale quantum computer uses a
+large quantity of helium-3. The dilution refrigerator is the coldest part of
+a quantum computer, and the helium-3 is what makes it cold.
+
+That last sentence is the whole commercial case, and it is a much more
+concrete claim than the fusion one. It names an industry, a component, and a
+temperature.
+
+ 
+
+Three buyers are publicly documented. Two are private companies in quantum
+computing; one is a government agency, and that one matters for a reason that
+is not about money.
+
+ [htbp]
+ 
+ 
+ 
+ 
+ @ p 0.20 p 0.25 X@ 
+ 
+ 
+ 
+Bluefors 16 September 2025 Agreed to purchase up to 10,000 litres of
+helium-3 annually, for delivery from 2028 to 2037. The value was reported at
+the time as above 300 million. 
+Maybell Quantum 2025 Thousands of litres a year, with delivery from 2029
+to 2035. 
+US Department of Energy 2025 Three litres, deliverable by April 2029, at
+approximately the prevailing terrestrial market price. 
+ 
+ 
+ 
+
+Read the DOE line carefully.
+
+ [htbp]
+ 
+ 
+ 
+ 
+ 
+
+ Three litres. It is not a large number, and the
+reason it matters is that it is a of a non-terrestrial
+resource by a government agency, at a price set by the terrestrial market
+rather than by the lunar one. The lunar market does not yet have a price, so
+the first government purchase was priced off Earth.
+
+The seller states the aggregate itself. Interlune 's press release of 20 July
+2026 says that the company ``has secured nearly 500 million in legally
+binding helium-3 purchase agreements, primarily from quantum refrigeration
+companies Maybell Quantum and Bluefors'', and that it has also raised 23
+million in venture capital and secured approximately 18 million in
+non-dilutive funding from the United States government and others.
+
+That 500 million is the seller's own figure, and this book does not audit
+it: the underlying contracts are not public. What is public is the Bluefors
+announcement of a volume and a delivery window, and the DOE purchase of a
+volume and a delivery date. Those are the load-bearing facts.
+
+ 
+ The buyer of lunar helium-3 is quantum computing, not fusion. The
+company selling it says so in its own press material, describing Cold Capture
+as addressing ``the immediate demand for Helium-3'' from quantum computing
+while validating technology for lunar extraction.
+ One contract states a volume and a delivery window: up to 10,000 litres a
+year, 2028 to 2037, at a value reported above 300 million. One government
+purchase states a volume and a date: three litres by April 2029.
+ The seller's 500 million aggregate is the seller's own claim. The
+contracts are not public. This book treats it as a company statement and
+relies on the two published buyer announcements instead.
+ Nothing has been delivered. The producer has not yet landed on the Moon.
+The forward sale is the product.
+ 
+
+ 
+
+This is the part that makes the transaction remarkable rather than
+comfortable, and it should not be softened.
+
+Interlune has a full-scale excavator prototype. It has demonstrated a
+cryogenic separation process --- Cold Capture --- that produced 99 per cent
+pure helium-3 from ordinary helium, which is a genuinely useful result in its
+own right and which the company describes as a way of recovering trace
+helium-3 from existing liquefaction plants. It won an AFWERX Small Business
+Innovation Research Direct-to-Phase II contract in November 2025 to scale
+that technology to industrial quantities.
+
+None of that is lunar extraction. The company is explicit that Cold Capture
+serves today's terrestrial shortage and ``validates a critical technology for
+Interlune's long-term mission'', with lunar production to follow.
+
+So the structure of the deal is this. A buyer with a real and urgent
+terrestrial need contracts with a company for material that cannot yet be
+produced, to be delivered three to twelve years later, on the understanding
+that the seller will solve a mining problem in the meantime. The buyer is
+taking the risk. The price reflects that risk, and it is why the terrestrial
+alternative --- buying scarce helium-3 at terrestrial scarcity prices --- is
+not obviously outbid.
+
+ 
+
+Here is the part that matters for the rest of this book.
+
+ 
+ A forward sale of a product that does not exist, at a
+price set by terrestrial scarcity, to a buyer whose need is terrestrial, is
+not a lunar commodity market. It is a terrestrial commodity market with a
+lunar option attached.
+ 
+
+That is not a criticism of the deal. Bluefors has a genuine problem ---
+helium-3 is genuinely scarce and genuinely needed, and a secure supply from a
+fourth country is worth something to a company whose customers are
+governments and corporations that cannot tolerate an interruption. The deal
+may well work.
+
+But it tells you something important about the arithmetic of who gets paid.
+The price of lunar helium-3 is not set by the abundance of helium-3 on the
+Moon. It is set by the scarcity of helium-3 on Earth. A resource that is
+abundant at its source but scarce at its market is, in economic terms, a
+ problem, not a problem --- and the party that
+captures the value in a transport problem is the party that owns the
+transport, which is to say, the party that owns the launch vehicle.
+
+This is the first appearance of the book's central pattern, and it is worth
+seeing it clearly before the later chapters develop it. Value in the lunar
+economy does not accrue to the party that mines. It accrues to the party that
+delivers, and the party that delivers is determined by who has a launcher.
+
+ 
+ 
+
+It proves that one company has sold forward about a year's delivery of one
+material to one buyer, and that a government agency has bought three litres
+as a test. Both announcements are real and both are binding contracts. What
+they do not show is a market in the sense this book means it: more than one
+seller, more than one buyer, a price discovered by trade rather than set in a
+negotiation, and a delivered product. On those tests the lunar resource market
+has one product and one seller, and has delivered nothing.
+ 
+
+ 
+ Helium-3 is genuinely a
+candidate fusion fuel, and fusion power stations, if they existed, would
+consume it in quantities that dwarf the quantum-cooling market by many
+orders of magnitude. The obstacle is not the fuel. It is that a fusion
+power plant requires a working reactor, and there is no commercial fusion
+reactor producing electricity. A government programme --- one of several
+national fusion energy programmes --- would be a plausible first buyer for
+lunar helium-3, and is often discussed as such. What does not exist is a
+contract. When this book says the buyer is quantum computing, it is saying
+that the binding document names a cryogenics company, not that fusion is
+impossible.
+ 
+
+With the market established, the next part of the book turns to the other
+question: who is even in a position to be paid.
+
+
+ 
+ 
+
+There are three lists. They are constantly confused with one another, they do
+not have the same size, they do not have the same members, and the
+intersections are the most informative thing in the whole subject.
+
+ 
+
+NASA publishes a list of signatories by date. As at 28 October 2026 it has
+seventy-eight entries, and the last is Vietnam, which signed on 28 October
+2026.
+
+There is a small and telling discrepancy in the official record, and this book
+prints it rather than tidying it. The United States Department of State's own
+Artemis Accords page still lists seventy-seven signatories as of October 2026,
+with Uzbekistan as the seventy-seventh on 19 October 2026. NASA's release of
+28 October 2026, and the Department's media note of the same date, both record
+Vietnam as the seventy-eighth. The Department simply had not updated its list
+page. Both facts are in the record, and the count of seventy-eight is the one
+the agencies themselves state.
+
+The distribution of the seventy-eight by region, computed from NASA's own
+signed-by-date list against the United Nations' regional groupings, is in
+ .
+
+ [htbp]
+ 
+ 
+ ; UN M49. 
+ 
+ 
+
+ Europe accounts for thirty-five, Asia nineteen, Africa
+nine, South America eight, North America five, and Oceania two.
+
+ [htbp]
+ 
+ 
+ 
+ 
+ 
+
+The signing rate is also worth noting, because it is a story about the shape of
+the coalition rather than about its size. In 2020, the year the Accords were
+adopted, there were nine signatories. In 2021, five. In 2022, nine. In 2023,
+ten. In 2024, nineteen --- the largest year. In 2025, seven. In 2026 to
+October, nineteen. The coalition grew fastest in the year after the first
+Artemis missions began to look credible and grew again in the year the
+programme was restructured.
+
+ 
+
+Here is the finding that took the most work to establish, and it is a
+computation from two primary documents rather than a claim from either.
+
+The United Nations Office for Outer Space Affairs compiles, every year, the
+status of the international agreements relating to activities in outer space.
+The compilation for 1 January 2026 lists 118 parties to the Outer Space
+Treaty. Set the seventy-eight Artemis Accords signatories against it, and
+eleven of them were not parties to the Outer Space Treaty at that date.
+
+Five of the eleven had signed it without ratifying it: Rwanda, the
+Philippines, Jordan, Botswana and Serbia. Six were neither signatories nor
+parties: Angola, Liechtenstein, Senegal, Djibouti, Albania and
+C ote d'Ivoire.
+
+ 
+ Of the seventy-eight Accords signatories, eleven were not parties to the
+Outer Space Treaty as at 1 January 2026. Five had signed but not ratified;
+six were not signatories at all.
+ The McGill Institute of Air Space Law's survey, using a 31 July 2026
+cut-off, reports the same structure from the other direction: 62 of the 118
+Outer Space Treaty parties had signed the Accords, out of seventy Accords
+signatories --- that is, eight of the seventy were not treaty parties.
+ The Accords are a political commitment among states. The Outer Space
+Treaty is a treaty. They are not the same kind of instrument and the
+difference is load-bearing in Chapter .
+ 
+
+This is not a criticism of the Accords, and it is not a claim that a state
+must ratify the Outer Space Treaty before it may sign the Accords. It is a
+statement about what the two documents do. The Accords are described by their
+own terms as a set of ``principles for the safe, peaceful and prosperous
+exploration and use of space'', and they are not binding. A signatory
+acquires obligations of conduct, not of treaty law, and the document says so
+in its own closing paragraph.
+
+What the eleven means is that the coalition's membership and the treaty's
+membership are not the same set, and that the Accords have been used to
+admit states whose domestic legal position on space activities is thin.
+Chapter returns to what follows from that.
+
+ 
+
+The second list is the oldest and the smallest. The Moon Agreement , adopted
+by the General Assembly on 5 December 1979 and in force since 11 July 1984,
+has seventeen parties.
+
+ [htbp]
+ 
+ 
+ 
+ 
+ @ XXXX@ 
+ 
+ 
+ 
+Armenia Australia Austria Belgium 
+Chile Kazakhstan Kuwait Lebanon 
+Mexico Morocco Netherlands (Kingdom of the) Pakistan 
+Peru Philippines T urkiye Uruguay 
+Venezuela (Bolivarian Republic of) 
+ 
+ 
+ 
+
+Four further states have signed but not become parties: France, Guatemala,
+India and Romania.
+
+One more fact from the same compilation belongs here, because it is the kind
+of detail that gets lost: the Government of Saudi Arabia notified the
+Secretary-General on 5 January 2023 of its decision to withdraw from the Moon
+Agreement with effect from 5 January 2024. Saudi Arabia signed the Accords in
+July 2022. So a state that is an Accords signatory was, until 2024, a Moon
+Agreement party.
+
+And the seventeen contain something else. Twelve of them are also Artemis
+Accords signatories: Armenia, Australia, Austria, Belgium, Chile, Mexico,
+Morocco, the Netherlands, Peru, the Philippines, T urkiye and Uruguay. The
+five that are not are Kazakhstan, Kuwait, Lebanon, Pakistan and Venezuela.
+
+The three states that will actually be on the Moon --- the United States, China
+and Russia --- are not parties to the Moon Agreement at all.
+
+ 
+
+The third list has no agreed size, and this is not a documentation failure.
+Three official sources state three different numbers, and they do not
+reconcile.
+
+The China National Space Administration said on 24 April 2025 that ``a total of
+17 countries and international organizations, as well as more than 50
+international research institutions have joined'' the International Lunar
+Research Station. The phrase is careful: seventeen , counting both together, plus more than fifty
+research institutions as a separate category.
+
+Secure World Foundation, which publishes a public tracking sheet, reported on
+17 July 2026 that thirteen have signed on to participate. The
+same tracker notes that the details of the ILRS principles are not publicly
+available.
+
+Roscosmos' chief, Dmitry Bakanov, told the Federation Council on 1 April 2026
+that thirteen countries Russia and China had joined the
+project. Read literally, that is fifteen.
+
+ [htbp]
+ 
+ 
+ 
+ 
+ @ p 0.24 p 0.17 X@ 
+ 
+ 
+ 
+CNSA, 24 April 2025 17 ``17 countries and international organizations, as
+well as more than 50 international research institutions'' 
+Secure World Foundation, 17 July 2026 13 Thirteen countries on a public
+tracking sheet; the ILRS principles are not public 
+Roscosmos, 1 April 2026 13 + 2 Thirteen countries besides Russia and
+China 
+ 
+ 
+ 
+
+The most likely reconciliation is that CNSA's seventeen counts states and
+organisations together, that the thirteen named states are the states, and that
+the organisations --- the Asia-Pacific Space Cooperation Organization, the
+Arab Union for Astronomy and Space Sciences, the International Lunar
+Observatory Association, and others --- account for the difference. That
+reconciliation is plausible and it is not documented. This book does not
+assert it. It prints the three counts and says that they do not agree.
+
+ 
+ The three counts are 17, 13, and 13-besides-two. They are not
+reconcilable from the public record, and this book does not reconcile them by
+guessing.
+ What the counts agree on is more useful than what they disagree on:
+the ILRS has a published membership and no published
+ . Secure World Foundation says so explicitly, and it is the
+single most consequential fact in this chapter.
+ Three countries are in both the Accords and the ILRS: Senegal, Serbia
+and Thailand. A state can be in both coalitions, and the coalitions are not
+exclusive.
+ 
+
+ 
+
+It is worth being explicit about what these lists are, because they are
+routinely presented as if they were competing membership rosters for the same
+club. They are not.
+
+The Accords are a set of political commitments among states, non-binding,
+adopted unilaterally by the United States and then joined by others. They say
+what a signatory intends to do. They say nothing about who gets paid.
+
+The Moon Agreement is a treaty. Its Article 11 obliges its parties to
+establish an international regime for lunar resources, with equitable sharing
+and special consideration for developing countries. It is binding on its
+parties and it has seventeen of them.
+
+The International Lunar Research Station is a programme with a memorandum
+between two space agencies and a growing list of bilateral partners, whose
+principles have not been published.
+
+Only one of the three says anything about the distribution of the proceeds.
+That is the book.
+
+ 
+ If the ILRS had
+published principles that allocated lunar resources, its membership count
+would matter less, because a state that disliked the principles could decline
+to join and the principles would still bind those that had joined. Because
+there are no published principles, joining the ILRS is a statement about
+wanting to be on the Moon, and nothing more. A state cannot evaluate what it
+would be agreeing to, and a third party cannot evaluate what a member has
+agreed to. The absence of text is the substantive fact, and the count is only
+its symptom.
+ 
+
+
+ 
+ 
+
+The obvious question --- who can reach the Moon --- has two answers, and they
+do not agree with each other. The technical answer is a short list. The legal
+answer is a list of seventy-eight. The distance between them is the subject of
+this chapter.
+
+ 
+
+Start with the architecture, because it settles the question faster than any
+argument would.
+
+NASA's User's Guide , published in April 2026, puts it in the
+opening section of the phased implementation chapter:
+
+ 
+``The Moon Base will comprise systems developed and built by many providers
+across government, industry, academia, and the international community.''
+ 
+
+The same document, on the same point, is more specific still:
+
+ 
+``While NASA and its partners have designed early Artemis program elements
+(e.g., the initial surface habitat) for self-sufficiency, ongoing exploration
+creates needs for shared lunar infrastructure. To enable Moon Base
+development, NASA and its partners can start building scalable, shared
+systems for power, logistics, communications, and navigation.''
+ 
+
+And it draws the conclusion that matters for this book:
+
+ 
+``While self-sufficiency enables early lunar exploration, sharing these
+services across the architecture will offer increasing flexibility,
+efficiency, and robustness.''
+ 
+
+That is the American space agency's own architectural position: the Moon Base
+is a shared infrastructure problem, and sharing is a design choice made for
+engineering reasons --- flexibility, efficiency, robustness --- before any
+question of equity arises.
+
+The same fact sheet, from 24 March 2026, names the international
+contributions in each phase. Phase Two is to ``integrate major international
+contributions, including JAXA's (Japan Aerospace Exploration Agency)
+pressurized rover''. Phase Three is to include ``ASI's (Italian Space Agency)
+Multipurpose Habitats (MPH), CSA's (Canadian Space Agency) Lunar Utility
+Vehicle, and opportunities for additional contributions in habitation, surface
+mobility, and logistics''.
+
+And the crewed architecture is not purely American either. The European
+Service Module that flies Orion is built by Airbus, with the airframe from
+Thales Alenia Space in Turin. Italy's agency already holds a contract for the
+surface habitat. ESA is funding the Moonlight communications and navigation
+constellation out of its own ministerial budget.
+
+ 
+
+So the states whose industrial base will actually be present at the Moon Base
+are a small number, and they are present in pieces rather than in
+nationality. The United States supplies the launch vehicle that gets crews to
+the Moon and the two commercial landing systems that take them down --- NASA
+named SpaceX and Blue Origin as the two providers whose hardware will be
+tested in Earth orbit in 2027 and who are both targeting support for a crewed
+landing in 2028. Europe supplies the crew module, the pressurised rover
+contribution, the habitat, and the communications constellation. Japan
+supplies the pressurised rover. Canada supplies the utility vehicle. Italy
+supplies the habitat through its agency.
+
+That is the capability list. It is short, it is industrial, and it has almost
+nothing to do with the signatory list.
+
+ 
+ The Moon Base is a multinational supply chain by design. NASA's own
+architecture guide says so and says that shared infrastructure for power,
+logistics, communications and navigation is the enabling choice.
+ The states whose industry will be physically present are a small group:
+the United States, and a set of European, Japanese, Canadian and Italian
+contributors to named subsystems. The Accords' seventy-eight signatories are
+not the same set and were never meant to be.
+ The Accords' value to a state without launch capability is precisely
+that they do not require one. That is the coalition's design, and it is also
+the reason the question of what such a state gets is so hard to answer.
+ 
+
+ 
+
+The gap can be measured precisely, because both ends of it are published.
+
+The outer end is the seventy-eight Accords signatories: Europe thirty-five,
+Asia nineteen, Africa nine, South America eight, North America five, Oceania
+two. The inner end is the handful of national programmes that will put
+hardware on the surface.
+
+In between sit states that are signatories but not space powers. The McGill
+Institute of Air Space Law's survey of the Accords' signatories' national
+laws is blunt about the African signatories. Describing the seven African
+states that had signed by its 31 July 2026 cut-off, it says:
+
+ 
+``All seven African signatories are nascent space powers whose first
+satellites were launched only after the year 2000. None of these countries
+have thus established domestic legal regimes for regulating space
+activities.''
+ 
+
+It adds a detail that is worth the space: Rwanda and Botswana had not yet
+ratified the Outer Space Treaty , and Angola and Senegal had not even signed
+it. Those figures have moved since --- Senegal, Djibouti, Albania and
+C ote d'Ivoire joined the Accords in the second half of 2026, and the
+compilation of 1 January 2026 still shows six African signatories outside the
+treaty --- but the shape of the point is unchanged and is confirmed by the
+United Nations' own status table.
+
+ 
+
+ [htbp]
+ 
+ 
+ 
+ 
+ 
+
+Here is the thing that is easy to miss and that reframes the rest of the
+book. The gap between seventy-eight signatories and a dozen capable
+programmes is not a scandal. It is the point of the Accords.
+
+The Accords are a way for a state to participate in lunar activity without
+having any of the capability to do it. A signatory with no launch vehicle and
+no lander can still:
+
+ 
+ obtain the international recognition that its activities are not a
+national appropriation, which is the legal question that most small states
+actually face;
+ be present in the forum where the rules are being written, and where
+the Accords' signatories have committed to develop ``international practices,
+criteria, and rules'' for safety zones;
+ bid for work in a procurement chain that is otherwise closed to it.
+ 
+
+That third item is the one with money in it, and it is the subject of the next
+chapter. The first two are the ones that matter in the long run, because the
+rules get written once and the contracts get signed repeatedly.
+
+ 
+ A coalition
+that includes states with no domestic space law and no Outer Space Treaty
+party status can still agree political principles, because political
+commitments are cheap. It cannot easily agree technical standards, because
+technical standards require the domestic legal infrastructure to implement
+them --- and eleven of the seventy-eight, as at 1 January 2026, did not have
+the Outer Space Treaty itself. The Accords' own text anticipates this: it
+invites signatories to ``develop international practices, criteria, and
+rules'' for safety zones and deconfliction. Whether that invitation can be
+taken up is a question about the weakest members of the coalition, and the
+McGill survey's finding that safety zones ``find no mention in the laws of any
+of the Accords' signatories'' is a direct answer to it.
+ 
+
+The next chapter asks the question that follows from all of this: if the
+capability is concentrated and the coalition is broad, then where has the money
+actually gone so far?
+
+
+ 
+ 
+
+So far, this book has described a market that does not exist and a coalition
+that cannot fly. The obvious objection is that this makes the whole subject
+hollow. It is not, and the reason is that money has already moved --- a great
+deal of it --- through a channel that has nothing to do with resource titles.
+
+Three channels have produced actual payments to states that cannot land a
+person on the Moon: crew seats, industrial contracts, and authority over
+standards.
+
+ 
+
+A crew seat is the most direct transfer of value from a spacefaring state to
+a non-spacefaring one that exists in the lunar economy. It is also the most
+visible, and in 2026 it produced the clearest statement of intent in the
+record.
+
+On 31 March 2026 Italy's minister for enterprises, Adolfo Urso, and NASA's
+Administrator Jared Isaacman signed a statement of intent under which Italian
+industry would build habitat modules for NASA's Moon Base , and under which
+Italy would obtain at least one astronaut seat on a future Artemis mission.
+The seat is not yet allocated to a person and has no date.
+
+What that statement illustrates is the mechanism. A seat is sold by the
+customer, and the customer is NASA. The intermediate party --- the Italian
+space agency, and the industrial consortium behind the habitat --- is the one
+that converts the seat into an industrial position, and the habitat is the
+thing that actually gets built, paid for, and employs people.
+
+It is worth being exact about the size of the money involved, because it is
+easy to overstate. A crew seat is not a revenue stream; it is a prestige
+instrument with an industrial tail. The industrial tail is where the money
+is, and it is measured in the contract for the habitat, not in the seat.
+
+ 
+
+The contracts are the visible part. Two are worth naming here because they
+bracket the range.
+
+Italy's Multipurpose Habitats were contracted to Thales Alenia Space with
+Altec in a deal signed by the Italian space agency in July 2025. The habitat
+is in preliminary design and the launch is planned for 2033 --- which places
+it inside NASA's Phase Three window, the phase in which the payload mass
+capability rises to eight metric tonnes and uncrewed cargo return is
+introduced.
+
+Europe's contribution to lunar communications is ESA's Moonlight programme, a
+communications and navigation constellation for the lunar region. At the
+November 2025 ministerial council in Bremen, Moonlight was funded at 176
+million.
+
+That number is worth pausing on, because of what it is not. It is not the
+European share of the Moon Base. It is the European share of the
+ --- the thing every other activity has to connect
+through. 176 million is a modest sum against a Moon Base budgeted at
+about 20 billion over seven years. But the layer that carries everyone's
+traffic is the layer whose interface specification everything else has to
+follow.
+
+ 
+
+The other European number is the one that shows where the money does not go.
+
+At the ministerial council in Bremen on 26 and 27 November 2025, the twenty-three
+ESA member states approved the largest contribution in the agency's history.
+ESA's own media advisory of 27 November 2025 gives the figure as 22.3
+billion; the budget as allocated to programmes, and the figure most widely
+reported, is 22.1 billion. The difference between the two is the
+subscription against the allocation, and this book does not try to resolve it:
+it prints both, with the source of each.
+
+The composition is the interesting part. The Human and Robotic Exploration
+programme --- the part that supports Artemis, the International Space Station
+and Mars Sample Return --- came in at 2.97 billion against a request of
+ 3.77 billion. It was the one part of the ministerial budget that was
+ . Space transportation was oversubscribed by more than
+ 500 million.
+
+ [htbp]
+ 
+ 
+ 
+ 
+ @ p 0.42 X@ 
+ 
+ 
+ 
+Total 22.1 billion allocated; 22.3 billion subscribed, per ESA's
+own advisory 
+Human and Robotic Exploration 2.97 billion against a 3.77
+billion request --- undersubscribed 
+Space Transportation 4.689 billion, more than 544 million above
+the request 
+Scientific Programme 3.787 billion 
+Earth Observation 3.455 billion 
+Moonlight (lunar communications and navigation) 176 million 
+ 
+ 
+ 
+
+There is a plain reading of that table, and it is not a comfortable one for
+the idea that European participation in the lunar economy is accelerating.
+The largest contribution in ESA's history did not include a lunar exploration
+programme at its requested level, and the money went instead to launchers, to
+Earth observation, and to science.
+
+ 
+ Three channels have paid non-spacefaring states: crew seats (Italy's
+statement of intent of 31 March 2026), industrial contracts (Italy's
+Multipurpose Habitats, ESA's Moonlight constellation), and standards
+authority.
+ Europe's largest-ever space budget was subscribed in November 2025 and
+its human and robotic exploration line was the one programme that came in
+ its request.
+ NASA's own architecture guide says the Moon Base will comprise systems
+built by many providers, and calls for shared infrastructure for power,
+logistics, communications and navigation. The design is already an answer to
+the might-makes-right problem. The question this book asks is whether it is
+also an answer to the equity problem, and the evidence so far is that it is
+not.
+ 
+
+ 
+
+The three channels together amount to a real and functioning answer to a
+question the treaties have not answered. A state with no launch vehicle can
+capture value on the Moon by supplying a subsystem to somebody who has one,
+by carrying a person, and by writing the interface standard that the subsystem
+has to meet.
+
+It also has a cost, and the cost is structural rather than incidental.
+
+ 
+ Every one of the three channels
+runs through a single customer. The seat is sold by NASA. The habitat
+contract is let by the Italian agency, which got there through NASA. The
+communications layer is built for a NASA programme. The state that captures
+the value is, in each case, the state that holds the procurement.
+ 
+
+That is not an argument against the route. It is an argument against treating
+it as a solution. A mechanism that pays a small state to build a component for
+a large state's programme is a mechanism that concentrates the surplus in the
+large state, and it is also a mechanism that can be withdrawn by the large
+state unilaterally --- because it is a procurement decision, and procurement
+decisions are reversible.
+
+Compare that with the Moon Agreement 's Article 11 , which proposes an
+international regime with a revenue-sharing mechanism. That would not be
+reversible by one state. Which of those two properties matters more for
+equity is the whole of Part V.
+
+ 
+ 
+
+Seventy-eight states signed a document that says extraction does not
+inherently constitute national appropriation and that safety zones should be
+notified. It says nothing about the distribution of revenue. Its own text is
+silent on that question, and the silence is the point: the Accords were
+drafted to remove legal obstacles to activity, not to allocate its proceeds.
+A state that joins the Accords has bought permission to participate. It has
+not bought a share.
+ 
+
+ 
+ A crew seat is visible and disappears when the programme changes. A
+contract is visible and survives a change of administration. An interface
+standard outlives both. NASA's User's Guide commits the agency to ``the
+collaborative development of interoperability standards for lunar systems like
+power, docking, and communications''. Whoever writes that standard sets the
+terms on which every later system has to be built, and every later supplier
+has to meet them. This is the same mechanism the International
+Telecommunication Union has used for a century and a half --- and the subject
+of the next two chapters is what that mechanism has to show for itself.
+ 
+
+
+ 
+ 
+
+The Moon has no owner. That sentence is true, it is the foundation of the
+entire regime, and it is routinely used to mean several things that it does
+not mean. This chapter takes the Outer Space Treaty apart and establishes
+exactly what the non-appropriation rule does, what it leaves open, and what
+the treaty's own enforcement machinery can and cannot do.
+
+ 
+
+The Outer Space Treaty was adopted by the General Assembly on 19 December 1966
+(resolution 2222 (XXI)), opened for signature on 27 January 1967, and entered
+into force on 10 October 1967. As at 1 January 2026 it has 118 parties and 23
+signatories.
+
+Article I states the purpose:
+
+ 
+``The exploration and use of outer space, including the Moon and other
+celestial bodies, shall be for the benefit and in the interests of all
+countries, irrespective of their degree of economic or scientific development,
+and shall be the province of all mankind.''
+ 
+
+Article II is the one everybody quotes:
+
+ 
+``The Moon and other celestial bodies, and all other objects in space, are not
+subject to national appropriation by any claim of sovereignty, by means of use
+or occupation, or by any other means.''
+ 
+
+ 
+
+Three things, and the drafting is deliberate. A state may not claim
+ over the Moon; it may not take of it; and it may
+not take of it, or achieve the same result by ``any other
+means''. The third limb is the important one, because it forecloses the
+argument that a different legal form --- a licence, a lease, a service zone,
+a resource claim --- escapes the rule by not being called annexation.
+
+What the Article does not do is more consequential than what it does.
+
+It does not allocate. There is no authority in the Outer Space Treaty that
+can grant rights to anything, to anyone.
+
+It does not say that extraction is prohibited. This is the contested point and
+it deserves to be stated carefully rather than shouted. A signatory of the
+Artemis Accords reads Article II as governing and not as regulating the removal of material from it, and the
+Coalition for the Planet's Resources --- a group of states that includes
+several Accords signatories --- has argued the same case to the United Nations
+working group. That is a serious argument and this book does not dismiss it.
+
+It also does not answer who owns the extracted material. Article II is a rule
+about territory, not about goods. It says the Moon is not yours. It does not
+say that the rock you took off it is yours or is not yours.
+
+ 
+ Article II prohibits national appropriation of the Moon by sovereignty,
+use or occupation, or any other means. It does not allocate, and it does not
+regulate the ownership of extracted material.
+ The treaty's only enforcement machinery is Article IX : due regard, and a
+right to request consultation. There is no tribunal and no compulsory
+adjudication.
+ Article VIII settles who owns a spacecraft. Article II leaves who owns
+a kilogram of regolith open. That gap is where the entire dispute lives.
+ 
+
+ 
+
+Article II cannot carry the whole regime, and the other articles do a great
+deal of work that is easy to overlook.
+
+ makes states responsible for their national activities in
+space, including by the activities of non-governmental entities, and requires
+them to authorize and continuously regulate those activities. It is the hook
+on which the entire national licensing regime --- and the domestic laws that
+permit companies to extract and to own what they extract --- is hung.
+
+ makes the launching State absolutely liable for damage
+caused on the surface of the Earth or in the air, and liable for damage
+elsewhere in space on a fault basis.
+
+ is the one that most directly answers ``who owns it''.
+States shall establish jurisdiction and control over the objects they launch,
+and shall identify objects in their registries. It is the legal basis for the
+Registration Convention. And its consequence is easy to miss: a registered
+object remains the property of the launching State, and the launching State
+retains jurisdiction and control over it and over its personnel.
+
+So the treaty already solves one ownership problem. The spacecraft is the
+property of the launching State. The extraction payload is the property of the
+launching State. What is not solved is the ownership of what the payload
+brings back, or what it leaves on the ground.
+
+ supplies the only dispute mechanism the treaty has:
+states shall conduct their activities with due regard to the corresponding
+interests of all other states; a state that believes an activity may cause
+potentially harmful interference may request consultation; and states shall
+avoid harmful interference. Consultation is a request and a dialogue. It is
+not arbitration, and it has no deadline.
+
+ requires a state to inform the United Nations Secretary-
+General of the nature of any activities it plans to undertake in outer space,
+or on a celestial body, where such activities or their location might cause
+potentially harmful interference with activities of other states.
+
+ 
+
+The gap in Article II was filled, in a particular way, by domestic
+legislation. The McGill Institute of Air Space Law's survey of the Accords
+signatories' national space laws reports that five signatories have enacted
+provisions sanctioning the acquisition of private property rights in
+extracted space resources . Its abstract summarises the position:
+
+ 
+``This paper finds that there is a growing recognition of space resources
+activities but predominantly in the context of in-situ resource utilization to
+support further exploration, and predominantly in the Global North. It is only
+in a handful of countries, most with highly-developed space capabilities,
+including a few Global South members like India, where the Accords have led to
+acceptance of commercially exploiting space resources. Safety zones find no
+mention in the laws of any of the Accords' signatories.''
+ 
+
+The five are the United States, Japan, Luxembourg, India and the United Arab
+Emirates. That is the concrete content of the phrase ``a handful of
+countries'': five out of seventy-eight, at the survey's 31 July 2026 cut-off.
+
+It is worth being precise about what these laws do. They authorise a
+nationally licensed entity to extract resources and to own the material it
+extracts. They do not purport to give anyone the Moon. They are a statement
+that the extracting state, having complied with the Outer Space Treaty, will
+not be told by the other party that the rock is not its own.
+
+ 
+
+ 
+ The United Nations has never
+adjudicated it. No court has. The working group's draft of principles comes
+down on the same side as the Accords --- the language in the July 2026
+consolidated draft tracks Section 10 closely --- and that is significant
+because it means the reading is the one the international system is currently
+drifting towards. It is not, however, a holding, and a state that signs the
+Moon Agreement and not the Accords is bound by a different view of the same
+text.
+ 
+
+That last sentence is the hinge of this book. Two states that have both
+ratified the Outer Space Treaty, that have both read Article II, and that
+have both signed a document about lunar resources, hold incompatible
+positions on whether the material a lander brings back is the lander's
+property. Neither is a rogue. One reads a line in a treaty one way because of
+what it wants to build. The other reads it the other way because of what it
+wrote.
+
+The next chapter is about the document that the second group wrote, and the
+one instrument in the entire corpus that addresses the question this book was
+commissioned to answer.
+
+
+ 
+ 
+
+The Moon Agreement was adopted by the General Assembly on 5 December 1979 and
+entered into force on 11 July 1984. It has seventeen parties.
+
+It is the only binding instrument in the field that says anything at all about
+who should benefit from lunar resource extraction. That is a remarkable fact
+and it is very little discussed, because the Agreement is usually dismissed
+as a failed treaty --- and it is a failed treaty in terms of membership. It
+is not a failed treaty in terms of what it says.
+
+ 
+
+Here is Article 11 in full, as adopted. It is worth reading slowly, because
+every clause is doing work.
+
+ 
+ The moon and its natural resources are the common heritage of
+mankind, which finds its expression in the provisions of this Agreement, in
+particular in paragraph 5 of this article.
+
+ The Moon is not subject to national appropriation by any claim of
+sovereignty, by means of use or occupation, or by any other means.
+
+ Neither the surface nor the subsurface of the Moon, nor any part
+thereof or natural resources in place, shall become property of any State,
+international intergovernmental or non-governmental organization, national
+organization or non-governmental entity, or of any natural person. The
+placement of personnel, space vehicles, equipment, facilities, stations and
+installations on or below the surface of the Moon, including structures
+connected with its surface or subsurface, shall not create a right of
+ownership over the surface or the subsurface of the Moon or any areas thereof.
+The foregoing provisions are without prejudice to the international regime
+referred to in paragraph 5 of this article.
+
+ States Parties have the right to exploration and use of the Moon
+without discrimination of any kind, on the basis of equality and in accordance
+with international law and the terms of this Agreement.
+
+ States Parties to this Agreement hereby undertake to establish an
+international regime, including appropriate procedures, to govern the
+exploitation of the natural resources of the moon as such exploitation is
+about to become feasible. This provision shall be implemented in accordance
+with article 18 of this Agreement.
+
+ In order to facilitate the establishment of the international regime
+referred to in paragraph 5 of this article, States Parties shall inform the
+Secretary-General of the United Nations as well as the public and the
+international scientific community, to the greatest extent feasible and
+practicable, of any natural resources they may discover on the Moon.
+
+ The main purposes of the international regime to be established
+shall include: (a) The orderly and safe development of the natural resources
+of the moon; (b) The rational management of those resources; (c) The expansion
+of opportunities in the use of those resources; (d) An equitable sharing by
+all States Parties in the benefits derived from those resources, whereby the
+interests and needs of the developing countries, as well as the efforts of
+those countries which have contributed either directly or indirectly to the
+exploration of the moon, shall be given special consideration.
+
+ All the activities with respect to the natural resources of the
+moon shall be carried out in a manner compatible with the purposes specified
+in paragraph 7 of this article and the provisions of article 6, paragraph 2, of
+this Agreement.
+ 
+
+ 
+
+Clause 7(d) is the sentence in the epigraph of this book, and it is doing two
+things that are usually collapsed into one.
+
+The first is in the benefits
+derived from those resources . Not in the exploration, not in the science, not
+in the opportunity to participate: in the . That is a revenue clause. It is the only one in the corpus.
+
+The second is the qualifying phrase: ``whereby the interests and needs of the
+developing countries, as well as the efforts of those countries which have
+contributed either directly or indirectly to the exploration of the moon, shall
+be given special consideration''. Two entitlements, then. Developing countries
+get priority because they are developing. Countries that contributed to
+exploration get consideration because they contributed. A state that is small,
+new, and has contributed nothing gets the first. A state that is large and
+contributed early gets the second. A state that is small, new, and contributed
+nothing is in the worst position, and the clause does not pretend otherwise.
+
+Clause 3 is the one that makes clause 7 possible. Resources 
+are not property, and no station on the surface creates a right of ownership.
+That is the non-appropriation rule extended to the goods, and it is a much
+stronger statement than Article II of the Outer Space Treaty .
+
+Clause 5 supplies the trigger and the mechanism. The parties ``hereby
+undertake to establish an international regime, including appropriate
+procedures, to govern the exploitation of the natural resources of the moon
+ ''. And that obligation
+is to be implemented in accordance with Article 18 , which is the Agreement's
+dispute-settlement article --- so the regime, once established, comes with a
+procedure for settling disputes about it.
+
+Clause 6 is quietly important. The parties must inform the Secretary-General,
+the public and the scientific community of any natural resources they discover.
+An information duty that exists so that a regime can be designed on complete
+information rather than on a race.
+
+ 
+ Article 11(7)(d) is the only revenue-sharing clause in the entire body of
+space law: ``An equitable sharing by all States Parties in the benefits
+derived from those resources'', with special consideration for developing
+countries and for contributing states.
+ Article 11(5) sets a trigger --- the regime is to be established as
+exploitation ``is about to become feasible'' --- and binds it to the
+Agreement's own dispute-settlement article.
+ Article 11(3) forbids property in resources . The
+Agreement is not permissive about extraction; it simply assigns the rights
+to an international regime rather than to whoever digs.
+ 
+
+ 
+
+Forty-two years have passed since the Agreement was adopted. It has seventeen
+parties.
+
+The arithmetic of that number is the whole of the argument, and it is worth
+setting out precisely rather than rhetorically.
+
+ [htbp]
+ 
+ 
+ , as at 1 January 2026. 
+ 
+ @ p 0.42 p 0.30 X@ 
+ 
+ 
+ 
+Armenia, Australia, Austria, Belgium, Chile, Mexico, Morocco, Netherlands,
+Peru, Philippines, T urkiye, Uruguay (12) Kazakhstan, Kuwait, Lebanon,
+Pakistan, Venezuela (5) The United States, China, Russian Federation 
+ 
+ 
+ 
+
+Twelve of the seventeen are also Accords signatories. That is a higher
+overlap than the number of countries in either coalition would suggest, and it
+shows something the public framing usually misses: most of the Moon
+Agreement's parties have also signed the document that says extraction does
+not constitute appropriation. These are not opposing camps. They are states
+that have signed both and chosen not to ratify the treaty, because ratification
+would bind them to Article 11 and Section 10 does not.
+
+And the five that are not Accords signatories are worth a moment's attention.
+Kazakhstan, Pakistan and Venezuela are Moon Agreement parties. Venezuela is an
+International Lunar Research Station member and Pakistan is one too. So all
+three of the countries that are in the Moon Agreement but not in the Accords,
+except for Kuwait and Lebanon, are in the other coalition instead.
+
+The last row of the table is the finding of this book.
+
+ 
+ 
+ 
+
+That is not an accusation. It is a statement about the parties. The United
+States, China and Russia are not bound by Article 11. None of them is subject
+to the obligation in Article 11(5) to establish an international regime for
+the exploitation of lunar resources, and none of them is subject to the
+dispute-settlement procedure in Article 18.
+
+ 
+
+There is a second reading of the dormancy, and it is the more interesting one.
+
+Article 11(5) does not say the regime is to be established now, or at some
+convenient political moment. It says it is to be established ``as such
+exploitation of the natural resources of the moon ''. That is a factual trigger, not a political one, and it is a
+trigger that can be dated.
+
+ 
+ From 2027, NASA is targeting up to thirty robotic landings beginning in
+2027 under the accelerated CLPS cadence, with a CLPS 2.0 procurement capped
+at 6 billion over a ten-year ordering period and a fifteen-year execution
+timeline.
+ In 2028, Artemis IV is planned as the first crewed lunar landing since
+1972, with Artemis V to follow later the same year.
+ In Phase Three of the Moon Base , the payload mass capability rises to
+eight metric tonnes per lander and uncrewed cargo return is introduced, with
+roughly 150,000 kilograms delivered to the surface across twenty-eight
+landings.
+ The International Lunar Research Station is building toward a basic
+model at the lunar south pole, with its earliest precursor launches having
+slipped.
+ 
+
+None of this is exploitation in the sense Article 11 means --- nobody is
+selling lunar water to anybody yet. But the phrase is ``about to become
+feasible'', and the programme that would make it feasible is in its third
+decade with a funded procurement, a named landing cadence and a cargo-return
+capability on the roadmap.
+
+ 
+ The trigger in Article 11(5) is
+almost certainly a good-faith attempt to avoid the fate of treaties that
+commit parties to negotiate before they know what they are negotiating about.
+It has had an unintended effect. Because the trigger is factual, the parties
+that signed in 1979 and 1980 have had four decades in which to argue about
+the regime on the basis of a speculative resource economy, and the parties
+that will actually do the extracting have had no obligation to participate in
+the argument at all. The dormancy is not a failure of will. It is what happens
+when a trigger is written in physical terms and the physics arrives before the
+politics does.
+ 
+
+ 
+
+The obvious question is what Article 11 would do if it were actually in force
+among the three lunar powers. The answer is in the text.
+
+The regime's stated purposes are the orderly and safe development of the
+resources, their rational management, the expansion of opportunities in their
+use, and equitable sharing of the benefits, with special consideration for
+developing countries and for contributing states. Clause 8 requires all
+resource activities to be carried out compatibly with those purposes. Clause 4
+guarantees the right to exploration and use without discrimination.
+
+That is a workable framework on paper. It has two weaknesses that a critic
+would press, and they should be pressed here.
+
+The first is that ``equitable sharing'' is undefined. There is no formula in
+the Agreement, no allocation key, no institution named, and no mechanism for
+computing what a share would be. An obligation to share equitably, without a
+way of computing what equitable means, is close to unusable.
+
+The second is Article 3. A regime that confirms that resources in place cannot
+become property, and that stations do not create ownership, has to allocate
+something else --- and it has to allocate it among seventeen parties, none of
+whom will be doing the extracting.
+
+Neither weakness is fatal, and both are fixable by the same instrument that
+would be needed anyway. The chapter that follows asks what a fix would have
+to contain.
+
+ 
+ 
+
+The Agreement is not dead. It has seventeen parties, a live trigger condition
+that is being approached, a working group inside the United Nations system
+working on the principles it requires, and the only benefit-sharing clause in
+the entire corpus of space law. What it lacks is parties. That is a very
+different thing from lacking an answer, and the difference matters, because
+the answer is already drafted and it would only take ratifications to make it
+operative.
+ 
+
+
+ 
+ 
+
+The Artemis Accords are four pages long. This chapter is about the two
+sections of them that matter for money, and about the silence in the middle
+of both.
+
+ 
+
+Here is Section 10 in full, as adopted on 13 October 2020.
+
+ 
+ The Signatories note that the utilization of space resources can
+benefit humankind by providing critical support for safe and sustainable
+operations.
+
+ The Signatories emphasize that the extraction and utilization of
+space resources, including any recovery from the surface or subsurface of the
+Moon, Mars, comets, or asteroids, should be executed in a manner that complies
+with the Outer Space Treaty and in support of safe and sustainable space
+activities. The Signatories affirm that the extraction of space resources
+does not inherently constitute national appropriation under Article II of the
+Outer Space Treaty, and that contracts and other legal instruments relating to
+space resources should be consistent with that Treaty.
+
+ The Signatories commit to informing the Secretary-General of the
+United Nations as well as the public and the international scientific
+community of their space resource extraction activities in accordance with the
+Outer Space Treaty.
+
+ The Signatories intend to use their experience under the Accords to
+contribute to multilateral efforts to further develop international practices
+and rules applicable to the extraction and utilization of space resources,
+including through ongoing efforts at the COPUOS .
+ 
+
+Four paragraphs. Three of them are about legality, and one of them is about
+multilateralism, and not one of them is about distribution.
+
+Paragraph 1 says resource use is good for humankind. Paragraph 2 says
+extraction is lawful and that contracts should match the treaty. Paragraph 3
+says tell the Secretary-General. Paragraph 4 says the signatories intend to
+help multilateralise the rules.
+
+Read them together and the scope of the document is clear. It removes a legal
+objection, it imposes a transparency obligation, and it commits to
+multilateralism. It does not create entitlements, and it does not say what
+happens to the money.
+
+ 
+
+Section 11 is the deconfliction section, and it contains the mechanism that
+will decide who ends up controlling which piece of the Moon. It is long, and
+it is worth reading because its structure is instructive.
+
+Paragraph 1 reaffirms the treaty's due regard and harmful interference
+principles. Paragraph 3 gives any signatory that believes it may suffer
+harmful interference the right to request consultations. Paragraph 4 commits
+signatories to refrain from intentional harmful interference. Paragraph 5
+commits them to share information about the location and nature of activities
+where there is reason to believe interference may result.
+
+Paragraphs 6 to 11 are the substance: the safety zone . A signatory authorising
+an activity commits to notifying others and coordinating to avoid harmful
+interference; the area in which that happens is called a safety zone, and it
+is defined as ``the area in which nominal operations of a relevant activity or
+an anomalous event could reasonably cause harmful interference''. Four
+principles follow: the size and scope should reflect the nature of the
+operations; they should be determined ``in a reasonable manner leveraging
+commonly accepted scientific and engineering principles''; safety zones
+``will ultimately be temporary, ending when the relevant operation ceases''; and
+signatories should promptly notify each other and the Secretary-General of
+their establishment, alteration or end.
+
+Paragraph 11 is the one to dwell on, because it contains the concession that
+makes the whole thing legally defensible:
+
+ 
+``The Signatories commit to respect the principle of free access to all areas
+of celestial bodies and all other provisions of the Outer Space Treaty in
+their use of safety zones.''
+ 
+
+That sentence is doing an enormous amount of work. It is what allows a
+signatory to say that a safety zone is not a claim of sovereignty. It is also
+the reason the McGill survey's finding matters so much: the McGill paper
+reports that safety zones ``find no mention in the laws of any of the Accords'
+signatories'', and separately that the Accords' signatories intend to
+``develop international practices, criteria, and rules'' for them. The
+mechanism is in the political document and nowhere in the domestic law, which
+means it cannot be enforced by anyone and can be withdrawn by whoever does
+not want to honour it.
+
+ 
+ Section 10 has four paragraphs. Three concern legality and transparency.
+None concerns the distribution of proceeds. The omission is total and
+deliberate.
+ Section 11's safety-zone mechanism is what will decide which piece of
+the Moon is worked by whom, and it is explicitly a deconfliction mechanism
+rather than a property mechanism: safety zones are temporary, they end when
+the operation ceases, and free access to all areas of celestial bodies is
+reaffirmed.
+ Paragraph 4 of Section 10 commits the signatories to multilateralise
+the rules through the COPUOS. The multilateralisation is promised; the
+benefit-sharing is not.
+ 
+
+ 
+
+ [htbp]
+ 
+ 
+ 
+ 
+ 
+
+ puts the four instruments side by side on the single
+question this book was commissioned to answer. does
+the same thing in words.
+
+ [htbp]
+ 
+ 
+ , UNGA
+Resolution 51/122, and the Artemis Accords. 
+ 
+ @ p 0.23 X@ 
+ 
+ 
+ 
+Outer Space Treaty, Article I Exploration and use ``shall be for the
+benefit and in the interests of all countries'' and ``the province of all
+mankind''. A principle; no mechanism. 
+Moon Agreement, Article 11 (7)(d) An international regime with ``an
+equitable sharing by all States Parties in the benefits derived from those
+resources'', with special consideration for developing countries and for
+contributing states. Binding on 17 parties. 
+Benefits Declaration , UNGA Res 51/122 Outer space exploration ``shall be
+carried out for the benefit and the interest of all States, irrespective of
+their degree of social, economic or scientific and technological development''.
+Non-binding; adopted 13 December 1996. 
+Artemis Accords, Section 10 Nothing. Extraction does not inherently
+constitute national appropriation; contracts should be consistent with the
+Outer Space Treaty; the signatories intend to help multilateralise the rules.
+Non-binding; 78 signatories. 
+International Lunar Research Station Nothing. The principles are not
+public. 
+ 
+ 
+ 
+
+The pattern is hard to see once you have read enough documents, so it is worth
+stating plainly.
+
+Two of the five instruments contain a benefit-sharing principle: the Moon
+Agreement and the Benefits Declaration. Both are non-binding on the states
+that matter, and the Moon Agreement is binding on seventeen states, none of
+which will land a person on the Moon.
+
+Three of the five contain nothing: the Accords, the Outer Space Treaty
+beyond its opening principle, and the International Lunar Research Station.
+
+And the instrument with the most signatories is the one that says least.
+
+ 
+
+ 
+ The Moon has no owner in law because
+Article II of the Outer Space Treaty forbids national appropriation, and it
+has no owner in practice because the only instrument that says how the
+proceeds of lunar extraction are to be shared has seventeen parties, and the
+three states that will do the extracting are not among them. The instrument
+that replaced the obligation to share is a political commitment, made by the
+United States and joined by seventy-eight states, which says that extraction
+is legal, that you should tell the Secretary-General, and that you should
+help multilateralise the rules later.
+ 
+
+There is a version of this that is a failure story, and it is the version
+most people tell. The version this book tells is different, and it is not
+comfortable in the way that failures are comfortable.
+
+The Accords were not written to solve the distribution problem. They were
+written to solve a different and very real problem: that in 2020 the only
+operational reading of Article II available to a state that wanted to extract
+resources was the restrictive one, and that reading was being defended by
+states with no plans to extract anything. Section 10 removes that obstacle.
+It is a successful document doing exactly what it was designed to do.
+
+What has happened is that the document which removed the legal obstacle has
+become the de facto governing framework --- seventy-eight states, a safety
+zone mechanism, a transparency duty, and a multilateralisation commitment ---
+without ever acquiring the one piece of machinery that would make the
+result equitable. And the multilateralisation it promises, in Section 10(4),
+has produced a working group that is four years from a set of principles that
+are themselves non-binding.
+
+ 
+
+One more paragraph of the Accords is worth quoting, because it removes a
+familiar evasion.
+
+Section 13(2) records that the United States will maintain the original text
+and transmit a copy to the Secretary-General of the United Nations, ``which is
+not eligible for registration under Article 102 of the Charter of the United
+Nations, with a view to its circulation to all the members of the Organization
+as an official document of the United Nations''.
+
+The document says, in its own final provisions, that it is not a treaty. It
+cannot be registered as one. There is no ratification, no depositary, no
+compliance mechanism beyond the consultation provision in Section 11(3), and
+no amendment procedure. Section 13(1) commits the signatories to ``periodically
+consult to review the implementation of the principles'', which is the whole
+of its institutional machinery.
+
+This is not a criticism of non-binding instruments. Non-binding instruments
+do most of the work of international law, and the Accords have done a great
+deal of it. It is a statement of what kind of instrument this is, and the
+kind determines what it can be asked to do. A non-binding political commitment
+can create expectations. It cannot allocate a revenue share, because it has no
+parties that owe anything to each other and no forum that can hear a dispute.
+
+ 
+ 
+
+It is the framework for the of lunar resource extraction, and
+the framework is what everyone says it is: a set of political commitments on
+transparency, safety and interoperability, with a multilateralisation
+promise attached. The sharing question is not a detail to be worked out
+later; it is the question the Moon Agreement was written to answer, and the
+reason it was written is that without an answer the extraction is a race.
+ 
+
+The next chapter follows that multilateralisation promise to the working group
+in Vienna that is currently discharging it, and asks how the clock is running.
+
+
+ 
+ 
+
+Section 10(4) of the Accords commits its signatories to help multilateralise
+the rules ``including through ongoing efforts at the COPUOS ''. This chapter
+follows that commitment into the room where it is being discharged, and reads
+the clock.
+
+ 
+
+At its sixtieth session, in 2021, the Legal Subcommittee of the Committee on
+the Peaceful Uses of Outer Space decided to establish a working group under
+the agenda item on the general exchange of views on potential legal models for
+activities in the exploration, exploitation and utilisation of space
+resources. Andrzej Misztal of Poland was the Chair and Steven Freeland of
+Australia the Vice-Chair.
+
+At its sixty-first session, in 2022, the working group agreed that it would
+henceforth be named the Working Group on Legal Aspects of Space Resource
+Activities. Its detailed workplan and methods of work are contained in
+A/AC.105/1260, annex II, appendix, and its mandate and terms of reference come
+from A/76/20, annex III.
+
+The terms of reference contain a sentence that is easy to miss and that
+matters for the argument of this book. Paragraph (d) says the working group
+``shall be open to all States members of the Committee, and participation of
+developing and emerging spacefaring countries shall be encouraged''.
+
+Every state in the world is a member of the Committee. That is the point of
+the forum, and it is the reason the working group's outputs, if they ever
+become real, would bind a much wider constituency than the Accords. It is
+also why the working group's pace is what it is.
+
+ 
+
+ [htbp]
+ 
+ 
+ 
+ 
+ 
+
+ is the timeline. The workplan is a five-year plan for
+2023 to 2027, and the entries for the last two years are worth quoting
+because they are the whole of what remains.
+
+For 2026:
+
+ 
+``(a) Final review and refinement of the summary of discussions on the
+existing legal framework for such activities, as well as of the assessment of
+the benefits of further development of a framework for such activities;
+(b) Prepare a draft set of initial recommended principles for such activities
+by the Chair and Vice-Chair of the Working Group, supported by the
+Secretariat, taking into account the need to ensure that they are carried out
+in accordance with international law and in a safe, sustainable, rational and
+peaceful manner;
+(c) Exchange of views and compilation of views expressed on possible areas for
+further work of the Legal Subcommittee and recommended next steps, which may
+include the development of potential rules and/or norms, for activities in the
+exploration, exploitation and utilization of space resources , including with
+respect to related activities and benefit-sharing, taking into account the
+summary of discussions on the study of the existing legal framework for such
+activities, as well as the assessment of the benefits of further development
+of a framework for such activities and the draft set of initial recommended
+principles for such activities.''
+ 
+
+For 2027:
+
+ 
+``(a) Finalization of a set of initial recommended principles for such
+activities for the consideration of and consensus agreement by the Committee,
+followed by possible adoption by the General Assembly as a dedicated resolution
+or other action;
+(b) Adoption by the Committee of a final report of the Working Group,
+incorporating the results of each of the activities undertaken by the Working
+Group in accordance with its mandate, as appropriate.''
+ 
+
+Read that carefully and the shape of the remaining work is clear. The output
+of the working group is a set of . They
+are to be finalised in 2027, considered for by
+COPUOS, and then adopted by the General Assembly as a
+dedicated resolution or other action.
+
+ 
+ The working group was established in 2021 and renamed in 2022. Its
+mandate runs to 2027. Its output is a set of , for consensus in the Committee and possible adoption by the
+General Assembly.
+ ``Possible adoption'' is the operative phrase. Nothing in the workplan
+commits any state to adopt anything.
+ Note what 2026 item (c) says the principles must be ``consistent with
+international law'': the working group is drafting inside the existing treaty
+framework, not replacing it, and it cannot by itself create the benefit-sharing
+obligation that Article 11 of the Moon Agreement contains and that the Outer
+Space Treaty does not.
+ 
+
+ 
+
+The record is: drafts. The Working Group's outputs, in order, have been a
+preliminary summary by the Chair, updated summaries, an initial draft set of
+recommended principles prepared by the Vice-Chair and circulated in March 2025,
+successive updated drafts through April 2026, and a consolidated draft set of
+initial recommended principles dated July 2026.
+
+The July 2026 consolidated draft is drafted as a General Assembly text and is
+expressly non-binding. Its most-cited clause tracks Section 10 of the Accords
+closely, stating both that nothing in it should be interpreted as
+``authorizing or enabling national appropriation of outer space'' and that
+``the extraction of space resources in compliance with the Outer Space Treaty 
+does not inherently constitute national appropriation''.
+
+That is a significant thing for a United Nations document to contain. It is
+the first time the multilateral process has adopted the reading of Article II 
+that the Accords have been asserting since 2020. But it is a set of
+recommended principles, in a draft, on the way to a possible resolution that
+has not been adopted by anybody.
+
+ 
+
+The consolidated summary of views, A/AC.105/C.2/2026/CRP.10 of 15 April 2026,
+runs to twenty-three pages and is the best available picture of the fault
+lines. Three passages matter most.
+
+The first is a delegation's view that a comprehensive legal regime for space
+resource activities should be desirable, and that it should encompass
+elements regulating jurisdiction, responsibility and title; cooperation, due
+regard, avoidance of harmful impact, and safety zones; technical standards and
+monitoring; ; and institutional
+aspects such as a registry, dispute settlement mechanism, and regular review.
+
+The same passage names its own precedents: ``existing frameworks for managing
+international common resources, including the International Seabed Authority,
+the International Telecommunication Union (ITU) frequency spectrum management,
+and the Antarctic Treaty System, could serve as guidance for developing
+governance of space resources.''
+
+That sentence is the whole of Part IV of this book in one delegation's
+submission. The International Telecommunication Union is named, inside the
+United Nations system, as a working precedent for allocating a common
+resource on the Moon.
+
+The second passage is a delegation arguing that space resources should be
+understood broadly --- ``including water, oxygen, propellant, materials for
+habitats, radio frequencies, orbits, and solar energy'' --- and that it is
+advisable to focus initial work on resources within reach of human
+capabilities, in particular in-situ resource utilisation , ``while respecting
+that other forums govern orbits, frequencies, and solar energy''.
+
+That is an explicit carve-out for the frequency and orbit layers, and it is
+the most important sentence in the document for the argument of this book.
+A delegation is proposing, in the room of the working group, that lunar
+spectrum be handled by the ITU and not by the working group.
+
+The third is a delegation arguing that the view of some that the Accords
+underscore essential principles for space resource activities, including
+respect for the rule of law, transparency, open science, interoperability,
+avoiding harmful interference, and peaceful exploration and use of outer
+space, ``could serve as a starting point for future multilateral work'' ---
+and that any rules should prioritise practical concerns such as
+non-appropriation, coordination among actors, mutual assistance, safe and
+orderly development, strengthened regulation of non-governmental actors, and
+``sustainability of resources to achieve intergenerational equity''.
+
+ 
+ ``Sustainability of
+resources to achieve intergenerational equity'' is there. Benefit-sharing is
+not. The list of things the rules should prioritise contains every word
+except the one this book is about.
+ 
+
+And a delegation proposing that unilateral national measures, ``including
+attempts to legalize appropriation of extracted resources or establish
+exclusionary safety zones, would fragment international space law and must be
+addressed solely within the Committee and Working Group framework''. That is
+the position of a state that wants the multilateral process to be the only
+route, which is coherent, and it is the position of a state that does not
+want a bilateral alternative.
+
+ 
+
+ 
+ No. Not in
+its current mandate, not on its current timetable, and not with its current
+output.
+ 
+
+Three reasons, and they are structural rather than matters of effort.
+
+The first is the output itself. ``Initial recommended principles'' that are
+then offered for consensus agreement and possible General Assembly adoption
+are a mechanism for producing a politically safe text. A document that says
+lunar activity should benefit all countries, that transparency matters, that
+states should consult, and that nobody may appropriate the Moon, is
+consensual in a way that a revenue formula is not.
+
+The second is the membership. The working group is open to all States members
+of the Committee, and participation of developing and emerging spacefaring
+countries is encouraged. But the three states that will do the extracting are
+in the room as sovereigns whose national laws already permit extraction and
+whose extraction programmes are funded. They have no obligation to agree to a
+benefit-sharing formula, and they have every reason to prefer a text that
+leaves the question to a later conference.
+
+The third is the mandate constraint that the workplan itself states: the
+principles must be consistent with international law. The Outer Space Treaty
+contains no revenue-sharing obligation. Article I's ``for the benefit and in
+the interests of all countries'' is a principle, and a General Assembly
+resolution restating a principle adds nothing to the enforceability of the
+extraction. A benefit-sharing regime that has to be consistent with a treaty
+that does not require benefit-sharing cannot create one.
+
+ 
+ It can deliver a text
+that the Accords' signatories will point to as multilateral recognition of
+their reading of Article II; it can deliver a vocabulary --- safety zones,
+harmful interference, transparency, registration of activities --- that
+becomes the common language of lunar operations; and it can put the question
+of benefit-sharing on the agenda of every subsequent conference, which is
+where the Moon Agreement's Article 11(5) needs it to be. Those are real
+achievements and they are worth having. They are not a revenue formula, and
+they should not be described as one.
+ 
+
+There is one other thing the working group has done that is more important
+than its drafts, and it is the subject of the next two chapters: it has named
+the International Telecommunication Union, inside a United Nations document,
+as a precedent for managing a common resource. Part IV is about what the
+Telecommunication Union has actually done, and it is the only part of this
+book where the answer to ``has anybody ever done this before'' is yes.
+
+
+ 
+ 
+
+There is exactly one case in the history of international law in which a
+scarce, physically fixed, non-reproducible resource has been allocated to the
+whole world by formula, administered by a standing body, and policed by a
+binding treaty. It is not lunar. It is the geostationary orbit , and it is
+worth studying closely, because it is the only working answer anybody has to
+the question this book is asking.
+
+ 
+
+A geostationary satellite sits in a single orbit at 35,786 kilometres above
+the equator, moving at the same angular rate as the Earth turns. The orbit is
+a ring. It cannot be made bigger. There is room for a finite number of
+satellites in it, and the number is finite because the satellites have to be
+spaced far enough apart not to interfere with each other's downlink.
+
+This is the Moon's problem exactly, with one difference that turns out not to
+matter much. Lunar landing sites cannot be reproduced either, they are fixed
+in place, and they are limited in number because two landers at the same place
+is a collision. The polar permanently shadowed regions where the ice is are a
+finite set of craters. The southern pole's sunlit ridges are a finite set of
+ridges. Both are a ring --- sorry, a set of points on a sphere --- where
+physically limited, and both must be allocated among states that all claim
+them.
+
+And the geostationary orbit was allocated by a formula, in a treaty, by a
+standing body, with an equity principle written into the founding text, and
+the whole arrangement is still running.
+
+ 
+
+Article 44 of the Constitution of the International Telecommunication Union 
+is the provision. Here it is, as it stands in the 2023 text published by the
+Union:
+
+ 
+``In using frequency bands for radio services, Member States shall bear in
+mind that radio frequencies and any associated orbits, including the
+geostationary-satellite orbit, are limited natural resources and that they
+must be used rationally, efficiently and economically, in conformity with the
+provisions of the Radio Regulations , so that countries or groups of countries
+may have equitable access to those orbits and frequencies, taking into account
+the special needs of the developing countries and the geographical situation of
+particular countries.''
+ 
+
+Every word of that sentence is load-bearing for the argument of this book.
+
+ is the recognition that the resource is
+scarce and cannot be manufactured. It is the same recognition the Moon
+Agreement makes in Article 11 (3) when it says resources in place cannot
+become property.
+
+ is the interest of the capable
+states: do not waste it.
+
+ is the interest of the states that cannot get there on
+their own.
+
+ is the equity clause, and
+it is the clause that a formula has to give content to.
+
+The Radio Regulations, which the Constitution makes binding on all members,
+supply the machinery.
+
+ 
+
+This is the part that matters most for the Moon, and it is not what most
+accounts of the ITU say.
+
+The Union's space plans --- Appendices 30, 30A and 30B of the Radio
+Regulations --- reserve a portion of the spectrum and a predetermined orbital
+position for member state. Each country has, in effect, its own
+slot in the geostationary orbit and its own allocation of frequencies, held
+in common and available for its use. The Union's own summary of the regime
+describes the effect: the plans, with their associated procedures, ``guarantee
+for each country equitable access to the spectrum/orbit resources, thereby
+safeguarding their basic rights'', and they exist because a number of
+administrations, ``mainly of developing countries'', were not in a position
+to use the resource when the plans were drawn up.
+
+That is a universal formula. Every country gets a piece. A country that
+cannot use its piece yet still holds it.
+
+The rest of the spectrum is not allocated that way. Resolution 218 
+(Bucharest, 2022) of the Plenipotentiary Conference states the position
+exactly:
+
+ 
+``... a portion of the frequency spectrum and associated satellite-orbit
+resources in the Radio Regulations has been reserved for worldwide and regional
+plans using the GSO, which have been established by assigning orbital positions
+and certain frequency bands to each Member State of the Union; however, the
+remaining frequency bands are accessible on a `first come , first served'
+basis.''
+ 
+
+So the regime has two halves. A reserved half, allocated by formula to
+everybody. And an open half, allocated by speed.
+
+ 
+ The geostationary orbit was allocated by two mechanisms at once: a
+formula that reserved a position and a band for every member state, and a
+first-come-first-served remainder.
+ The formula is in the Constitution and the Radio Regulations. The
+first-come remainder is where the capable states got theirs.
+ Resolution 218 records that the reserved plans have not worked
+perfectly: some national assignments and allotments, ``especially those of
+developing countries'', have been ``severely degraded over time, making it
+difficult for these countries to use them''.
+ 
+
+ 
+
+It would be dishonest to present the geostationary precedent as a success
+story, because the Union's own Plenipotentiary Conference says it is not.
+
+Resolution 218, adopted in Bucharest in 2022, opens by recalling that the
+worldwide and regional fixed-satellite and broadcasting-satellite plans were
+established ``with a view to achieving the objective of guaranteeing equitable
+access to the geostationary-satellite orbit (GSO) for all Member States of the
+Union''; and then records, in the same breath, that ``some of these national
+frequency assignments and allotments, especially those of developing countries
+in the Regions 1 and 3 BSS plan and in the FSS plan, have been severely
+degraded over time, making it difficult for these countries to use them''. The
+Resolution notes that the Radiocommunication Bureau collects and publishes
+statistics on additional uses, suppressions and the degradation of planned
+assignments and allotments, ``which demonstrate the nature and extent of the
+issue''.
+
+And it names the cause, in its third recital:
+
+ 
+``... developing countries, least developed countries (LDCs), small island
+developing states (SIDS) and landlocked developing countries (LLDCs) face a
+lack of resources and expertise to address the complexities of the
+coordination processes.''
+ 
+
+ 
+ 
+First, a formula can be written, agreed and administered: it was, and it is
+binding. Second, a formula does not survive contact with a capable state
+unless it is enforced: the reserved positions degraded because the capable
+states kept improving their own networks, and there was no mechanism to stop
+them. Third, the open remainder will be taken by whoever arrives first and
+can complete the coordination, which means the capable states, and the
+first-come remainder is where the interesting capacity went. Fourth, and most
+importantly: whoever writes the formula decides what ``equitable'' means, and
+the writer of the formula is the state with the largest existing interest in
+how the formula is written.
+ 
+
+ 
+
+ [htbp]
+ 
+ 
+ 
+ 
+ 
+
+The connection is not a metaphor. It is structural, and it has three
+components.
+
+The first is that the Moon has a spectrum problem before it has a mining
+problem, and the spectrum problem is exactly the geostationary problem. A
+lander needs a frequency allocation to talk to Earth. A rover needs one to
+talk to a relay. Two operators in the same crater need compatible
+allocations or they interfere with each other. The technical constraint is
+the same constraint that made the geostationary orbit a scarce resource: a
+finite band, a physical overlap, and interference as the measure of
+exclusion.
+
+The second is that the radio layer is the one layer on the Moon where the
+international community has already agreed to do this by formula, in a
+binding instrument, and where a standing body with a technical secretariat
+already exists. Chapter looks at what it has actually
+decided about the Moon.
+
+The third is the warning. The geostationary precedent says that a formula
+without an enforcement path produces degradation, not equity; and that a
+formula written by the states with the largest existing stake will be written
+to their advantage, and that the only defence against that is a forum in
+which the small states have a vote and a procedural instrument that survives
+their absence.
+
+ 
+ Whoever allocates first allocates fairly
+or unfairly for as long as the allocation lasts.
+ 
+
+That is the geostationary lesson in one sentence, and it is the sentence that
+Part V has to take seriously. It is also the reason the book does not propose
+a lunar revenue formula without a forum and an enforcement path: a formula
+without those two is not an equitable allocation, it is a first-come
+first-served allocation with a chart.
+
+
+ 
+ 
+
+While the COPUOS working group writes its principles in Vienna, another
+United Nations body is already doing the thing the working group has been
+asked to study: allocating a scarce lunar resource by formula, inside a
+binding treaty, with an equity clause in the founding text.
+
+The International Telecommunication Union does not know it is doing this.
+That is the most interesting fact in this chapter.
+
+ 
+
+At the World Radiocommunication Conference in Dubai in 2023, the member states
+adopted a new agenda item on lunar radiocommunications for the next conference
+and a resolution to drive the studies. Resolution 680 (WRC-23) is titled:
+
+ 
+``Studies on frequency-related matters, including possible new or modified
+space research service (space-to-space) allocations, for future development of
+communications on the lunar surface and between lunar orbit and the lunar
+surface.''
+ 
+
+It is a study resolution. It does not allocate anything. What it does is
+name the frequency ranges that will be studied for lunar surface-to-lunar
+orbit and lunar surface-to-Earth communications, and it instructs the ITU
+Radiocommunication Sector to bring the results to the 2027 conference.
+
+The bands named are, in the resolution's own text:
+
+ 
+``-- 390-406.1 MHz, 420-430 MHz and 440-450 MHz, limited to outside the SZM
+-- 2 ,400-2 ,690 MHz, 3 ,500-3 ,800 MHz, 5 ,150-5 ,570 MHz,
+5 ,570-5 ,725 MHz, 5 ,775-5 ,925 MHz, 7 ,190-7 ,235 MHz,
+8 ,450-8 ,500 MHz and 25.25-28.35 GHz.''
+ 
+
+And the resolution's own findings are worth reading, because they are the
+first formal statement of the lunar resource problem by a treaty body:
+
+ 
+``considering g) that the interests of scientific discovery and space
+exploration are of a global nature;'' 
+``recognizing e) that dedicated frequencies are needed in the lunar vicinity
+for local communications between systems operating on the lunar surface and
+between systems in lunar orbit and systems on the lunar surface;'' 
+``noting a) that Section V of Article 22 addresses protection of radio
+astronomy in the SZM;'' 
+``noting b) that Recommendation ITU-R RA.479-5 relates to the protection of
+frequencies for radioastronomical measurements in the SZM, with a view to
+preserving the unique radioastronomical capabilities in this zone.''
+ 
+
+ 
+ Resolution 680 (WRC-23) creates a study cycle, not an allocation. It
+names eight frequency ranges for lunar surface and lunar-orbit communications
+and asks for the results at WRC-27 .
+ It records that the interests of scientific discovery and space
+exploration ``are of a global nature'' --- in a binding treaty instrument, in
+the ITU's own voice.
+ It notes that Section V of Article 22 of the Radio Regulations already
+addresses protection of radio astronomy in the shielded zone of the Moon. The
+instrument has been extended to the Moon's far side before any landing has
+been planned there.
+ 
+
+ 
+
+The shielded zone of the Moon is the volume on the far side that is permanently
+out of radio contact with the Earth, because the Moon itself blocks the
+direct path. The resolution explains why it matters, and the reason is
+atmospheric rather than commercial:
+
+ 
+``considering f) that the shielded zone of the Moon (SZM) and the absence of
+appreciable water vapour and oxygen in the lunar atmosphere allow for
+radioastronomical observations which are not possible on Earth.''
+ 
+
+No oxygen, no water vapour, no ionosphere. It is the best low-frequency radio
+observatory available anywhere, and it is only available because the Moon
+blocks the noise from Earth. Article 22 of the Radio Regulations already
+contains a section devoted to it.
+
+This is worth pausing on, because it is a piece of lunar resource governance
+that nobody planned and nobody argued about. Before anyone had landed on the
+far side, before anyone had proposed extracting ice from it, the Radio
+Regulations had already designated it as something to be protected, because
+the treaty that governs radio resources had to cope with the fact that the
+Moon has a far side.
+
+It is also the strongest available argument that the Moon's spectrum is
+already being allocated as a common resource, under a treaty, by a body with
+equitable-access obligations.
+
+ 
+
+In October 2026, the International Telecommunication Union's Plenipotentiary
+Conference in Doha considered a draft new resolution on lunar spectrum. Its
+history in the document system is itself instructive, and this book reports it
+exactly as the Union's own document list records it.
+
+China and the Russian Federation submitted the proposal as contribution 86 on
+19 October 2026, as a draft new resolution titled . The contribution was then
+ , and the same content was re-posted as contribution 102 with
+Brazil added as a co-sponsor, on the same date. In the Union's own indexing the
+proposal now carries the reference B/CHN/RUS/102/1.
+
+That is a small bureaucratic fact with a large meaning: the proposal that
+would put an equity principle into the ITU's governing instrument for the Moon
+gained a sponsor from the Global South --- Brazil --- between being filed and
+being considered, and in the process became a joint China, Brazil and Russian
+Federation text rather than a China--Russia one. Whether that was a
+coincidence of scheduling or a negotiated outcome, the public record does not
+say.
+
+The operative text of the draft resolution is short and it is direct.
+
+ 
+``resolves
+
+1 to emphasize that the utilization of radio frequencies on and around the
+Moon shall abide by general principles of rationality, efficiency, equity,
+non-discrimination, sustainability, international cooperation;
+
+2 to incorporate spectrum demands generated by lunar exploration, development
+and utilization into the long-term regulatory system of ITU, and advance the
+establishment of a transparent, stable and unified spectrum management
+regime;
+
+3 to adopt an equitable and inclusive approach to spectrum management, and
+guarantee non-discriminatory access to frequency resources for all countries
+and mission operators,''
+ 
+
+And the resolution's recitals ground the principle in the Outer Space Treaty 
+and name the constituency it is for:
+
+ 
+``recognizing a) that all countries must have the same rights to explore and
+use the Moon peacefully, and that corresponding efforts should be made to
+ensure equitable participation, strengthen international cooperation, uphold
+the principles of thorough consultation, common contribution and benefit
+sharing, and take into account the legitimate demands of traditional space
+powers, emerging space nations and developing countries;'' 
+``recognizing c) that spectrum management for lunar activities shall follow
+the precautionary principle, intergenerational equity and long-term
+sustainability, so as to promote the safe, orderly and sustainable development
+of lunar activities.''
+ 
+
+ 
+
+ [htbp]
+ 
+ 
+ 
+ 
+ 
+
+Read the recitals again and compare them with the instruments in Part III.
+
+``The principles of thorough consultation, common contribution and benefit
+sharing'' --- that is the Moon Agreement 's Article 11 language, in a document
+that is not about the Moon Agreement.
+
+``Traditional space powers, emerging space nations and developing countries''
+--- that is the constituency the Moon Agreement's Article 11(7)(d) is written
+for.
+
+``Intergenerational equity'' --- that is the language of the COPUOS working
+group's own consolidated summary, which the working group recorded as one of
+the practical concerns that any rules should prioritise.
+
+And it is in a document with a forum (the Plenipotentiary Conference ), a
+formula (equitable access to frequency resources, with an equity clause in
+the Constitution behind it), and an enforcement path (the Radio Regulations
+are binding, and the Radiocommunication Bureau coordinates, notifies and
+adjudicates the interference that a frequency allocation is for).
+
+ 
+ The closest thing to an equitable
+allocation of a lunar resource that exists in the world today is being written
+by China, Brazil and Russia, inside the telecommunications body, using the
+principles that the Moon Agreement contains and the Outer Space Treaty does
+not --- and it is being written about , not about minerals.
+ 
+
+That is not a comfortable place for a book whose owner wanted a way to pay
+smaller nations to land. It is where the evidence is.
+
+ 
+ 
+
+The allocation of a frequency has nothing to do with ownership and everything
+to do with access. Two operators in the same crater who hold incompatible
+allocations interfere with each other, and interference on the Moon is
+resolved by whoever has the better antenna. The ITU's equitable-access
+principle is not a diplomatic nicety; it is the mechanism by which a small
+state's link to Earth is protected from a large state's link to Earth. It is
+the same function that Article 11(7)(d) would perform for revenue. It is
+simply being performed on the spectrum, in the spectrum's own forum, under
+the spectrum's own treaty, and it is happening now.
+ 
+
+ 
+ It is a draft, before a
+conference, and it is not yet agreed. Its ``resolves'' clauses are framed as
+emphases and directions to the Radiocommunication Sector rather than as
+allocations of orbital or site positions. And it is a resolution of a
+telecommunications union, not of the United Nations General Assembly, so
+whatever it produces will have the legal character of the Radio Regulations
+and not of a General Assembly resolution on outer space. None of that
+weakens the point, though. The proposal on the table would put ``guarantee
+non-discriminatory access to frequency resources for all countries and mission
+operators'' into the governing instrument of a United Nations specialised
+agency. That sentence does not currently exist anywhere in space law. It is
+being proposed.
+ 
+
+Part V takes the three mechanisms this book has identified and tests them
+against the three questions the geostationary precedent says matter: is there
+a forum, is there a formula, and is there an enforcement path.
+
+
+ 
+ 
+
+This chapter is written for a specific reader: the government of a state that
+has signed the Artemis Accords , or is thinking of doing so, and that has no
+launch vehicle, no lander, no cryogenic plant and no prospect of any of those
+within a decade. It asks a narrow question. What, concretely, is on the
+table?
+
+ 
+
+There are three routes, and they are at very different stages of maturity.
+There is also a fourth thing that does not exist, and the shape of the answer
+depends on being clear about it.
+
+ sets out the four. The last row is the one the owner of
+this book asked about, and it is the one that cannot currently be used.
+
+ [htbp]
+ 
+ 
+ 
+ 
+ @ p 0.24 p 0.17 X@ 
+ 
+ 
+ 
+Supply a subsystem Operating now Crew seats, industrial contracts and
+standards authority, captured through an agency's procurement. Evidence:
+Italy's statement of intent of 31 March 2026; ESA's Moonlight funding at
+ 176 million. 
+Hold a technical allocation Being built now The radio layer. The
+Radio Regulations are binding; the Constitution carries an equitable-access
+clause; the 2026 Plenipotentiary Conference has a draft lunar spectrum
+resolution before it. 
+Join a coalition Operating now The Accords (78 signatories) and the ILRS
+(three irreconcilable counts). Legal cover and a seat in the room; nothing
+about the money. 
+A share of the proceeds Does not exist The Moon Agreement 's Article 11 
+contains the principle and seventeen parties hold it. No formula, no forum
+that includes the extracting states, no enforcement path in operation. 
+ 
+ 
+ 
+
+ 
+
+This is the route that is demonstrably working, and the evidence for it is
+documentary rather than anecdotal.
+
+The clearest single example is Italy's statement of intent of 31 March 2026,
+signed by the Italian minister for enterprises and NASA's Administrator, under
+which Italian industry will build habitat modules for NASA's Moon Base and
+Italy will obtain at least one astronaut seat on a future Artemis mission. The
+seat is not yet allocated to a person and has no date; the habitat is a
+contract signed in July 2025 by the Italian space agency with Thales Alenia
+Space and Altec, in preliminary design, with a launch planned for 2033.
+
+The second is ESA's Moonlight programme, a lunar communications and navigation
+constellation funded at 176 million at the November 2025 ministerial
+council.
+
+The third is the architectural one, and it is the most important of the three
+because it is systemic rather than episodic. NASA's commits the agency to ``the collaborative development of
+interoperability standards for lunar systems like power, docking, and
+communications''. A state that helps write an interface standard is helping
+to write the terms on which every subsequent supplier must build.
+
+ 
+ Route one is the only route that pays a state without a launcher today,
+and it works because it attaches to somebody else's procurement.
+ Its ceiling is a ceiling, not a floor: it concentrates the surplus in
+the procuring state, and it can be withdrawn unilaterally by the procuring
+state because a procurement decision is reversible.
+ Its strength is durability. A contract survives a change of
+administration; a standard outlives a contract; and a seat is a good deal
+only while the programme runs.
+ 
+
+ 
+
+This is the route nobody thinks of as a route, and it is the one the
+geostationary precedent says to look at hardest.
+
+The radio layer on the Moon is being allocated now, by formula, in a binding
+treaty, with an equity clause. The Constitution of the International
+Telecommunication Union provides that radio frequencies and associated orbits
+``are limited natural resources'' that ``must be used rationally, efficiently
+and economically'' so that ``countries or groups of countries may have
+equitable access to those orbits and frequencies, taking into account the
+special needs of the developing countries and the geographical situation of
+particular countries''. The Radio Regulations are binding on all members. The
+Radiocommunication Bureau coordinates, notifies and publishes. WRC-27 will
+consider the allocations that Resolution 680 has been preparing.
+
+And the draft resolution before the 2026 Plenipotentiary Conference would put
+into the Union's governing instrument the commitment to ``guarantee
+non-discriminatory access to frequency resources for all countries and mission
+operators'', with recitals naming ``traditional space powers, emerging space
+nations and developing countries'', and requiring the principles of
+``thorough consultation, common contribution and benefit sharing'' to be
+upheld.
+
+For a state with no launcher, this is the one route that does not depend on
+anyone's continued goodwill.
+
+Its limitation must be stated just as plainly: . A small state that holds a protected frequency allocation on the
+Moon has a protected right to talk to its own soil, to its own relay
+satellites, and to its own data. It has no right to any share of what is
+mined.
+
+But it has something that nothing else on this list gives it: a position at
+the table where the next layer gets allocated.
+
+ 
+
+Joining a coalition is cheap and it is not nothing. The Accords give a
+signatory that it is in fact not a thief of the Moon, that its extraction is
+lawful, that it has a right to consultation when it is interfered with, and
+that it will be notified of safety zones. For a state whose legal position
+was previously that extracting resources was a possible breach of Article II ,
+that is a large gain.
+
+It also has a price. Joining the Accords means accepting Section 10's reading
+of Article II --- that extraction does not inherently constitute national
+appropriation --- and it means signing a document whose Section 10(4) commits
+its signatories to help multilateralise the rules while its other three
+paragraphs say nothing whatever about who benefits.
+
+And the McGill survey shows what a coalition is worth when it is the only
+thing a state has. Of the seventy signatories at its cut-off, only five have
+enacted provisions sanctioning private property rights in extracted
+resources; none of the Accords' signatories' laws mentions safety zones at
+all; and no African signatory's published space policy mentions resource
+activity.
+
+ 
+ Joining a coalition buys legal
+protection and a seat. It does not buy a share, and it does not buy a
+mechanism that would produce a share. The states that have got the most out
+of the coalition so far --- Italy, Japan, Canada, the European states --- have
+got it by supplying hardware, not by signing. A state that joins a coalition
+with no hardware and no allocation strategy has bought a shield and nothing
+else. That is worth having. It should not be confused with a share.
+ 
+
+ 
+
+The fourth row of is the one the owner of this book
+asked about, so it deserves the most careful treatment.
+
+A share of the proceeds is not available to anyone as a matter of current
+law. There is no formula, no forum that includes the extracting states, and
+no enforcement path in operation. The principle exists in one sentence of one
+treaty --- Article 11(7)(d) of the Moon Agreement --- and the sentence is
+binding on seventeen states, none of which will extract anything.
+
+It is not that the route is closed. It is that the route is a building, and
+the building has one wall --- the principle --- and no others.
+
+The next two chapters take the three mechanisms that could be built and test
+them against the three questions the geostationary precedent says a mechanism
+has to answer.
+
+
+ 
+ 
+
+Chapter extracted four lessons from the geostationary orbit. This
+chapter turns them into a test and applies it.
+
+ 
+
+A mechanism for allocating a scarce resource equitably between states has to
+answer three questions, and a mechanism that fails any one of them is not an
+allocation mechanism.
+
+ A body in which the affected states can be
+heard, with a membership rule that does not exclude the states the mechanism
+is supposed to help, and which meets on a schedule.
+
+ A rule that computes the allocation without
+discretion, or with discretion that is bounded and reviewable. Not a
+principle; a rule that says who gets what.
+
+ A mechanism by which a state that
+does not get what the formula says it should get can do something about it,
+and by which a state that breaches the rule can be made to comply.
+
+The geostationary orbit is the control case. It has all three: the Plenipotentiary
+Conference and the Radiocommunication Bureau as the forum; the space plans of
+Appendices 30, 30A and 30B as the formula; and the coordination procedure,
+the international frequency registration and the interference rules as the
+enforcement path. It also has a documented failure --- the degradation of
+developing countries' allotments --- and that failure is instructive, because
+it happened in the enforcement path rather than in the forum or the formula.
+
+ shows the test applied to three candidate mechanisms
+for lunar sites and lunar revenue.
+
+ 
+
+ [htbp]
+ 
+ 
+ 
+ 
+ 
+
+This is the ITU model, extended from frequency to position.
+
+The forum exists and is demonstrated. The Radiocommunication Sector, the
+Radiocommunication Bureau, the World Radiocommunication Conferences and the
+Plenipotentiary Conference are all standing bodies with published procedures,
+and the 2026 conference is sitting on a draft lunar spectrum resolution.
+
+The formula exists in outline, because the geostationary plans are a
+template: a predetermined orbital position and a band of spectrum for every
+state, so that a state that cannot use its allocation yet still holds it. A
+lunar version would be a registry of landing sites and resource areas, with a
+predetermined position for every state, allocated by technical criteria and by
+the same equitable-access clause the Constitution already applies to orbits.
+
+The enforcement path exists too, and it is the most developed of the three:
+coordination procedures, notification, publication, and the power to resolve
+interference.
+
+The obstacle is not technical and not legal in the narrow sense. It is
+consent. A site registry on the Moon cannot be created by the ITU, because
+site allocation is not a radiocommunication matter --- it is an
+outer-space-activity matter, and Article 22 Section V is about radio astronomy
+in the shielded zone , not about landing sites. And the Accords' safety zones
+already occupy the conceptual territory: they are a deconfliction mechanism
+that has no legal home in any signatory's statute.
+
+ 
+ The technical-allocation route scores highest of the three on all three
+criteria, but only for the layer it has jurisdiction over --- the radio
+layer. Extending it to sites would require either a new mandate for a body
+that does not have one, or the replacement of a political mechanism by a
+technical one, which requires the consent of the states whose mechanism it
+would replace.
+ The geostationary plans are the only demonstrated formula for equitable
+allocation of a physically fixed resource on Earth. They are a template, and
+they come with a documented failure mode.
+ 
+
+ 
+
+This is Article 11 revived --- an international regime with a revenue share,
+distributed by formula, with developing-country priority.
+
+The forum would have to be created. The natural home is the Committee on the
+Peaceful Uses of Outer Space and its Legal Subcommittee, which already has a
+working group on space resources and which the COPUOS consolidated draft
+names as a place where benefit-sharing will be addressed. That is not a
+fiction: the working group's 2026 workplan already includes ``possible areas
+for further work ... including with respect to related activities and
+benefit-sharing''.
+
+The formula would have to be written, and Article 11(7)(d) supplies its
+ingredients without supplying its arithmetic. Special consideration for
+developing countries; special consideration for contributing states; equitable
+sharing of benefits derived from the resources. Those are three inputs to a
+formula and not a formula. Somebody would have to decide what proportion of
+what revenue counts, on what basis, and distributed on what key --- and the
+geostationary precedent says that whoever decides decides for as long as the
+allocation lasts.
+
+The enforcement path is the one genuine advantage of this mechanism. Article
+11(5) provides that the regime shall be implemented in accordance with
+Article 18 of the Agreement, which is a dispute-settlement procedure. A
+revenue-sharing mechanism that comes with its own adjudication is better than
+one that does not.
+
+The obstacle is arithmetic rather than idealism, and it is the hardest
+obstacle in this book. The three states that will do the extracting are not
+parties to the treaty that provides for the fund. Article 11(5)'s trigger ---
+exploitation becoming feasible --- is being approached, and the parties that
+would have to be bound by it have every reason to wait, because waiting costs
+them nothing and the trigger does not expire.
+
+ 
+
+This is the one that is actually operating, and it is the one that most
+people would propose if asked for a way to pay smaller nations.
+
+The forum is the procurement office. The formula is a bid evaluation
+methodology. The enforcement path is a contract and the law of the
+jurisdiction that wrote it.
+
+All three are real, and the third is the strongest, because a contract is
+enforceable in a court without needing anybody's consent. That is why this
+route works today and why it is the route that pays.
+
+It is also the route that does not address the problem the owner of this book
+asked about, and the reason is structural rather than a matter of design. The
+services route distributes . It does not distribute
+ . A country that builds NASA's habitat earns a
+contract price; it does not earn a share of the water under its feet. And
+because the customer is a single agency in a single country, the value it
+captures is the value that agency allows it to capture --- now, and
+revisibly whenever that agency's priorities change.
+
+ 
+ On the three criteria, the services route
+passes the enforcement test and fails the other two, because it has no
+allocation rule and its forum is not open to the states it is supposed to
+help. The fund route passes the enforcement test and would need both of the
+others built from scratch. The technical-allocation route passes all three
+--- but only over the radio layer, and only because that layer is the one
+that happens to have a treaty, a formula and a bureau already in place.
+ 
+
+ 
+ The
+frequency case works because a frequency is a pure coordination problem: two
+users of the same frequency interfere, so they must be separated, and the
+separation is technical and measurable. A landing site is not that. Two
+operators can share a crater if they agree how to do it, and the agreement is
+a political act, not a measurement. This is why the Accords' safety zones are
+defined by reference to ``nominal operations ... or an anomalous event'' and
+why their size is to be ``determined in a reasonable manner leveraging
+commonly accepted scientific and engineering principles'': the engineering
+principles bound the zone, but they do not decide who is inside it. The
+technical route can bound a claim; it cannot allocate one. That is a real
+limit on the analogy, and it is the reason this book does not simply propose
+that the ITU should do the same thing for the Moon.
+ 
+
+ 
+ 
+
+There is one solution that has been demonstrated for the radio layer, and the
+book has said plainly what it is and what it is not. Extending a technical
+allocation to landing sites requires a mandate that the ITU does not have and
+would replace a political mechanism --- the safety zone --- that the states
+with the most at stake have every reason to keep. The book tests three
+mechanisms because the honest answer is that none of the three currently
+passes all three tests for the question that was actually asked.
+ 
+
+The next chapter is the part that makes this practical: what would have to
+happen, and who would have to agree, before the sites are taken.
+
+
+ 
+ 
+
+A test is only useful if it produces an answer. This chapter turns the three
+mechanisms into a list of events, dates and signatories, and says which of
+them are plausible, which are contingent, and which are not going to happen at
+all.
+
+ 
+
+The first thing to establish is what is fixed and what is not. These are the
+dated decision points that fall between the facts date of this book and the
+end of NASA's Phase Three.
+
+ [htbp]
+ 
+ 
+ 
+ 
+ @ p 0.26 p 0.20 X@ 
+ 
+ 
+ 
+November 2026 ITU Plenipotentiary Conference , Doha The draft lunar
+spectrum resolution is before it. If adopted, it puts
+``non-discriminatory access'' into the Union's governing instrument. 
+15 December 2026 ESA Intermediate Ministerial Meeting, Rome Europe's
+direction for low Earth orbit, the Moon and Mars, with preparations for the
+2028 ministerial. A decision point for the European share. 
+2027 WRC-27 Agenda item 1.15: new or modified allocations and
+identifications for communications on the lunar surface and in lunar orbit.
+This is where the studies become an allocation. 
+2027 COPUOS Legal Subcommittee Finalisation of the initial recommended
+principles for consensus agreement by the Committee. 
+2027--2028 Committee on the Peaceful Uses of Outer Space Consideration
+of the principles; possible General Assembly adoption. 
+Early 2028 Artemis IV The first crewed lunar landing since 1972, at the
+south pole. The first time a crewed footprint exists outside Earth. 
+2029--2032 Moon Base Phase Two About 60,000 kg delivered, semi-annual
+crewed missions, CLPS payload capability of five tonnes. 
+2033 and after Moon Base Phase Three About 150,000 kg delivered,
+eight-tonne landers, uncrewed cargo return. 
+2033 Italian Multipurpose Habitat launch Planned. The first habitat at
+the Moon Base. 
+ 
+ 
+ 
+
+Read that table as a sequence of locks rather than as a schedule. Each one
+closes a door that was open before it.
+
+ 
+
+Three steps, and the first two are live.
+
+First, the Plenipotentiary Conference has to adopt the draft resolution
+before it. If it does, the Union's governing text will contain the principle
+of equitable, non-discriminatory access to lunar frequency resources, and the
+study cycle that Resolution 680 opened will have a policy anchor.
+
+Second, the ITU-R study cycle has to produce the technical work, and WRC-27
+has to convert it into allocations. The study items are already specified:
+spectrum needs in the space research service for lunar surface systems and
+for systems in lunar orbit talking to the surface; technical and operational
+characteristics and protection criteria; propagation considerations; sharing
+and compatibility; and potential new or modified allocations with appropriate
+regulatory provisions.
+
+Third --- and this is the step that is not yet on anybody's agenda as far as
+the public record shows --- somebody has to work out what ``equitable access ''
+means when applied to a lunar allocation rather than to an orbital position.
+The geostationary plans are the template, and they work by reserving a
+predetermined position and band for every state. The lunar version would need
+to decide what the ``band'' is: a geographic area of surface, a share of a
+radio resource, a category of site, or something else. That is a hard
+question and it is not a technical one.
+
+ 
+ The spectrum layer's next three steps are live and dated: a resolution
+at the 2026 Plenipotentiary, allocations at WRC-27, and an equitable-access
+criterion for lunar allocations that nobody has yet written.
+ The third step is the one that determines whether the ITU precedent
+transfers from frequency to position. It is a definitional problem and it is
+the most tractable of the problems in this book.
+ 
+
+ 
+
+The sites are the layer where extraction happens, and the Accords already
+control it --- informally.
+
+Three things would have to change.
+
+The safety zone would have to acquire a legal home. The Accords' Section
+11.6 commits its signatories to ``develop international practices, criteria,
+and rules applicable to the definition and determination of safety zones'',
+and the McGill survey establishes that no signatory's national law provides
+for them. The most plausible route is the one the Accords themselves name in
+Section 10(4): the COPUOS working group, whose 2027 output is a set of
+recommended principles for consensus and possible General Assembly adoption.
+A General Assembly resolution on safety zones would be the first instrument in
+this field with a universal formula for the thing --- and it would be
+non-binding unless it were framed as such.
+
+The site registry would have to exist somewhere. The natural candidate is the
+same registry that the Radio Regulations already operate for frequency
+assignments: the international frequency registration maintained by the
+Radiocommunication Bureau. Extending a registration function from frequency
+to site is administratively plausible and legally substantial.
+
+And the states that would lose discretion would have to agree to lose it. That
+is the binding constraint, and it is not technical.
+
+ 
+
+This is the hard one, and the honest answer is that it requires a decision
+that three states have not signalled any intention of taking.
+
+Three routes, in ascending order of realism.
+
+ route. One of the United States, China or Russia
+accedes to the Moon Agreement, triggering Article 11 (5) and bringing the
+obligation to establish an international regime into binding law for a state
+that will actually extract. This is the cleanest route and the least likely.
+Neither the Accords nor the ILRS is consistent with it --- the Accords'
+Section 10 asserts the opposite reading of Article II , and Article 11(3) would
+constrain what an ILRS member may claim about resources in place. And both
+major coalitions have, so far, chosen instruments that leave the question
+open.
+
+ The working group's 2027 output
+is a set of ``initial recommended principles'' for consensus agreement by the
+Committee and possible adoption by the General Assembly. If a principle on
+benefit-sharing survives into that text, the Committee adopts it, and the
+General Assembly adopts a resolution on the distribution of the benefits of
+lunar resource activity, that would be the first universal instrument on the
+question --- and it would still be a resolution rather than a treaty, which
+means no dispute settlement and no enforcement. The working group's own
+materials already contain the ingredient: a delegation's proposal that a
+comprehensive regime encompass ``benefit-sharing and information exchange''
+and ``a registry, dispute settlement mechanism, and regular review''. The
+delegation that made that proposal is not a candidate for writing the
+allocation formula, and the delegation that would have the strongest claim to
+write it has not proposed benefit-sharing at all.
+
+ This is what the United
+States' own instruments actually do: the Accords between the United States
+and its seventy-seven partners, the International Space Station intergovernmental
+agreement as the multilateral framework for the one facility that every
+partner uses, and the United Nations as the forum where the COPUOS working
+group does its work. The observation to make is not that this is illegitimate
+but that it is the mechanism that has actually delivered value to small states
+so far, and that it delivers it as wages rather than as shares.
+
+ 
+
+It is worth being concrete about the parties, because ``the international
+community'' is not a party and cannot sign anything.
+
+ [style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,
+font= ,itemsep=5pt]
+
+ The ITU membership, acting
+through the Radiocommunication Sector and the Radiocommunication Bureau.
+No consent from any other body is required, and that is precisely why this
+route is the most likely to produce something.
+
+ The seventy-eight Accords signatories, through
+the COPUOS working group, under the mandate the Accords' own Section 11.6
+invokes. This does not require the consent of the non-signatories, which is
+both its strength and its limitation: a rule made by the signatories binds
+the signatories.
+
+ The General Assembly, on the
+Committee's recommendation, or the Moon Agreement's Article 11 regime, which
+requires the parties --- and would require at least one of the extracting
+states to join.
+
+ Somebody with the competence and the
+consent of the users. There is no candidate body with both.
+ 
+
+ 
+
+ 
+ 
+ 
+
+The dates in are not the problem. There are three
+decision points before the first crewed landing, and two more before the
+habitat is launched, and the working group has a mandate that runs to 2027.
+Time is not short.
+
+What is short is the number of states that have to agree. The technical
+route needs nobody's consent because it operates inside a treaty that already
+binds everyone. The site route needs the consent of the signatories, who have
+an interest in keeping the discretion. The revenue route needs the consent of
+the three states that would pay, and they have built an instrument --- two of
+them --- that is designed so that they need not.
+
+ 
+ The window in which
+a small state can influence the allocation rules is not the window in which
+it can influence the revenue split. It is much earlier, and it is closing.
+The spectrum layer is being allocated in the 2026--2027 cycle. If a state
+wants a say in what ``equitable access'' means for lunar frequencies, the
+moment to make it is the contribution period for the WRC-27 study cycle and
+the Plenipotentiary Conference that is sitting now --- not the year the
+habitat is launched, by which time the frequency positions are fixed, the
+interfaces are written, and the contracts are signed.
+ 
+
+Chapter takes each route in turn and states exactly what
+the evidence supports and what it does not.
+
+
+ 
+ 
+
+The last part of a book like this should be the part where the author is
+hardest on their own argument. This chapter takes the four routes and, for
+each, states what the documentary record establishes, what it merely suggests,
+and what it does not establish at all.
+
+ 
+
+ The route works. Italy's statement of
+intent of 31 March 2026 is a signed instrument that links a habitat contract
+to an astronaut seat. The habitat contract is signed, with a launch planned
+for 2033. ESA's Moonlight programme is funded at 176 million. NASA's
+architecture guide commits the agency to collaborative interoperability
+standards for power, docking and communications, and to shared infrastructure
+for logistics, power, communications and navigation. The United Nations'
+compilation shows 118 parties to the Outer Space Treaty and the Accords'
+seventy-eight signatories drawn heavily from the states with established
+aerospace industries.
+
+ That the route concentrates value in the procuring
+state, because every payment flows through one agency.
+
+ That the route redistributes income in
+any meaningful sense between states. A contract price paid for hardware is a
+wage. It is not a share of the resource, and no amount of procurement will
+turn it into one. Nor does it establish that the route is durable: a contract
+is only as durable as the programme, and NASA's own memorandum shows how
+quickly a programme's architecture can change, with four Artemis systems
+cancelled and repurposed in a single year.
+
+ 
+
+ The Radio Regulations are a binding
+international treaty on all members of the Union. The Constitution's Article
+44 provides that radio frequencies and associated orbits ``are limited natural
+resources'' to be used ``rationally, efficiently and economically'' so that
+``countries or groups of countries may have equitable access '', ``taking into
+account the special needs of the developing countries and the geographical
+situation of particular countries''. Resolution 680 (WRC-23) has opened a
+study cycle for lunar communications with eight named frequency ranges and
+brought it to WRC-27 . The draft resolution before the 2026 Plenipotentiary
+Conference would guarantee ``non-discriminatory access to frequency resources
+for all countries and mission operators''. The Radio Regulations already
+address radio astronomy in the shielded zone of the Moon. And the COPUOS 
+working group's own consolidated summary names the ITU, alongside the
+International Seabed Authority and the Antarctic Treaty System, as a
+framework for managing international common resources.
+
+ That the radio layer is the first place where a
+scarce lunar resource is being allocated by formula in a binding instrument
+with an equity clause, and that this is happening now rather than being
+proposed.
+
+ That the precedent transfers to sites.
+The frequency case works because a frequency is a pure interference problem
+and a site is not. It does not establish that a state which holds a frequency
+allocation gains any economic advantage. It does not establish that the
+Plenipotentiary Conference will adopt the draft resolution; it is a draft,
+before a conference, and the ``resolves'' clauses are framed as emphases and
+directions rather than as allocations. And it does not establish any
+mechanism by which equitable access to spectrum produces equitable access to
+revenue --- that connection does not exist, and this book does not assert it.
+
+ 
+ 
+
+The ITU is solving the coordination problem on the Moon, and it is doing so
+with an equity clause that has never before been applied to a celestial body.
+Those are different achievements. Spectrum is the layer where interference
+forces people to negotiate; it is not the layer where money is made. The
+book is careful about this distinction because the temptation to overstate it
+is exactly the temptation that has hollowed out a decade of public writing
+about lunar resources.
+ 
+
+ 
+
+ The Accords are signed by
+seventy-eight states and the International Lunar Research Station has a
+membership whose size is stated three different ways by three official
+sources. The Accords give a signatory legal cover and a right to
+consultation. The McGill survey establishes, on the law, that five
+signatories have enacted provisions sanctioning private property rights in
+extracted resources; that safety zones appear in no signatory's statute or
+policy; and that no African signatory's published space policy mentions
+resource activity at all. Eleven of the seventy-eight Accords signatories
+were not parties to the Outer Space Treaty as at 1 January 2026.
+
+ That coalition membership is a shield and not a
+share, and that the states extracting value have done so by supplying
+hardware rather than by signing.
+
+ That the Accords are ineffective. They
+are the reason a state can extract without facing a legal claim of
+appropriation, and that is a real and large benefit. Nor does it establish
+that the coalition is a bad thing: the alternative for most of its members
+was not a better instrument but no instrument.
+
+ 
+
+ One sentence of binding law exists:
+Article 11 (7)(d) of the Moon Agreement , with its requirement of ``an
+equitable sharing by all States Parties in the benefits derived from those
+resources'', and its special consideration for developing countries and for
+contributing states. Seventeen states are bound by it. The Agreement's
+Article 11(5) trigger --- exploitation becoming feasible --- is being
+approached, with a funded procurement, a named landing cadence from 2027 and
+a cargo-return capability on the roadmap for Phase Three. The COPUOS working
+group has an explicit workplan item for benefit-sharing in 2026 and an
+explicit output for 2027.
+
+ That the principle is in place and the machinery
+is in motion, and that the constraint on the mechanism is membership rather
+than ideas.
+
+ That any formula exists. It does not.
+Nor does it establish that the three states that will extract will join, or
+that the Article 11 trigger will fire. It does not establish that the
+General Assembly will adopt a resolution on benefit-sharing --- the working
+group's output is a set of ``initial recommended principles'', and the
+workplan's own words are ``possible adoption''. And it does not establish that
+the seventeen parties would agree a formula among themselves, since they
+have no forum in which to negotiate one.
+
+ 
+
+The owner of this book asked for a way to make sure the lunar economy is not
+might-makes-right --- a way to pay other countries, or to share equitably,
+since the Moon has no owner and belongs to all of us.
+
+Here is the answer the evidence supports, and it is narrower than the
+question.
+
+ 
+ 
+ 
+
+That mechanism exists for the radio layer and it is being used right now. Its
+extension to the site layer is a definitional and consent problem, and the
+definitional half is the tractable half. Its extension to the revenue layer
+is not tractable in the same way, and no evidence in this book suggests it
+will be settled by the people who would have to settle it.
+
+What a small state can actually do, on this evidence, is three things.
+Supply a subsystem, because that is where the money is and it works today.
+Hold a technical allocation, because that is the only route that does not
+depend on goodwill, and the window for influencing what equitable access
+means is the 2026--2027 study cycle. And avoid signing a coalition whose
+principles are not public, because a coalition you cannot read is a
+commitment whose terms will be written by somebody else.
+
+ 
+ The question invites a
+proposal: a lunar development fund, with a percentage, a key and a
+trustee. This book does not make one, for a reason that the evidence
+supports. A percentage and a key are the easy parts, and a fund whose
+distributions depend on the consent of the states that pay is a fund that
+pays nothing, and one whose distributions do not depend on them is a fund
+that does not exist. The geostationary precedent does not show that equity
+needs goodwill; it shows that equity needs an institution with the technical
+competence to compute the allocation and the legal competence to enforce it.
+That is a higher bar than a formula, and it is the bar that was met in the
+radio layer and nowhere else.
+ 
+
+The final chapter draws the threads together and puts a date on the thing.
+
+
+ 
+ 
+
+Here is the asymmetry that runs through this book, and it is a simple one.
+
+The resources have a deadline that is years away. The first crewed landing
+since 1972 is planned for early 2028. The Moon Base 's second phase, which
+delivers about sixty thousand kilograms to the surface, runs from 2029 to
+2032. The third phase, with eight-tonne landers and uncrewed cargo return,
+begins in 2033. The first habitat launches in 2033. There is no commercial
+customer for lunar water, and none is likely before the cargo-return
+capability exists.
+
+The rules have a deadline that is now.
+
+The spectrum layer is being allocated in the 2026 to 2027 cycle. The draft
+resolution is before the Plenipotentiary Conference . The studies are
+underway for WRC-27 . The first lunar landing sites will be chosen by people
+who are coordinating under rules that do not yet exist. And the Accords'
+safety zones --- the mechanism that will decide who works where, and for how
+long --- exist only as a paragraph in a non-binding document, and the McGill
+survey establishes that no signatory's law mentions them.
+
+ 
+
+The resources and the rules are governed by different kinds of clock.
+
+A resource allocation is durable. A geostationary orbital position assigned
+in 1992 is still assigned. A landing site that is worked becomes harder to
+move for every subsequent decade. A frequency coordination that is completed
+becomes a right, and the right does not expire because the circumstances
+change.
+
+A rule is cheap to change until somebody depends on it, and then it is
+permanent. The Accords can be revised at any time by any signatory. A
+General Assembly resolution can be superseded. A treaty requires the
+agreement of the parties.
+
+So the asymmetry runs the way it does: the thing that is cheap now is
+expensive later, and the thing that is expensive now is cheap later, but the
+cheap-now thing will have been acted upon by the time the expensive-now thing
+becomes affordable.
+
+ 
+ 
+ 
+
+That sentence was extracted from the geostationary precedent in
+Chapter . It is the whole of the argument for acting now, and it
+does not depend on predicting anything.
+
+ 
+
+Let us be concrete about what is being allocated, because the phrase ``lunar
+resources'' has been made to carry more than it can.
+
+There are three allocable layers, and they are not equally valuable.
+
+ Allocable, already being allocated, by formula, in a
+binding treaty, with an equity clause and a bureau. This is the layer where
+the precedent exists and where a small state's position is protected by
+procedure rather than by goodwill. This is also the layer that produces no
+revenue.
+
+ Allocable in principle and, on the current trajectory,
+allocable in practice by whoever lands first and coordinates afterwards. The
+sites are where the water is and where the cargo lands. There is no
+allocation mechanism for them, and the one mechanism that exists --- the
+safety zone --- is a deconfliction rule, not an allocation rule.
+
+ Allocable in principle, and the subject of exactly one
+binding sentence in the entire corpus of space law, held by seventeen states
+that will not extract anything.
+
+ 
+
+Three things will happen in the next four years, and all three are visible in
+the documentary record.
+
+The first is that the radio layer gets allocated. Resolution 680 's study
+cycle ends at WRC-27, and the 2026 Plenipotentiary Conference is deciding
+whether the equitable-access principle goes into the Union's governing text
+first. This is the best news in this book for a state without a launcher, and
+it is happening whether or not anyone notices.
+
+The second is that the COPUOS working group finishes. The 2027 output is a
+set of initial recommended principles, and the workplan contemplates possible
+General Assembly adoption. Whether those principles contain anything on
+benefit-sharing is decided in 2026 and 2027, and the inputs to that decision
+are already in the record: one delegation has proposed benefit-sharing, a
+registry, dispute settlement and regular review as elements of a comprehensive
+regime, and another has proposed that rules should prioritise non-appropriation,
+coordination, mutual assistance, safety and intergenerational equity, with
+benefit-sharing absent.
+
+The third is that Artemis IV lands. Early 2028, four astronauts, the lunar
+south pole, the first crewed footprint since 1972. Whatever rules exist on
+that day will be the rules under which the first permanent presence on the
+Moon is established, and by then the coordinates of the first base sites will
+be a matter of record rather than of argument.
+
+ 
+
+ 
+ 
+ 
+
+The non-appropriation rule says the Moon is not yours. It does not say the
+water under your lander's feet is not yours, and it does not say the
+extraction you pay for is illegitimate. Those are different questions, and
+they have different answers, and the answer to the second one is currently
+given by a coalition of seventy-eight states acting through a document whose
+preamble does not pretend to be a treaty and whose resource section is
+silent on the proceeds.
+
+The instrument that says what the owner of this book wanted is the Moon
+Agreement. It has one sentence about benefit sharing, seventeen parties, no
+formula, no forum that includes the states that will pay, and a trigger
+condition that is being met. It is the most important unused provision in the
+entire field, and it is unused because the three states that will be on the
+Moon prefer the question to stay open --- which is, of course, what
+``unresolved'' means when you are the party with the most to lose from
+resolving it.
+
+That is the situation, and it is not a scandal that a book can fix. It is a
+race between a physical timeline and a political one, and the political one
+is shorter.
+
+ 
+ 
+ 
+
+First, and most urgently, a state that wants a say in what ``equitable
+access'' means for lunar frequencies has to make it in the 2026--2027 study
+cycle. That window closes before the first landing and it will not reopen,
+because the allocations it produces will last.
+
+Second, a state that wants to be paid should build something somebody else
+needs. That is unglamorous and it is the only route that has ever paid
+anybody, and the evidence for it --- Italy, Japan, Canada, ESA --- is
+documentary and specific.
+
+Third, a state that wants a share should argue for the Article 11 route
+while it is still theoretical, because the argument is cheap before the
+regime exists and expensive afterwards. The seventeen parties are the
+argument, and the argument gets stronger with every state that accedes.
+
+And fourth --- the thing nobody wants to hear --- a state should not sign a
+coalition whose principles are not public, and should not treat a signature
+as a share. Both of those things are true, and both of them are cheap to
+notice now and expensive to have missed later.
+
+ 
+ This book was commissioned to find a way to make sure
+that the lunar economy is not might-makes-right, and to say honestly what the
+evidence supports. The evidence supports a narrower answer than the one that
+was hoped for, and a more useful one.
+
+There is no instrument that pays a country for lunar resources, because
+nobody is paid for lunar resources yet. The money that moves today moves as
+wages for work, through contracts, and it moves to the states that can
+supply what the programme needs. The one binding benefit-sharing clause in
+space law has seventeen parties and is dormant. The one demonstrated
+mechanism for allocating a scarce physical resource equitably is the radio
+allocation, and it works because a formula, a forum and an enforcement path
+were built together over a century, and it does not currently extend to
+sites or to revenue.
+
+The honest recommendation is therefore not a formula. It is to insist on the
+forum and the enforcement path first --- which is precisely what the
+international telecommunications union is doing on the Moon right now, in a
+draft resolution that a conference will vote on within weeks, and which
+contains the sentence ``guarantee non-discriminatory access to frequency
+resources for all countries and mission operators''. Somebody has to write
+that sentence down for the rest of the resource. The telecommunications
+body has shown how to do it for its own layer, and the space community has
+not yet shown it for any of its own.
+ 

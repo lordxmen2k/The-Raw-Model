@@ -1,0 +1,44 @@
+THE SHAPES
+====================================================================
+  query, key, value      (batch, time, channels)  (2, 6, 8)
+  after splitting heads  (batch, heads, time, dim) (2, 2, 6, 4)
+  scores                 (batch, heads, q, k)     (2, 2, 6, 6)
+  channels per head      4, so the scale is 1/sqrt(4) = 0.5000
+
+CHECKED AGAINST PyTorch
+====================================================================
+  max |mine - theirs| = 2.384e-07
+  (the implementation is the one PyTorch ships)
+
+THE WEIGHTS ARE A DISTRIBUTION OVER POSITIONS
+====================================================================
+  head 0, query at position 3, attention over:
+    position 0   0.3378
+    position 1   0.1305
+    position 2   0.2266
+    position 3   0.0889  <- the query itself
+    position 4   0.1102
+    position 5   0.1060
+  they sum to 0.9999999404
+
+THE MASK IS THE WHOLE OF THE CAUSAL ARGUMENT
+====================================================================
+  with a causal mask, position 0 can only see position 0:
+    row 0: ['1.000', '0.000', '0.000', '0.000', '0.000', '0.000']
+    row 3: ['0.431', '0.167', '0.289', '0.113', '0.000', '0.000']
+  every value above the diagonal is exactly zero: True
+
+  this is the whole reason a decoder-only transformer can be
+  trained on next-token prediction without leaking the answer:
+  position 4 cannot see position 5, so the loss at position 4
+  is a genuine prediction and not a lookup.
+
+WHAT MULTI-HEAD BUYS
+====================================================================
+  heads                 2
+  channels per head     4
+  a head with one channel is a rank-1 attention: it can only
+  put all of its weight on one position. Several heads with
+  one channel each can distribute attention several ways at
+  once, and that is the whole argument for splitting the
+  channel dimension rather than widening it.

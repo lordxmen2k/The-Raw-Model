@@ -1,0 +1,35 @@
+{
+  "pool": [
+    "retro sci-fi pulp",
+    "minimalist geometric",
+    "vaporwave",
+    "blueprint / technical drawing",
+    "watercolour",
+    "art deco",
+    "cyberpunk neon",
+    "vintage NASA poster",
+    "Swiss / International style",
+    "paper-cut layers",
+    "holographic gradient",
+    "woodcut / linocut",
+    "isometric 3D",
+    "ink and line art"
+  ],
+  "draws": [
+    {
+      "seed": 2123145689755565199,
+      "style": "blueprint / technical drawing",
+      "reason": "first draw; accepted"
+    },
+    {
+      "seed": 2827108244227858046,
+      "style": "cyberpunk neon",
+      "reason": "redraw; REJECTED - cyberpunk neon is already the cover idiom of another title in this set and was previously rejected for the same reason"
+    }
+  ],
+  "decision": {
+    "chosen": "blueprint / technical drawing",
+    "chosen_seed": 2123145689755565199,
+    "why": "the book is a working drawing of a machine, and a technical drawing is the right idiom for a handbook whose every listing is executed; the redraw was worse, being an idiom the house has already used and already rejected once"
+  }
+}

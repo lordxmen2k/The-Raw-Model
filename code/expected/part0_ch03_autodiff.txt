@@ -1,0 +1,44 @@
+A TAPE OF OPERATIONS
+====================================================================
+  c = a * b  ->  Value(0.910000, grad=0.000000)   op=*
+  e = tanh(d)->  Value(0.923160, grad=0.000000)   op=tanh
+  after backward: da=0.339884  db=0.103443
+  check: d/da of tanh(a*b+a) = (1-t^2)*(b+1) = 0.339884
+
+  note the saturation: tanh'(x) is (1 - tanh(x)^2), and tanh(16)
+  is 1.0 to float precision, so the gradient is 0. A saturating
+  activation in a deep network kills the signal. This is the
+  reason the first published transformer used ReLU and why
+  LayerNorm was needed before pre-norm blocks worked at all.
+
+THE GRADIENT CHECK IS THE POINT
+====================================================================
+  x*x          analytic +3.40000000   numeric +3.40000000   rel err 6.92e-11
+  exp(x)       analytic +5.47394739   numeric +5.47394739   rel err 6.61e-11
+  log(x)       analytic +0.58823529   numeric +0.58823529   rel err 5.45e-11
+  tanh(x)      analytic +0.12500987   numeric +0.12500987   rel err 9.31e-11
+  x*x*x + 1/x  analytic +8.32397924   numeric +8.32397924   rel err 5.05e-11
+
+TRAINING A NEURON ON THE ENGINE
+====================================================================
+  parameters: 17
+  step   loss        (target mean squared error)
+     0   0.338136
+    50   0.041293
+   100   0.033566
+   150   0.027522
+   200   0.022563
+   250   0.018458
+   300   0.015093
+
+  A framework does exactly this. The difference is that a
+  framework multiplies matrices, calls BLAS, and runs on a GPU.
+
+WHAT THE ENGINE DOES NOT DO
+====================================================================
+  It does not do matrix multiplication, so it does not call
+  BLAS, so it does not use a GPU. That is the whole difference
+  between this and a framework, and it is a difference in speed
+  large enough to matter and small enough to be measured.
+  Everything else -- the tape, the closure per operation, the
+  reverse topological order -- is the same design.
