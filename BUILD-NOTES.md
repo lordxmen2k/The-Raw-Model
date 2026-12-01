@@ -140,6 +140,30 @@ transformers 5.25.0, tokenizers 0.23.3, tiktoken 0.14.0, safetensors
 accelerate 1.16.0 and sentencepiece 0.2.3. The twelve listings written so
 far need only torch and numpy; the rest is there for Parts IV and V.
 
+### The one-off listing failure
+
+One build failed the listing gate with the preference-optimisation
+margins out at +0.3631 and +0.2791 instead of the recorded +0.3630 and
++0.2789 --- a difference of about one part in ten thousand in a float.
+
+It does not reproduce. Four subsequent builds and a standalone gate run
+all pass, the listing is bit-identical across repeated runs, and it is
+bit-identical under heavy CPU load: five runs with four processes
+saturating the machine gave the same numbers as five runs on an idle
+one. So it is not load-dependent thread scheduling, which was the first
+thing to suspect.
+
+What it was, with more confidence, is a filesystem race. The failure
+happened in the build that ran while the toolchain was being reinstalled,
+and pip was replacing torch's shared libraries underneath a torch process
+that was already running. The gate was right to fail: the code really had
+changed underneath itself. The lesson is not about the listings. It is
+that a build should not be run while the toolchain is being installed,
+and that the gate catching the change is the system working.
+
+Nothing was re-recorded, because the recorded output was correct and
+still is.
+
 ### A note on the GRPO result
 
 The reinforcement-learning chapter's run is a **null result**, and it is
