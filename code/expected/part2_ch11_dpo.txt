@@ -1,0 +1,45 @@
+THE PREFERENCE DATA
+====================================================================
+    19 + 49 =     chosen ' 68'  rejected ' 72'
+    61 - 35 =     chosen ' 26'  rejected ' 33'
+    79 - 70 =     chosen ' 9'   rejected ' 17'
+    49 + 76 =     chosen ' 125'  rejected ' 31'
+
+  the two responses differ in one number. A preference pair that
+  differs in style teaches style; one that differs in content
+  teaches content.
+
+THE OBJECTIVE
+====================================================================
+  at the start, the policy and the reference are identical:
+    margin (logp_chosen - logp_ref)  +0.000000
+    loss                             0.693147
+    -log sigmoid(0)                  0.693147
+
+  the loss starts at log 2 because the policy has no opinion
+  yet, and an undecided policy loses exactly half the time.
+
+A DPO RUN
+====================================================================
+  step   loss      margin   chosen-wins
+     0   0.6931   +0.0000     0.0%
+    40   0.6828   +0.0254    37.5%
+    80   0.6361   +0.1506    75.0%
+   120   0.7103   -0.0196    62.5%
+   160   0.5464   +0.3630    75.0%
+   199   0.5818   +0.2789    75.0%
+
+  the margin is the quantity DPO actually moves: how much more
+  the policy prefers the chosen completion than the reference
+  does. The loss falls as the margin grows, and the margin
+  cannot grow by moving both completions, because the
+  reference is frozen. That constraint is the whole of the
+  stability argument.
+
+WHAT IT DID AND DID NOT DO
+====================================================================
+  the model now prefers the correct answer to a wrong one by a
+  measurable margin. It has not learned arithmetic. A
+  preference is a statement about which of two things to
+  prefer, and a model can learn that preference perfectly
+  while still being unable to compute either of them.

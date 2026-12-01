@@ -1,0 +1,77 @@
+\part{Making It Useful}
+\label{part:useful}
+
+\chapter{Mid-Training, and a Measurement That Needs a Converged Model}
+\label{ch:midtraining}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about three seconds. PyTorch, CPU build. The domain
+corpus is 7,838 bytes and the general corpus is 151,818; both are in the
+repository.
+\end{costbox}
+
+\section{Continued pretraining, with an anneal}
+
+Mid-training is continued pretraining on a narrower corpus, usually with a
+learning rate annealed towards zero at the end so that the model settles
+instead of being cut off mid-flight. It sits between pretraining and
+supervised fine-tuning, and it is the step where a model is taught a domain
+without being taught to chat.
+
+The reason the learning rate is annealed is worth stating plainly, because it
+is not a scheduling nicety. A model that is still moving when you stop
+training is a model whose final weights\idx{Weights} are an arbitrary point on a
+trajectory rather than a resting place. The anneal is what makes the end of
+the run a place you can compare against another run.
+
+\codelisting{../code/part2/ch09_midtraining.py}
+
+\codeoutput{../code/expected/part2_ch09_midtraining.txt}
+
+\section{What the run actually shows}
+
+The domain loss\idx{Loss} falls from 5.4371 to 2.6032. That is the expected result and
+it is not interesting on its own.
+
+The interesting number is the second one. The loss on the \emph{general}
+corpus also falls: from 5.5319 to 3.1886, a fall of 2.3432. There was no
+trade at all. The domain run did not cost the model anything, because the
+model had not yet finished learning the general corpus in the first place.
+
+\begin{quote}
+\textbf{The finding.} Forgetting is measured against a base model that has
+stopped improving. Against a model that is still learning, every run looks
+like a win on both corpora, and the comparison says nothing at all.
+\end{quote}
+
+This is the cost of doing the measurement properly. To know what a domain
+corpus costs, you have to train the base model until its loss stops moving,
+and then train it again on the domain and measure what you lost. At the scale
+in this book, the first of those two steps is the expensive one, and it is
+the step that the Tier~1 reader cannot skip.
+
+\begin{keytakeaways}
+\item Mid-training is continued pretraining with an annealed learning
+rate. The anneal is what makes the end of the run comparable to the end of
+another run.
+\item The forgetting measurement needs a converged base model. Against an
+undertrained one, every run improves both corpora and the comparison is
+meaningless.
+\item The general loss moved by -2.3432 here: it improved. That is a
+statement about the base model, not about mid-training.
+\item This is why a lab mixes domain data into the pretraining mixture\idx{Mixture}
+rather than running a separate domain phase. It is cheaper, and it avoids
+the question.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{Why labs do mid-training at all, if the measurement is this
+awkward.} Because the domain loss really does fall, and because a model that
+has read a domain corpus behaves differently on it. The cost of forgetting is
+real, and it is paid for in the general corpus. But the alternative --- mixing
+the domain into the pretraining mixture --- costs nothing in forgetting,
+because there is no separate model to forget with. Mid-training exists
+because the mixture is fixed before the domain data exists, which is the case
+when a customer asks for a model that knows their corpus and the pretraining
+run has already finished.
+\end{deeper}

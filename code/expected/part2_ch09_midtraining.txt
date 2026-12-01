@@ -1,0 +1,46 @@
+THE TWO CORPORA
+====================================================================
+  general corpus   151,818 bytes  (the prose the book was built on)
+  domain corpus       7838 bytes  (the space treaties)
+
+  the domain corpus is small enough to be read to the end and
+  small enough to be over-fitted, which is exactly the point
+  of the comparison below.
+
+BEFORE
+====================================================================
+  loss on the general corpus   5.5319
+  loss on the domain corpus    5.4371
+  the domain is already slightly easier: it is a small,
+  highly repetitive set of documents.
+
+THE MID-TRAINING RUN
+====================================================================
+  step   lr        domain loss
+     0   0.000500   5.4710
+    30   0.002700   2.3568
+    60   0.001693   2.9973
+    90   0.000610   2.8247
+   119   0.000151   3.0290
+
+AFTER
+====================================================================
+  loss on the general corpus   3.1886   (was 5.5319)
+  loss on the domain corpus    2.6032   (was 5.4371)
+
+  domain loss fell by 2.8339
+  general loss fell by 2.3432
+
+  the general loss fell too. There was no trade, and that is
+  the finding: the base model had not converged. It was still
+  learning the general corpus when the domain run started, so
+  what the domain run actually did was more training.
+
+  this is why the forgetting measurement is not available at
+  this scale. Forgetting is measured against a base model
+  that has stopped improving, because against a model that is
+  still learning, every run looks like a win on both corpora
+  and the comparison says nothing. A lab that wants to know
+  what a domain corpus costs has to train the base model
+  until its loss stops moving first, and that is the
+  expensive part.

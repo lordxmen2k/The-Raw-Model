@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 17:30
+This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 18:05
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1749,31 +1749,37 @@ LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
  [7
 
 
-])
+]
+Underfull \hbox (badness 2856) in paragraph at lines 41--41
+ [][] [][][][]\TU/Outfit(0)/b/n/10.95 Mid-Training, and a Measurement That Need
+s a Con- 
+ []
+
+[8])
 \tf@toc=\write7
 \openout7 = `main.toc'.
 
- [8] (./main.lof)
+ [9] (./main.lof)
 \tf@lof=\write8
 \openout8 = `main.lof'.
 
- [9
+ [10
 
 
 ] (./main.lot)
 \tf@lot=\write9
 \openout9 = `main.lot'.
 
- [10
+ [11
 
+
+] [12
+
+
+] [13]) (./body.tex [14
 
 ]
-[11
-
-
-] [12]) (./body.tex [13
-
-] (./chapters/ch01.tex
+(./chapters/ch01.tex
 Chapter 1.
 LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
 (Font)              scaled to size 9.0pt on input line 26.
@@ -1891,57 +1897,85 @@ Chapter 7.
 Chapter 8.
 [56
 
-] [57] [58] [59] [60] [61] [62] [63] [64])) (./backmatter.tex [65] [66
+] [57] [58] [59] [60] [61] [62] [63] [64]) (./chapters/ch09.tex [65]
+Chapter 9.
+[66
 
+] [67] [68] [69] [70]
+Underfull \hbox (badness 3919) in paragraph at lines 57--60
+[]\TU/Outfit(1)/m/n/10 The forgetting measurement needs a converged base model.
+
+ []
+
+[71]) (./chapters/ch10.tex [72]
+Chapter 10.
+[73
+
+] [74] [75] [76] [77] [78] [79]
+Underfull \hbox (badness 1067) in paragraph at lines 51--56
+\TU/Outfit(0)/b/n/10.95 smaller\TU/Outfit(1)/m/n/10.95 , and it applies a gradi
+ent[] that is seven and a half times
+ []
+
+[80]) (./chapters/ch11.tex [81]
+Chapter 11.
+[82
+
+] [83] [84] [85] [86] [87] [88]) (./chapters/ch12.tex [89]
+Chapter 12.
+[90
+
+] [91] [92] [93] [94] [95] [96] [97] [98] [99] [100])) (./backmatter.tex
+[101] [102
+
+
+] [103
 
 ]
-[67
-
-]
-Underfull \hbox (badness 1629) in paragraph at lines 97--99
+Underfull \hbox (badness 1629) in paragraph at lines 102--104
 \TU/Outfit(1)/m/n/10 Model FLOPs Utilization: the fraction of a device’s peak f
 loating-point
  []
 
-[68] [69] [70
+[104] [105] [106
 
 
 ]
-Underfull \hbox (badness 1762) in paragraph at lines 198--201
+Underfull \hbox (badness 1762) in paragraph at lines 203--206
 \TU/Outfit(0)/m/it/10 JAX\TU/Outfit(1)/m/n/10 : composable transformations of P
 ython+NumPy programs. \TU/Outfit(0)/b/n/10 [pub-
  []
 
-[71] [72] [73
+[107] [108] [109
 
-] (./main.ind [74
+] (./main.ind [110
 
-] [75
-
-
-]) [76
+] [111
 
 
-] [77
+]) [112
 
-]) [78
+
+] [113
+
+]) [114
 
 ]
 File: ../figures/cover_back.pdf Graphic file (type pdf)
 <use ../figures/cover_back.pdf>
- [79
+ [115
 
 ] (./main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 24F4534185AC2A4C49B4759735AA90A7;10311.
+(rerunfilecheck)             Checksum: EED8BA0210B89616396A9DAEE6E9543B;14623.
  ) 
 Here is how much of TeX's memory you used:
- 47946 strings out of 478760
- 1112220 string characters out of 5849866
- 2081991 words of memory out of 5000000
- 67112 multiletter control sequences out of 15000+600000
+ 48002 strings out of 478760
+ 1113101 string characters out of 5849866
+ 2210991 words of memory out of 5000000
+ 67147 multiletter control sequences out of 15000+600000
  522583 words of font info for 150 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  93i,12n,117p,1001b,1070s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (93 pages).
+Output written on main.pdf (130 pages).

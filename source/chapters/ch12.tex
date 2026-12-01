@@ -1,0 +1,110 @@
+\chapter{Reinforcement Learning with a Verifiable Reward}
+\label{ch:grpo}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about thirty-five seconds. PyTorch, CPU build. A
+three-hundred-step fine-tune to get a policy that is partly right, then two
+hundred GRPO\idx{GRPO} steps with a group of six.
+
+The result of this listing is a null result, and it is the most useful thing
+in Part~III.
+\end{costbox}
+
+\section{Replace the reward model with a checker}
+
+The classical pipeline for aligning a model to human preference needs a
+reward model, which needs preference data, which needs people. Reinforcement
+learning with verifiable rewards replaces the reward model with a function
+that says whether a completion is right. For arithmetic, or for code that
+compiles, or for a proof that checks, that function is a few lines of code
+and it never gets tired and it never disagrees with itself.
+
+The second thing RLVR\idx{RLVR} removes is the value function. GRPO is the form this
+listing implements: for each prompt, sample a group of completions, score
+them with the checker, and compute an advantage by comparing each completion's
+reward with the mean of its own group.
+
+\begin{quote}
+\begin{equation*}
+A_i = \frac{r_i - \bar{r}}{\sigma_r}
+\end{equation*}
+
+where $\bar{r}$ and $\sigma_r$ are the mean and standard deviation of the
+rewards within that group.
+\end{quote}
+
+The baseline is gone, and with it the critic. What is left is a policy
+gradient\idx{Gradient} weighted by how much better than its own group each completion did.
+
+\section{The task, and why it is copying}
+
+The task is repeating four digits. Not arithmetic: copying.
+
+That is deliberate, and the reason is the precondition. A group in which every
+completion earns the same reward has no variance, no advantage, and no
+gradient. A policy that always fails gives the algorithm nothing to learn
+from, and a policy that has collapsed to deterministic gives it nothing
+either. The task has to be one the policy can sometimes get right.
+
+The reward is graded: the fraction of the four digits that the completion
+reproduces before it first goes wrong. Grading matters more than it looks. A
+binary reward gives a group a signal only when the group contains both a
+correct and an incorrect completion, which is a narrow window. A graded
+reward gives a group a gradient across the whole range of partial
+competence, which is why rubrics with partial credit are what a frontier lab
+actually runs.
+
+\codelisting{../code/part2/ch12_grpo.py}
+
+\codeoutput{../code/expected/part2_ch12_grpo.txt}
+
+\section{The result, which is a null result, and why it is the right one}
+
+Read the dead-groups column. It starts at one group in three, becomes three
+in three by step 20, and stays there for the rest of the run, with one
+exception at step 60 where the reward reaches 0.194 and two groups in three
+are alive.
+
+Three groups in three dead means that in almost every group, all six
+sampled completions earned the same reward. The advantage was identically
+zero, the gradient was identically zero, and the run did nothing.
+
+\begin{quote}
+\textbf{The finding.} GRPO has two failure modes and they are symmetric. A
+policy that is uniformly wrong produces uniform groups and no gradient. A
+policy that has sharpened to the point where every sample is identical
+produces uniform groups and no gradient as well. The algorithm only works in
+the window between them, where the policy is genuinely stochastic and
+genuinely partly right.
+\end{quote}
+
+This is why the temperature matters, why the KL penalty to the reference
+matters, and why every lab that reports a reasoning result also reports the
+group mean reward and the entropy of the policy. A run that reports a rising
+reward and a collapsing entropy is reporting a model that has stopped
+exploring, and the next hundred steps will buy nothing.
+
+\begin{keytakeaways}
+\item RLVR replaces the reward model with a checker, and GRPO replaces the
+value function with the mean of the group's own rewards.
+\item The algorithm has a precondition: the policy must be stochastic and
+partly right. A policy that always fails and a policy that has collapsed
+both produce zero gradient.
+\item The dead-groups column is the diagnostic to watch, and it is more
+informative than the loss\idx{Loss}.
+\item Graded rewards widen the window in which the group has signal, which
+is why partial-credit rubrics are what frontier labs actually run.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{What a frontier run looks like instead.} Everything in this chapter
+is scaled down by about nine orders of magnitude. A frontier policy has
+billions of parameters, a group of eight to sixteen samples at a temperature
+near one, a KL penalty to a frozen reference, an entropy bonus or an
+exploration floor, and a reward function that is a checker over tens of
+thousands of verifiable tasks. The mechanism is identical to the one in the
+listing. The difference is that the policy's success rate is in the tens of
+percent rather than the low single digits, so most groups are alive and the
+gradient is informative. The listing's dead groups are not a defect of the
+implementation. They are the precondition, unmet.
+\end{deeper}

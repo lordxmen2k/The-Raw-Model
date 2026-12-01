@@ -15,7 +15,7 @@ measured there.
 
 \section{One operation looks across positions}
 
-Everything else in a transformer is arithmetic inside a single position's
+Everything else in a transformer\idx{Transformer} is arithmetic inside a single position's
 vector. Attention is the only operation that looks at more than one
 position at a time, and it is the operation the architecture is named
 after. Everything in this chapter is about one question: how does a
@@ -24,7 +24,7 @@ position decide how much of every other position to take?
 \section{Scaled dot-product attention, from scratch}
 
 The rule is short. Take the query at a position and the keys at every
-position, scale them, and turn the scores into weights with a softmax. The
+position, scale them, and turn the scores into weights\idx{Weights} with a softmax\idx{Softmax}. The
 weights then say how much of each value to take.
 
 Four shapes do all the work:
@@ -36,7 +36,7 @@ font=\sffamily\bfseries\small,itemsep=4pt]
 axis is the model's width, and it is not the vocabulary.
 
 \item[split heads] the channel axis is cut into \textsf{heads} pieces and
-each piece is moved to its own axis, giving (batch, heads, time, dim). The
+each piece is moved to its own axis, giving (batch\idx{Batch}, heads, time, dim). The
 scale in the next step depends on this dim, not on the full width.
 
 \item[scores] a matrix multiplication of the split queries against the
@@ -59,7 +59,7 @@ the largest disagreement between them: 2.384e-07. That is float32
 round-off on values of order one. The two implementations are the same
 function.
 
-That comparison is worth more than it looks. A hand-written attention
+That comparison is worth more than it looks. A hand-written attention\idx{Attention}
 layer is easy to get subtly wrong in four ways --- the scale, the head
 split, the axis of the softmax, and the mask --- and every one of those
 four mistakes produces output of the right shape and plausible values.
@@ -76,7 +76,7 @@ two different functions.
 
 \section{The mask is the entire causal argument}
 
-A decoder-only transformer is trained to predict the next token. The
+A decoder-only transformer is trained to predict the next token\idx{Token}. The
 obvious way to build that is to give the model the whole sequence and ask
 it to predict the next token at every position at once --- which would let
 it peek. At position 4, the answer is at position 5, and a model that can
@@ -90,7 +90,7 @@ attention matrix is a single one.
 
 That is the whole argument for the causal architecture, and it is worth
 sitting with. There is nothing else preventing the leak. The model is not
-given a special token saying "predict the next one"; the loss function is
+given a special token saying "predict the next one"; the loss\idx{Loss} function is
 not given a mask; the data is not filtered. A matrix of zeros in the
 right place does it.
 

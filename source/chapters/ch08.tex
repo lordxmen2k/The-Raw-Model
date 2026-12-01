@@ -24,13 +24,13 @@ A contiguous block preserves the document's own structure. The model sees
 the end of one sentence and the beginning of the next, in the order they
 were written, and it learns the statistics of the text. Shuffling windows
 destroys that: every window becomes a discontinuity, and the model learns
-the statistics of the mixture rather than the statistics of the text. The
+the statistics of the mixture\idx{Mixture} rather than the statistics of the text. The
 effect is small and real, and it is exactly the kind of thing that is easier
 to get right than to notice.
 
 \section{Optimiser, schedule, and clipping}
 
-The optimiser is AdamW with weight decay 0.1 applied to the matrices and
+The optimiser is AdamW with weight\idx{Weights} decay 0.1 applied to the matrices and
 none applied to the biases and the normalisation gains. Decay on a bias is
 decay on a quantity that is not a scale, and it is a common and harmless
 mistake that is easy to avoid.
@@ -38,7 +38,7 @@ mistake that is easy to avoid.
 The schedule is a linear warm-up over the first twentieth of the run
 followed by a cosine decay to a tenth of the peak. The warm-up is not
 cosmetic: a large learning rate applied to a randomly initialised model
-will produce a loss spike, and the warm-up is the cheapest insurance
+will produce a loss\idx{Loss} spike, and the warm-up is the cheapest insurance
 against one.
 
 Gradient clipping at 1.0 bounds the update. The listing reports both the
@@ -53,7 +53,7 @@ overfitting and you cannot see it in the training loss alone.
 \codeoutput{../code/expected/part1_ch08_training.txt}
 
 Read the loss table. The training loss starts at 5.4955 and ends at 3.0960;
-the evaluation perplexity starts at 216 and ends at 21.82. The model went
+the evaluation perplexity\idx{Perplexity} starts at 216 and ends at 21.82. The model went
 from knowing nothing about the corpus to knowing, roughly, the frequency
 of English bytes and the shape of English words.
 

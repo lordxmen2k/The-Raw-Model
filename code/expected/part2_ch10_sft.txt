@@ -1,0 +1,67 @@
+THE DATA
+====================================================================
+  256 instruction and response pairs
+    '19 + 49 ='    -> ' 68'
+    '61 - 35 ='    -> ' 26'
+    '79 - 70 ='    -> ' 9'
+    '49 + 76 ='    -> ' 125'
+
+  encoded, with the response mask
+    ids   [49, 57, 32, 43, 32, 52, 57, 32, 61, 32, 54, 56, 0, 0, 0, 0]
+    mask  [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0]
+    12 response tokens in 96 sequence tokens: 12.5%
+
+  the response is a small fraction of the sequence. That is
+  what makes the normalisation defect matter.
+
+THE DEFECT
+====================================================================
+  loss, normalised by the response tokens   5.580333
+  loss, normalised by the sequence tokens   0.727636
+  ratio                                       0.1304
+
+  the defective version reports a smaller loss and applies a
+  smaller gradient, by exactly the ratio of the two token
+  counts. Nothing crashes. The run is simply trained at a
+  lower effective learning rate than the one you asked for,
+  and the curve looks like a model that has stopped learning.
+
+A FINE-TUNING RUN
+====================================================================
+  step   loss
+     0   5.5845
+    30   1.7299
+    60   1.5560
+    90   1.5258
+   120   1.4867
+   150   1.4954
+   180   1.4772
+   210   1.4873
+   240   1.1554
+   270   1.4327
+   300   1.3856
+   330   1.3339
+   360   1.3946
+   390   1.4110
+   399   1.2928
+
+WHAT THE MODEL NOW ANSWERS
+====================================================================
+      19 + 49 =    expected 68    got ' 62622222222'
+      61 - 35 =    expected 26    got ' 26222222222'
+      79 - 70 =    expected 9     got ' 11222222222'
+      49 + 76 =    expected 125   got ' 12622262222'
+      87 + 78 =    expected 165   got ' 12626262226'
+      87 - 2 =     expected 85    got ' 82262626262'
+      78 + 23 =    expected 101   got ' 11726666226'
+      60 - 22 =    expected 38    got ' 22222222222'
+
+  0 of 8 exact.
+
+  a model this small learns the shape of the task in a
+  hundred and twenty steps: a space, a number, a newline. It
+  does not learn arithmetic. What it learns is that the
+  answer is a number, and that is enough to make the loss
+  fall and the perplexity drop. Reading a fine-tuning curve
+  as evidence of capability is the mistake this chapter
+  exists to prevent.

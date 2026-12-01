@@ -1,6 +1,6 @@
 \babel@toc {english}{}\relax 
-\contentsline {chapter}{Preface}{xi}{chapter*.1}%
-\contentsline {chapter}{How to Use This Book}{xiii}{chapter*.2}%
+\contentsline {chapter}{Preface}{xii}{chapter*.1}%
+\contentsline {chapter}{How to Use This Book}{xiv}{chapter*.2}%
 \contentsline {chapter}{\numberline {1}Bytes to a Corpus}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Everything is a file until it is not}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}What the listing is actually saying}{5}{section.1.2}%
@@ -37,10 +37,26 @@
 \contentsline {section}{\numberline {8.2}Optimiser, schedule, and clipping}{57}{section.8.2}%
 \contentsline {section}{\numberline {8.3}The run}{57}{section.8.3}%
 \contentsline {section}{\numberline {8.4}Decoding, and the collapse that is not a bug}{64}{section.8.4}%
-\contentsline {chapter}{What's Next}{66}{chapter*.3}%
-\contentsline {chapter}{Glossary}{67}{chapter*.4}%
-\contentsline {chapter}{Notes and References}{70}{chapter*.5}%
-\contentsline {chapter}{Further Reading}{73}{chapter*.6}%
-\contentsline {chapter}{Index}{74}{chapter*.7}%
-\contentsline {chapter}{Acknowledgments}{76}{chapter*.8}%
-\contentsline {chapter}{About the Author}{77}{chapter*.9}%
+\contentsline {part}{II\hspace {1em}Making It Useful}{65}{part.2}%
+\contentsline {chapter}{\numberline {9}Mid-Training, and a Measurement That Needs a Converged Model}{66}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Continued pretraining, with an anneal}{66}{section.9.1}%
+\contentsline {section}{\numberline {9.2}What the run actually shows}{71}{section.9.2}%
+\contentsline {chapter}{\numberline {10}Supervised Fine-Tuning, and the Defect}{73}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Supervised fine-tuning is not pretraining with the loss moved}{73}{section.10.1}%
+\contentsline {section}{\numberline {10.2}The defect}{73}{section.10.2}%
+\contentsline {section}{\numberline {10.3}A fine-tuning run}{80}{section.10.3}%
+\contentsline {chapter}{\numberline {11}Preference Optimisation Without a Reward Model}{82}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Reward models are expensive}{82}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Why the reference model is the whole trick}{83}{section.11.2}%
+\contentsline {section}{\numberline {11.3}The run}{88}{section.11.3}%
+\contentsline {chapter}{\numberline {12}Reinforcement Learning with a Verifiable Reward}{90}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Replace the reward model with a checker}{90}{section.12.1}%
+\contentsline {section}{\numberline {12.2}The task, and why it is copying}{91}{section.12.2}%
+\contentsline {section}{\numberline {12.3}The result, which is a null result, and why it is the right one}{99}{section.12.3}%
+\contentsline {chapter}{What's Next}{102}{chapter*.3}%
+\contentsline {chapter}{Glossary}{103}{chapter*.4}%
+\contentsline {chapter}{Notes and References}{106}{chapter*.5}%
+\contentsline {chapter}{Further Reading}{109}{chapter*.6}%
+\contentsline {chapter}{Index}{110}{chapter*.7}%
+\contentsline {chapter}{Acknowledgments}{112}{chapter*.8}%
+\contentsline {chapter}{About the Author}{113}{chapter*.9}%

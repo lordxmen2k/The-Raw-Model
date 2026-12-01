@@ -1,0 +1,94 @@
+\chapter{Preference Optimisation Without a Reward Model}
+\label{ch:dpo}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about fifteen seconds. PyTorch, CPU build. 200 steps,
+a batch\idx{Batch} of 8 preference pairs, and a frozen copy of the model as the
+reference.
+\end{costbox}
+
+\section{Reward models are expensive}
+
+The classical pipeline for aligning a model to human preference has three
+parts. Collect preference data, which needs people. Train a reward model on
+that data, which needs a second model and a second training run. Then
+optimise the policy against the reward model, which is a reinforcement
+learning loop with a learned value function in it, which is the part that is
+frequently unstable.
+
+Direct preference optimisation removes the middle part. Instead of learning
+what humans prefer and then chasing that learned value, you take the policy
+itself and ask it to prefer the chosen completion over the rejected one,
+relative to a frozen copy of itself.
+
+\begin{quote}
+\begin{equation*}
+\begin{aligned}
+\mathcal{L} &= -\log \sigma\!\Big( \beta \big[ \Delta_w - \Delta_l \big] \Big) \\
+\Delta_w &= \log p_\theta(y_w \mid x) - \log p_{\mathrm{ref}}(y_w \mid x) \\
+\Delta_l &= \log p_\theta(y_l \mid x) - \log p_{\mathrm{ref}}(y_l \mid x)
+\end{aligned}
+\end{equation*}
+\end{quote}
+
+where $y_w$ is the chosen completion and $y_l$ the rejected one. There is no
+reward model and no value function in that expression.
+
+\section{Why the reference model is the whole trick}
+
+The quantity being maximised is the \emph{gap} to a fixed point. The policy
+cannot improve the objective by moving both completions at once, because the
+reference does not move. That constraint is the entire stability argument,
+and it is why DPO works at the scale where the PPO version of the same idea
+is fiddly.
+
+There is a second thing the reference does, which is less obvious. Because
+the objective is relative to a frozen model, the gradient\idx{Gradient} is zero when the
+policy and the reference agree. A run therefore starts at a loss\idx{Loss} of exactly
+$\log 2$, because an undecided policy loses exactly half the time, and the
+listing prints that.
+
+\codelisting{../code/part2/ch11_dpo.py}
+
+\codeoutput{../code/expected/part2_ch11_dpo.txt}
+
+\section{The run}
+
+The margin --- how much more the policy prefers the chosen completion than
+the reference does --- goes from +0.0000 to +0.2789, and the fraction of
+pairs the policy gets right goes from 0.0 per cent to 75.0 per cent. The
+loss falls from 0.6931 to 0.5818.
+
+Two features of that table are worth pausing on.
+
+The margin is not monotone. At step 120 it is \emph{negative}, -0.0196, and
+the chosen-wins figure drops back to 62.5 per cent. A preference run is
+noisier than a supervised run, and a curve that dips is not a broken run; it
+is a run whose batches are small and whose signal is a difference of two
+differences.
+
+And 75 per cent is not 100 per cent. With eight pairs per batch and a model
+with a hundred thousand parameters, that is about what a preference run can
+achieve, and the listing says so rather than choosing batches until it found
+a better number.
+
+\begin{keytakeaways}
+\item DPO removes the reward model. The objective is a preference gap to a
+frozen reference.
+\item The reference is the stability mechanism, not a detail. It cannot
+move, so the policy cannot improve by moving both completions.
+\item The loss starts at exactly $\log 2$. If yours does not, the policy and
+the reference are not the same object.
+\item The margin is the quantity to watch, and it is not monotone.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{What a preference is.} The model now prefers the correct answer to a
+wrong one by a measurable margin. It has not learned arithmetic. A preference
+is a statement about which of two things to prefer, and a model can learn
+that preference perfectly while being unable to compute either of them.
+This is the single most common misreading in the field, and it is why the
+listing finishes by saying so in words: the margin went up and the answers
+stayed wrong. DPO is not arithmetic. Nothing in the objective asked for
+arithmetic.
+\end{deeper}

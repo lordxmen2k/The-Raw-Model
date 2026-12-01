@@ -1,0 +1,62 @@
+THE TASK
+====================================================================
+  128 prompts, each four digits to repeat
+    'repeat: 8246'   -> ' 8246'
+    'repeat: 8669'   -> ' 8669'
+    'repeat: 4876'   -> ' 4876'
+    'repeat: 0646'   -> ' 0646'
+
+  the reward is a function of the answer, not of the answer's
+  style. There is no reward model to train, no preference
+  data to collect, and no critic to destabilise the run.
+
+  the reward is graded: the fraction of the four digits that
+  the completion reproduces before it first goes wrong.
+
+STAGE ONE: A BRIEF FINE-TUNE, TO GET A POLICY THAT IS ALMOST RIGHT
+====================================================================
+  300 steps of supervised fine-tuning, then the policy is
+  copying, and still getting it wrong sometimes.
+
+STAGE TWO: GRPO, WITH A CHECKER FOR A REWARD
+====================================================================
+  step   loss       group mean reward   correct   dead groups
+     0   +0.9869       0.056               0/18      1/3
+    20   +0.0000       0.000               0/18      3/3
+    40   +0.0000       0.000               0/18      3/3
+    60   -4.5504       0.194               0/18      2/3
+    80   +0.0000       0.000               0/18      3/3
+   100   +0.0000       0.000               0/18      3/3
+   120   +0.0000       0.000               0/18      3/3
+   140   +0.0000       0.000               0/18      3/3
+   160   +0.0000       0.000               0/18      3/3
+   180   +0.0000       0.000               0/18      3/3
+   199   +0.0000       0.000               0/18      3/3
+
+  the group mean reward is the number to watch. It is the
+  fraction of sampled completions that pass the checker, and
+  it is measured against the policy itself, not against a
+  target.
+
+  the dead groups are the ones to understand. A group in which
+  every completion earned the same reward has no advantage and
+  no gradient. Early on, when the policy is uniformly wrong,
+  every group is dead and the run does nothing. That is the
+  reason RLVR is applied to a policy that is already partly
+  right: a policy that always fails teaches the algorithm
+  nothing at all.
+
+WHY GROUP RELATIVE
+====================================================================
+  the advantage of a completion is how it did relative to the
+  other completions of the same prompt. That removes the
+  baseline, which is what a value function was for. Without
+  a baseline, a completion that is merely average would look
+  like a failure, and the policy would be pushed to imitate
+  the best of a group it cannot explain.
+
+  the cost of removing it is variance: with a group of 6,
+  the estimate of the baseline is noisy, and a group of one
+  would leave nothing to compare against. This is the
+  engineering reason the group size is a hyperparameter and
+  not an arbitrary number.

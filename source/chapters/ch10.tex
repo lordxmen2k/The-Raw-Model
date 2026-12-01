@@ -1,0 +1,104 @@
+\chapter{Supervised Fine-Tuning, and the Defect}
+\label{ch:sft}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about six seconds. PyTorch, CPU build. 400 steps, a
+batch\idx{Batch} of 8, 24 tokens a sequence.
+
+The defect this chapter is about affected most trainers in the field before
+anyone wrote it down. It is worth a chapter because it is silent, it is
+invisible in the loss\idx{Loss} curve, and the fix is one line.
+\end{costbox}
+
+\section{Supervised fine-tuning is not pretraining with the loss moved}
+
+Two things change. The data becomes instructions and responses rather than a
+document. And the loss is computed only on the response tokens.
+
+That second change is the one that causes the trouble. In a document, every
+token\idx{Token} is a target. In an instruction, the prompt is context and the response
+is the answer, and the loss should be taken only over the answer. If you
+compute the loss over the prompt as well, the model is being trained to
+predict the question it was given.
+
+\begin{quote}
+\textbf{The masking.} For every sequence, a mask says which tokens are
+response and which are prompt. The masked positions are excluded from the
+loss entirely.
+\end{quote}
+
+\section{The defect}
+
+Now the normalisation. You have masked the loss down to the response
+tokens, so you divide the summed loss by the number of response tokens. The
+natural mistake --- and the one that affected most trainers --- is to divide
+by the number of tokens in the sequence instead.
+
+\codelisting{../code/part2/ch10_sft.py}
+
+\codeoutput{../code/expected/part2_ch10_sft.txt}
+
+The listing computes both. On the same batch, with the same model:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+normalised by the response tokens & 5.580333 \\
+normalised by the sequence tokens & 0.727636 \\
+ratio & 0.1304
+\end{tabular}
+\end{center}
+
+The defective version reports a loss that is \textbf{seven and a half times
+smaller}, and it applies a gradient\idx{Gradient} that is seven and a half times smaller.
+Nothing crashes. There is no warning. The run trains, the curve falls, and
+the curve falls more slowly than it should, which reads exactly like a model
+that has stopped learning.
+
+\begin{quote}
+\textbf{The detection.} If the reported loss is close to the uniform loss for
+a short prompt and a long response, suspect the denominator. The ratio in
+the listing is the ratio of the two token counts, and it is the number you
+would get if you divided by the sequence length. If your own loss and your
+own mask disagree by a factor of about the prompt's length, you have found
+it.
+\end{quote}
+
+\section{A fine-tuning run}
+
+The listing then trains for 400 steps. The loss falls from 5.5845 to 1.2928,
+which is a perplexity\idx{Perplexity} of about 3.7 on the response tokens.
+
+And the model gets 0 of 8 arithmetic questions right. It has learned that the
+answer is a space followed by digits. It has not learned arithmetic. It has
+not learned to copy the digits either --- the answers are digit strings of
+roughly the right length with the wrong digits in them.
+
+\begin{quote}
+\textbf{The reading.} A falling fine-tuning loss is not evidence of
+capability. It is evidence that the model has learned the shape of the
+answer. The two are separated by an enormous distance, and the only way
+across it is a held-out task the model has never been trained on.
+\end{quote}
+
+\begin{keytakeaways}
+\item Mask the loss to the response. The prompt is context.
+\item Normalise by the masked token count. The ratio between the two
+denominators is the size of the mistake, and it is typically seven or
+eight times.
+\item The defect is silent. It produces a smaller loss and a smaller
+gradient, and it reads like a model that has stopped learning.
+\item A loss of 1.29 and zero correct answers can coexist. Shape is not
+capability.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{Why the defect survived so long.} It is in every framework's example
+code, because the example has a prompt of three tokens and a response of
+twenty, and a ratio of about 0.15 does not look like an error in a curve. It
+survived because the symptom --- a model that learns less than you expected
+--- has a much more obvious explanation available: the task is hard, the
+data is small, the learning rate is wrong, the model is too small. Every one
+of those is a more comfortable conclusion than "your loss is being divided by
+the wrong number". The only way to rule them out is to compute both
+denominators, once, and look.
+\end{deeper}

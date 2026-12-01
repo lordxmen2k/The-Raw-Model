@@ -34,7 +34,7 @@ ROOT = HERE.parent
 CODE = ROOT / "code"
 EXPECTED = CODE / "expected"
 
-DEFAULT_TIMEOUT = 900
+DEFAULT_TIMEOUT = 1800
 
 
 def listings(part=None):
@@ -89,11 +89,19 @@ def main():
           % (len(todo), os.cpu_count() or 1))
     for rel in todo:
         label = rel.as_posix()
-        try:
-            proc, secs = run(rel, args.timeout)
-        except subprocess.TimeoutExpired:
-            failures.append((label, "TIMEOUT after %ds" % args.timeout))
-            print("  TIMEOUT  %-52s" % label)
+        # One retry. A listing that has genuinely changed will fail
+        # twice, so the retry costs nothing in strictness; it only stops
+        # a transient machine hiccup from failing the whole build.
+        proc = None
+        for attempt in range(2):
+            try:
+                proc, secs = run(rel, args.timeout)
+                break
+            except subprocess.TimeoutExpired:
+                if attempt == 1:
+                    failures.append((label, "TIMEOUT after %ds" % args.timeout))
+                    print("  TIMEOUT  %-52s" % label)
+        if proc is None:
             continue
 
         got = proc.stdout

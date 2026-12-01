@@ -9,7 +9,7 @@ milliseconds.
 
 \section{Attention, a feed-forward network, and a stream}
 
-A transformer block is three things and a residual connection. Attention
+A transformer\idx{Transformer} block is three things and a residual connection. Attention
 mixes information across positions. A feed-forward network mixes information
 across the feature axis, independently at each position. A residual
 connection carries the signal past both. And a layer normalisation sits in
@@ -20,7 +20,7 @@ The feed-forward network is worth a moment. It is two linear layers with a
 nonlinearity between them, and the inner one is typically four times wider
 than the model. At the dimensions in this chapter, that means the block's
 parameters are dominated by the feed-forward network rather than by the
-attention, which surprises people who think of a transformer as an
+attention\idx{Attention}, which surprises people who think of a transformer as an
 attention machine.
 
 \section{The whole model, and where its parameters go}
@@ -31,7 +31,7 @@ attention machine.
 
 The parameter table is the useful part. Of the 120,576 parameters, 99,968 ---
 82.9 per cent --- are in the two blocks, and only 16,384 --- 13.6 per cent ---
-are in the token embedding. The output matrix is tied to the input
+are in the token\idx{Token} embedding\idx{Embedding}. The output matrix is tied to the input
 embedding, so it is counted once. A model with a vocabulary of 256 and a
 width of 64 is mostly blocks; a model with a vocabulary of 128,000 and a
 width of 4,096 is mostly embedding, and the arithmetic of what to train
@@ -39,12 +39,12 @@ changes completely.
 
 \section{The first loss is a diagnostic}
 
-The listing prints the loss on a random batch before any training, and it
+The listing prints the loss\idx{Loss} on a random batch\idx{Batch} before any training, and it
 prints the uniform loss beside it: 5.5481 against 5.5452, which is
 $\log 256$.
 
 A model that has learned nothing must assign every token the same
-probability, so its loss must be $\log V$ and its perplexity must be
+probability, so its loss must be $\log V$ and its perplexity\idx{Perplexity} must be
 $V$. Anything else means the initialisation is wrong. This is not a
 theoretical nicety: a model whose output logits are scaled badly can start
 at a loss of forty, and it will spend the first hundred steps undoing a
@@ -70,7 +70,7 @@ initialisation is what keeps the stream from exploding as they accumulate.
 \begin{keytakeaways}
 \item A block is attention, a feed-forward network, two residual
 connections and two normalisations. That is the whole of it.
-\item With tied weights and a small vocabulary, the embedding is a modest
+\item With tied weights\idx{Weights} and a small vocabulary, the embedding is a modest
 share of the parameters. With a large vocabulary it dominates, and the
 economics change.
 \item The first loss should be $\log V$. If it is not, the initialisation
