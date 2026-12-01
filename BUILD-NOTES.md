@@ -116,6 +116,30 @@ so that every graphic element sits above the typography.
    it were a chapter listing. It was renamed with a leading underscore,
    which the gate skips.
 
+### The toolchain, and the mirror that broke it
+
+The container's Python site-packages were reset during this build. numpy
+survived, because it is in the base image; every package installed with
+pip did not, including torch. The listing gate reported the loss as a
+listing whose output had changed, which is a confusing way to learn that a
+dependency is missing.
+
+Two things came out of it. The toolchain is now pinned in
+`requirements.txt` and checked at the start of every build by
+`build/check_env.py`, which names the missing package instead of
+failing inside a listing. And the cause of the repeated install failures
+turned out to be pip's default index: the environment is pointed at an
+HTTP mirror that resets connections for packages of this size, while
+`https://pypi.org/simple/` serves them. Installing with
+`--index-url https://pypi.org/simple/` works, and that line is in
+the requirements file.
+
+The full stack is now present and pinned: torch 2.15.0+cpu, numpy 2.4.6,
+transformers 5.25.0, tokenizers 0.23.3, tiktoken 0.14.0, safetensors
+0.8.0, huggingface_hub 2.5.0, datasets 5.2.0, peft 0.22.0, trl 1.19.0,
+accelerate 1.16.0 and sentencepiece 0.2.3. The twelve listings written so
+far need only torch and numpy; the rest is there for Parts IV and V.
+
 ### A note on the GRPO result
 
 The reinforcement-learning chapter's run is a **null result**, and it is

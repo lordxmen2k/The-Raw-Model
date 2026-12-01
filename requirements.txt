@@ -9,22 +9,27 @@
 #
 # torch is the CPU build:
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#
+# If your pip is pointed at a mirror that resets connections, install
+# from the index directly:
+#   pip install --index-url https://pypi.org/simple/ -r requirements.txt
 
 torch==2.15.0+cpu
 numpy==2.4.6
 
-# The rest of the stack is for the parts of the book that are not yet
-# written, and is listed so that a reader knows what is coming.
-# Part IV: quantisation, llama.cpp, vLLM, evaluation.
-# Part V: retrieval, tool use, agents, an API.
-#
-# transformers==5.24.1
-# tokenizers==0.22.2
-# tiktoken==0.14.0
-# safetensors==0.8.0
-# huggingface_hub==2.5.0
-# datasets==5.2.0
-# peft==0.22.0
-# trl==1.19.0
-# accelerate==1.16.0
-# sentencepiece==0.2.3
+# The Hugging Face stack. The listings written so far need only torch and
+# numpy; these are for the parts of the book that are not yet written ---
+# Part IV: quantisation, llama.cpp, vLLM, evaluation; Part V: retrieval,
+# tool use, agents, an API --- and they are pinned here so that the
+# versions Part IV is written against are recorded before it is written.
+
+transformers==5.25.0
+tokenizers==0.23.3
+tiktoken==0.14.0
+safetensors==0.8.0
+huggingface_hub==2.5.0
+datasets==5.2.0
+peft==0.22.0
+trl==1.19.0
+accelerate==1.16.0
+sentencepiece==0.2.3
