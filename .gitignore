@@ -3,3 +3,8 @@
 .bak/
 .test/
 output/
+.research_probe*.py
+.probe_env.py
+.fetch_corpus.py
+build/.patch_*.py
+build/.write_*.py
