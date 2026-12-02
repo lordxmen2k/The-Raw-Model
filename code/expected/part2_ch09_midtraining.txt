@@ -26,10 +26,10 @@ THE MID-TRAINING RUN
 AFTER
 ====================================================================
   loss on the general corpus   3.1886   (was 5.5319)
-  loss on the domain corpus    2.6032   (was 5.4371)
+  loss on the domain corpus    2.6033   (was 5.4371)
 
-  domain loss fell by 2.8339
-  general loss fell by 2.3432
+  domain loss fell by 2.8338
+  general loss fell by 2.3433
 
   the general loss fell too. There was no trade, and that is
   the finding: the base model had not converged. It was still

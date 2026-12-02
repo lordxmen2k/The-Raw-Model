@@ -25,7 +25,7 @@ import torch
 from ch07_model import Model, VOCAB, D_MODEL, N_HEADS, N_LAYERS, CONTEXT
 
 torch.manual_seed(0)
-torch.set_num_threads(2)
+torch.set_num_threads(1)
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 BATCH = 8

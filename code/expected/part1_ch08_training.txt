@@ -15,12 +15,12 @@ THE RUN
      0      5.4955      5.3758     216.10   0.0003  
     25      3.1396      3.1691      23.79   0.0030  
     50      3.1791      3.1728      23.87   0.0027  
-    75      3.1384      3.1008      22.22   0.0023  
-   100      3.1423      3.1006      22.21   0.0018  
-   125      3.0958      3.1367      23.03   0.0012  
-   150      3.0853      3.0276      20.65   0.0007  
-   175      3.0081      3.0264      20.62   0.0004  
-   199      3.0960      3.0830      21.82   0.0003  
+    75      3.1373      3.1014      22.23   0.0023  
+   100      3.1454      3.1014      22.23   0.0018  
+   125      3.1128      3.1463      23.25   0.0012  
+   150      3.0848      3.0302      20.70   0.0007  
+   175      3.0144      3.0300      20.70   0.0004  
+   199      3.0965      3.0907      21.99   0.0003  
 
 WHAT THE MODEL PRODUCES
 ====================================================================
@@ -39,7 +39,7 @@ WHAT THE MODEL PRODUCES
   temperature sampling at 0.9:
     The Moon has no ownerTl  vn nrehtnnd   hgveecuwqhateidT  ni,
     iod ectvar aso aoveedte csioinarhit
-     hsstttast,rdi i l2ttahriah a ae po raadicsns egoppia heewusr-nle bawn-lgnamahk r-s 
+     hsstttast,rdi i l2ttahriah a ae po raadicsns egoppia heewusr-nle bawn-lgnamahk rhs 
 
   a byte-level model with a few hundred thousand parameters and
   a few hundred steps produces this. It is not English. It is

@@ -21,7 +21,7 @@ from _common import (VOCAB, CONTEXT, new_model, param_groups, load_corpus,
                      blocks)
 
 torch.manual_seed(0)
-torch.set_num_threads(2)
+torch.set_num_threads(1)
 
 BATCH = 8
 STEPS = 120

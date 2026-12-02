@@ -26,7 +26,7 @@ from _common import VOCAB, CONTEXT, new_model, param_groups, cosine_lr
 from ch10_sft import make_dataset, encode
 
 torch.manual_seed(0)
-torch.set_num_threads(2)
+torch.set_num_threads(1)
 
 BATCH = 8
 STEPS = 200

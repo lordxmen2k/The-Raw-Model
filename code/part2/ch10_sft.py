@@ -19,7 +19,7 @@ import torch.nn.functional as F
 from _common import (VOCAB, CONTEXT, new_model, param_groups, cosine_lr)
 
 torch.manual_seed(0)
-torch.set_num_threads(2)
+torch.set_num_threads(1)
 
 PAD = 0
 BATCH = 8
