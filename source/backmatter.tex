@@ -9,10 +9,11 @@
 \markboth{What's Next}{What's Next}
 \thispagestyle{plain}
 
-This edition carries Parts I to III: the machine and the data, the model
-and the run, and the first three of the post-training chapters. Parts IV and
-V --- compressing and serving, and using the model --- are written next, on
-the same spine, and the pipeline is already in place for them.
+This edition carries all five parts, from the raw bytes to a served
+endpoint: the machine and the data, the model and the run, the post-training
+chapters, the chapters on compressing and serving, and the chapters on
+using what you built. Every listing in it runs, and the build fails if one
+of them stops printing what this book says it prints.
 
 The book's own pipeline is the thing to watch. It is small, and it is in
 the repository, and it does four things: it checks the corpus, it runs every
@@ -46,9 +47,23 @@ Every term below is defined here in the sense in which this book uses it.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,
   font=\sffamily\bfseries\small,itemsep=5pt]
 
+\item[Agent] A loop with a language model in it: the model proposes an
+action, a tool runs, the result is returned to the model, and the model
+proposes another. See Chapter~\ref{ch:agent}.
+
 \item[Autodiff] Automatic differentiation: computing derivatives by
 recording the operations of a forward pass and replaying them in reverse
 with each operation's own derivative rule. See Chapter~\ref{ch:autodiff}.
+
+\item[Benchmark] A fixed task and a fixed scoring procedure used to compare
+models. A benchmark measures the ability to fit a particular test set, and
+nothing else. See Chapter~\ref{ch:evaluation}.
+
+\item[BM25] A ranking function for lexical search. It scores a document
+against a query by summing, over the query terms, a term's inverse document
+frequency times a saturating function of its frequency in the document,
+with the document's length normalised against the average. See
+Chapter~\ref{ch:retrieval}.
 
 \item[Benchmark] A fixed task and a fixed scoring procedure used to compare
 models. A benchmark measures the ability to fit a particular test set, and
@@ -76,6 +91,10 @@ shape \texttt{(vocab, dim)}; the token's row is its embedding.
 
 \item[Fertility] Tokens produced per byte of input for a given tokenizer on
 a given document. The cost of carrying a document through a model.
+
+\item[Fingerprint] A short hash of a request, kept so that two log lines
+can be shown to be the same request without keeping either one's text. See
+Chapter~\ref{ch:ops}.
 
 \item[FLOP] Floating-point operation. Multiply-adds are counted as two.
 
@@ -114,6 +133,12 @@ reinforcement learning, and distillation.
 
 \item[Quantisation] Storing weights in fewer bits than they were trained
 in. The step that makes a model run on hardware it was not trained for.
+See Chapter~\ref{ch:quantisation}.
+
+\item[Retrieval] Fetching passages that are relevant to a question and
+putting them in front of the model. It raises the probability of an
+answer that is in the corpus, and it lowers it when the passage fetched
+is the wrong one. See Chapter~\ref{ch:retrieval}.
 
 \item[RLVR] Reinforcement Learning with Verifiable Rewards: reinforcement
 learning where the reward is computed by a checker rather than learned
@@ -122,7 +147,15 @@ from human preferences.
 \item[Scaling law] An empirical relationship between a model's size, the
 tokens it is trained on, and the loss it reaches.
 
+\item[Speculative decoding] Generating several tokens with a small draft
+model and checking them all in one pass with the large model, keeping the
+ones the large model agrees with. See Chapter~\ref{ch:cheap}.
+
 \item[Token] The unit a model reads and writes. An integer in a vocabulary.
+
+\item[Tool] A function an agent may call: a search, a calculation, a
+database query. The agent's policy decides which tool to call and with
+what arguments. See Chapter~\ref{ch:agent}.
 
 \item[Top-k sampling] Restricting sampling to the \texttt{k} most likely
 tokens before drawing. A decoding-time control, not a training one.
@@ -240,6 +273,80 @@ method.
 \item[Grattafiori et al. (2024)] \emph{Llama 3 Herd of Models}.
 \textbf{[published]} --- the reference run for data recipes, stability
 incidents and post-training at scale.
+\end{description}
+
+\vspace{10pt}
+\noindent\textbf{D. The serving stack, the formats and the prices.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[Gerganov, G. and contributors.] \emph{llama.cpp}: inference in C/C++
+with quantisation and a broad hardware target.
+\url{https://github.com/ggml-org/llama.cpp}. \textbf{[published]} --- the
+reference for the serving layer in Part~IV.
+
+\item[ggml.] \emph{The GGUF file format}, the specification and the
+reference Python implementation.
+\url{https://github.com/ggml-org/ggml} and
+\url{https://pypi.org/project/gguf/}. \textbf{[published]} --- the
+container format written by hand in Chapter~\ref{ch:gguf}, and the
+independent reader used to check it.
+
+\item[Kwon et al. (2023)] \emph{Efficient Memory Management for Large
+Language Model Serving with PagedAttention}. \emph{SOSP 2023}.
+\url{https://arxiv.org/abs/2309.06180}. \textbf{[published]} --- the
+design behind the page cache in the serving stacks this chapter cites.
+
+\item[Lin et al. (2023)] \emph{AWQ: Activation-aware Weight Quantization
+for LLM Compression and Acceleration}. \textbf{[published]} --- the
+published case for quantising by activation scale rather than by weight
+scale. \url{https://arxiv.org/abs/2306.00978}
+
+\item[Frantar et al. (2023)] \emph{GPTQ: Accurate Post-Training
+Quantization for Generative Pre-trained Transformers}. \textbf{[published]}
+--- the post-training quantisation method.
+\url{https://arxiv.org/abs/2210.17323}
+
+\item[Leviathan et al. (2023)] \emph{Fast Inference from Transformers via
+Speculative Decoding}. \textbf{[published]} --- the method measured in
+Chapter~\ref{ch:cheap}. \url{https://arxiv.org/abs/2211.17192}
+
+\item[Hinton, Vinyals and Dean (2015)] \emph{Distilling the Knowledge in
+a Neural Network}. \textbf{[published]} --- the original distillation.
+\url{https://arxiv.org/abs/1503.02531}
+
+\item[Robertson and Zaragoza (2009)] \emph{The Probabilistic Relevance
+Framework: BM25 and Beyond}. \textbf{[published]} --- the ranking
+function used for retrieval in Chapter~\ref{ch:retrieval}.
+\url{https://doi.org/10.1561/1500000019}
+\end{description}
+
+\vspace{10pt}
+\noindent\textbf{E. The statistics and the prices.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[Wilson (1927)] \emph{Probable Inference, the Law of Succession,
+and Statistical Inference}. \textbf{[published]} --- the score interval
+used for the proportions in Chapter~\ref{ch:evaluation}.
+\url{https://doi.org/10.1080/01621459.1927.10502953}
+
+\item[McNemar (1947)] \emph{Notes on the Sampling Error of the
+Difference between Correlated Proportions or Percentages}.
+\textbf{[published]} --- the paired test.
+\url{https://doi.org/10.1007/BF02295996}
+
+\item[U.S. Energy Information Administration.] \emph{Electric Power
+Monthly}, Table 5.3: average price of electricity to ultimate customers,
+by end-use sector. \textbf{[published]} --- 17.23 cents per kilowatthour
+for the residential sector, 2025 annual average; 18.17 cents in
+September 2026. \url{https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_3}
+
+\item[Anthropic.] \emph{Claude API pricing}. \textbf{[published]} --- the
+hosted prices quoted in Chapter~\ref{ch:ops}, read on 1 December 2026.
+\url{https://docs.anthropic.com/en/docs/about-claude/pricing}
 \end{description}
 
 \vspace{10pt}
