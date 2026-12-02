@@ -1,0 +1,155 @@
+\chapter{Making a Token Cheaper}
+\label{ch:cheap}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about two minutes. Three models are trained in
+this chapter: the teacher from Chapter~\ref{ch:trainingloop}, a small draft
+model, and two students of the same size trained on different targets.
+
+Both techniques in this chapter are measured on the model this book
+has. The published numbers are for models three orders of magnitude
+larger, and they are cited rather than reproduced.
+\end{costbox}
+
+\section{Two ways to write fewer tokens}
+
+There are two distinct questions hiding inside the phrase “make it cheaper”. The first is about the server: can the same model produce
+the same text with less work per token\idx{Token}? The second is about the model:
+can a smaller model produce text that is good enough, at a fraction of
+the cost? Speculative decoding answers the first. Distillation answers
+the second. They are unrelated to each other and both are worth doing.
+
+\codelisting{../code/part3/ch16_speculative.py}
+
+\codeoutput{../code/expected/part3_ch16_speculative.txt}
+
+\section{Speculative decoding}
+
+The idea is a bet on agreement. A small draft model proposes several
+tokens; the large model checks all of them in a single forward pass,
+because the large model can score a sequence of five tokens for about
+the price of one, since the weight\idx{Weights} read is shared. The tokens the large
+model agrees with are kept, and the first disagreement ends the round.
+
+The listing implements the whole thing, including the part that is easy
+to get wrong: when the target disagrees with the draft at the third
+token, the fourth token has to be thrown out of the cache, and the
+cache has to be rolled back to where it was. The listing's
+\code{truncate} method does that, and the listing checks the result
+against plain greedy decoding: the speculative\idx{Speculative decoding} text is identical to the
+text the target would have produced on its own. That check is the proof
+that the implementation is right, and it is worth more than the
+benchmark\idx{Benchmark} that follows.
+
+\section{The acceptance rate is everything}
+
+The draft model is a 32-wide, one-layer version of the book's model:
+23,008 parameters against the teacher's 120,576. Its held-out loss\idx{Loss} is
+3.1098 against the teacher's 3.1106, which means that on this corpus
+the draft is not a worse model at all --- it is a slightly better one,
+because there is little in a hundred and fifty thousand bytes to need
+a hundred and twenty thousand parameters for.
+
+\begin{quote}
+\textbf{Accuracy is not agreement.} A draft model does not have to be
+a good model. It has to be cheap, and it has to agree with the target
+where the target is going. Those are different properties, and the
+second one is about the pair of models, not about either of them.
+\end{quote}
+
+The measured acceptance rate is \textbf{7\%}. The draft proposes 100
+tokens over the course of the run and the target agrees with 7 of them.
+The measured speed-up is \textbf{0.91x}: speculative decoding is
+slower than plain decoding on this machine.
+
+\section{The control}
+
+A null result needs a control, or it is only an observation. The
+listing runs the same procedure with the target as its own draft. Every
+proposal is then accepted by construction, and the acceptance rate is
+100\%. The speed-up in that configuration is \textbf{0.60x} --- still
+slower than plain decoding.
+
+That control is the more interesting number, because it separates the
+two reasons the technique fails here. The control has perfect
+agreement and still loses, which means the overhead is in the
+procedure: a round runs a target pass over several tokens, then another
+target pass for the token that follows, and the draft's passes on top.
+A draft that costs as much as the target buys nothing. And the real
+draft, at one fifth the size, agrees too rarely to cover the overhead.
+
+\begin{quote}
+\textbf{Where the published wins come from.} The trick pays when a
+forward pass over the target is expensive enough that scoring five
+candidate tokens costs about the same as scoring one, and when the
+draft is good enough to be right often. Both conditions are met by a
+large model on a GPU. Neither is met by a 120,000-parameter model on a
+laptop CPU, and the listing's numbers are what the trick does when
+neither is met.
+\end{quote}
+
+\section{Distillation}
+
+Distillation trains a small model to imitate the large one's
+distribution rather than the hard labels. The teacher's distribution
+carries information that a hard label throws away: a label says the
+right answer was \code{the}, and the teacher says \code{the} was
+likely, \code{a} was second and \code{of} was third.
+
+The listing trains two students of exactly the same size, from exactly
+the same initialisation, on exactly the same batches, for exactly the
+same number of steps. The only difference is the target: the labels,
+or the teacher's distribution.
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{@{}lrr@{}}
+& held-out loss & perplexity\idx{Perplexity} \\
+\midrule
+teacher & 3.1106 & 22.43 \\
+student, hard labels & 3.1134 & 22.50 \\
+student, distilled & 3.1133 & 22.50
+\end{tabular}
+\caption{A teacher and two students of the same size, trained on different targets.}
+\end{table}
+
+Distillation wins, by 0.0001 in loss, and closes about 2 per cent of the
+gap between the hard-label student and the teacher. That is a small
+number, and the reason is in the table: this teacher is only 0.0028
+better than a student of the same size, so there is very little to
+transfer. The published results distill\idx{Distillation} from teachers that are orders
+of magnitude stronger than the student. The ratio is the mechanism; the
+loss function is only the delivery.
+
+\begin{keytakeaways}
+\item Speculative decoding trades a target pass for a draft pass. It
+pays when the target is expensive and the draft is often right, and it
+loses when either condition fails.
+\item Measure the acceptance rate before you deploy the trick, and
+measure the overhead with a control where the draft cannot be wrong.
+\item Distillation needs a teacher that is genuinely better than the
+student. With a teacher that is barely better, the soft targets carry
+little that the labels do not.
+\item The student is 19\% of the teacher's size in weights, and it
+runs faster for the reason of the previous chapter: fewer bytes to
+read.
+\end{keytakeaways}
+
+\begin{mythbox}{Common Myths, Straightened Out}
+\begin{itemize}
+\item \textbf{“Speculative decoding makes the model smaller.”} It does
+not touch the model at all. It adds a second, smaller model to the
+server, and the win is in how many times the large model's weights are
+read.
+\item \textbf{“Distillation is compression.”} It is training, on a
+target that happens to be soft. A quantised model is the same weights
+in fewer bits; a distilled model is different weights that behave
+alike.
+\item \textbf{“A distilled student is as good as the teacher.”} On
+this corpus it is not, and it was not expected to be. Distillation
+narrows a gap; it does not close it.
+\end{itemize}
+\end{mythbox}
+
+

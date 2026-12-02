@@ -1,0 +1,147 @@
+\chapter{Tools and the Agent Loop}
+\label{ch:agent}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about two minutes. One agent\idx{Agent} model is trained:
+Chapter~\ref{ch:model}'s architecture with a longer context, fine-tuned
+on the corpus and on sixty-four examples of tool\idx{Tool} calls.
+
+Eight tasks are run twice: once with the model as the policy, and once
+with a policy that cannot be wrong. The second run is the control.
+\end{costbox}
+
+\section{A loop, some tools, and a policy}
+
+An agent is not a new kind of model. It is a loop with a model in it.
+The model is asked what to do; a tool is run; the result is put back in
+front of the model; the model is asked again. Three parts, and only one
+of them is hard.
+
+\begin{itemize}
+\item The tools are ordinary functions. They need to be correct and
+they need to be quick, and nothing else.
+\item The loop is ordinary control flow. It needs a step budget and a
+way to stop, and nothing else.
+\item The policy is the model, and the model is where the difficulty
+is.
+\end{itemize}
+
+That last point is easy to lose sight of, because the loop is the part
+you write first and the part you can see working. The measurement in
+this chapter separates the two, and it does so with a control.
+
+\codelisting{../code/part4/ch20_tools.py}
+
+\codeoutput{../code/expected/part4_ch20_tools.txt}
+
+\section{The tools}
+
+Two tools, both trivial. \code{search} ranks the corpus with BM25 and
+returns the best sentence. \code{compute} evaluates an integer
+expression and refuses anything that is not one --- the refusal is
+implemented by walking the parse tree of the expression and rejecting
+every node that is not an integer literal or one of the two operators,
+so there is nothing to escape and no string to sanitise.
+
+\section{The grammar}
+
+The model is not allowed to improvise the syntax. The tool call is
+decoded under a character-level grammar: the tool name must be one of
+two, and the arithmetic argument must be a well-formed expression. At
+each step the logits of every byte the grammar does not allow are set
+to minus infinity, and the model chooses among the rest.
+
+This is what production systems call constrained decoding, and it is
+the difference between a model that can be wrong and a model that can
+only be wrong in the ways that were allowed. The listing's grammar is
+about forty lines and it removes an entire class of failure: the model
+cannot emit a call that the parser cannot read.
+
+\section{The control}
+
+The oracle policy is the same loop with the model removed. It calls the
+right tool with the right argument every time, and then answers with
+the expected string. It cannot fail, and it is not a straw man: it is
+the loop, the tools, the parsing and the answer plumbing, all
+working.
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{@{}lrr@{}}
+& model & oracle \\
+\midrule
+calls parsed & 8 & 8 \\
+right tool & 4 & 8 \\
+result contains the answer & 0 & 8 \\
+answer contains the answer & 0 & 8 \\
+tasks & 8 & 8
+\end{tabular}
+\caption{Eight tasks run twice: the model as the policy, and an oracle that cannot fail.}
+\end{table}
+
+\begin{quote}
+\textbf{Reading the table.} The oracle completes every task, so the
+loop, the tools, the grammar and the parsing are all correct. The
+model's failures are therefore the model's own. The grammar guarantees
+that every call is well formed --- eight calls parsed out of eight
+attempts --- and the model still chose the wrong tool half the time
+and produced a usable argument none of the time.
+\end{quote}
+
+\section{What the model actually said}
+
+The listing prints the first four calls. They are of the form
+
+\begin{quote}
+\code{search " t tol: coooool: coooooooooool: cooool: cooooooooooool: cooooool"}
+\end{quote}
+
+The shape is right and the content is noise. The search argument is
+unconstrained, so the model fills it with the corpus's own vocabulary;
+the arithmetic tool was never chosen for an arithmetic question, so the
+expression was never the constraint that mattered.
+
+\begin{quote}
+\textbf{The argument is the hard part.} Constrained decoding moves the
+syntax problem out of the way. It does not move the reasoning problem
+out of the way, and a tool call with the wrong argument is a wrong
+answer that is formatted correctly. A production agent that wants
+arguments it can trust constrains those too --- to an integer, to an
+enum, to a document identifier --- and accepts that it has narrowed
+what the model may ask for.
+\end{quote}
+
+\section{The training data}
+
+The agent model was fine-tuned on the corpus pairs of
+Chapter~\ref{ch:chat} and on sixty-four examples of tool calls: eight
+tasks, each repeated eight times, showing the model what a call looks
+like. Sixty-four examples out of nine hundred and thirty-three is seven
+per cent of the training set, and it is enough to teach the shape.
+
+It is not enough to teach the choice. The model chose the right tool
+on four tasks out of eight, and the arithmetic tool was never chosen
+for an arithmetic question. More examples would help. So would a
+bigger model. Neither is a substitute for measuring, which is what the
+table above is for.
+
+\begin{keytakeaways}
+\item An agent is a loop, some tools and a policy. Only one of the
+three is difficult, and it is the one that is hardest to test.
+\item Constrain the syntax you do not want to debug, and measure the
+part you left free.
+\item Run the loop with a policy that cannot fail before you blame the
+model. The oracle policy turns a vague report into a measurement.
+\item A tool call with the wrong argument is a wrong answer that is
+formatted correctly. The grammar does not protect against that.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{What this chapter leaves out.} A real agent has a working
+memory, a retry policy, a notion of what a tool failure means, and a
+budget. All four are ordinary engineering and all four are omitted
+here, because the point of this chapter is the policy, and the policy
+is the part that a bigger model changes. Everything else in the loop is
+plumbing, and plumbing does not improve with scale.
+\end{deeper}

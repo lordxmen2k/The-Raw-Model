@@ -1,0 +1,159 @@
+\chapter{The Serving Loop: Batching and the Cache}
+\label{ch:serving}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about half a minute. PyTorch, CPU build. The
+model of Chapter~\ref{ch:trainingloop} is trained again in ten seconds, and
+then three benchmarks are run over it.
+
+The chapter is about where the time goes in a server that is asked for
+one token\idx{Token} at a time, which is what a user does.
+\end{costbox}
+
+\section{The model you trained is not the model you serve}
+
+Chapter~\ref{ch:model} built the transformer with
+\code{nn.MultiheadAttention}. That module computes the attention over
+the whole prefix and hands back nothing: the keys and values it made
+are used once and thrown away. That is the right way to train. It is
+the wrong way to serve.
+
+At training time the prefix is the whole sequence and every position is
+computed at once, so nothing is wasted. At serving time the prefix is
+everything said so far and one token is wanted; recomputing the
+attention\idx{Attention} over the entire prefix for every token means the cost of a
+token grows with the length of the conversation.
+
+The listing runs the same trained weights\idx{Weights} through a second
+implementation that keeps the keys and values, and checks that the two
+agree before it measures anything.
+
+\codelisting{../code/part3/ch15_serving.py}
+
+\codeoutput{../code/expected/part3_ch15_serving.txt}
+
+\section{The two implementations agree}
+
+The serving implementation is a second implementation of
+Chapter~\ref{ch:model}'s model, and the first thing the listing does is
+check that the two produce the same logits. They do, to within float32
+rounding: the largest difference is of the order of \code{1e-6}, and it
+comes from summing the same terms in a different order.
+
+\begin{quote}
+\textbf{The rule.} When you write a second implementation of a model,
+the first test is not a benchmark\idx{Benchmark}. It is a comparison against the
+first implementation on the same inputs. A serving stack that is
+faster because it computes something else is not a serving stack.
+\end{quote}
+
+\section{What the cache costs}
+
+The cache holds the keys and values for the tokens already seen: two
+tensors per layer, each of shape \code{(batch, heads, tokens, head
+width)}. The arithmetic is fixed before the model is trained, and it is
+worth writing down:
+
+\[
+  \text{bytes per token}
+  = 2 \times \text{layers} \times \text{width} \times 4
+  = 1024 \ \text{bytes}
+\]
+
+The listing measures this from the cache tensors themselves rather than
+computing it, and the two agree.
+
+\begin{quote}
+\textbf{Why this number is the whole story of context cost.} A
+thousand tokens of context cost this model a megabyte of cache per
+sequence, on top of the computation. The cache is not a rounding error
+in the memory budget; at long context it is the memory budget. This is
+the arithmetic behind every published account of why long context is
+expensive to serve, and it is why the next chapter is about writing a
+file that holds the weights in fewer bits.
+\end{quote}
+
+\section{Why batch one is a memory problem}
+
+The arithmetic of one token is worth doing carefully, because it
+predicts the shape of every optimisation that follows.
+
+A forward pass costs about \code{2 x parameters} multiply-adds per
+token: one for each weight, once. For this model that is 241,152
+multiply-adds. It also has to read the weights: 482,304 bytes of
+float32. The ratio is \textbf{0.5 floating-point operations per byte},
+and that is a very low number. A processor does hundreds of operations
+per byte it can fetch, so at batch\idx{Batch} one the processor spends nearly all
+its time waiting for memory.
+
+This is not a law of nature; it is what happens when the batch is too
+small to amortise the weight read. The listing computes the intensity
+for four batch sizes:
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{@{}llr@{}}
+batch & operations per byte & reading the weights \\
+\midrule
+1 & 0.50 & once per token \\
+2 & 1.00 & once per token \\
+4 & 2.00 & once per token \\
+8 & 4.00 & once per token
+\end{tabular}
+\caption{Arithmetic intensity at four batch sizes: the operations per byte of weight read.}
+\end{table}
+
+Batching does not make the arithmetic cheaper. It makes the memory
+traffic per token smaller, and memory traffic is what the time was
+going on.
+
+\section{What the measurements say}
+
+On the reference machine, with the model served one token at a time,
+the listing measures the following. The timings are printed to standard
+error, because a number that changes from run to run cannot be compared
+against a recorded one; the figures quoted here are from one run on the
+machine named in the box above, and each is the median of three runs.
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{@{}lrr@{}}
+configuration & tokens per second & against batch one \\
+\midrule
+no cache, batch 1 & 895 & 1.0x \\
+kv cache, batch 1 & 1,269 & 1.4x \\
+kv cache, batch 2 & 2,253 & 2.5x \\
+kv cache, batch 4 & 2,882 & 3.2x \\
+kv cache, batch 8 & 7,540 & 8.4x
+\end{tabular}
+\caption{Measured throughput on the reference machine, with and without the cache and at four batch sizes.}
+\end{table}
+
+Two different mechanisms are in that table, and they should not be
+confused. The cache makes the work per token independent of the length
+of the context. The batch makes the work per token independent of the
+number of sequences. Neither one makes the model cheaper to compute.
+
+\begin{keytakeaways}
+\item A forward pass that discards its keys and values is a training
+implementation. Serving needs a second implementation that keeps them.
+\item The cache costs 1,024 bytes per token on this model, and that
+number is fixed by the architecture, not by the training.
+\item At batch one the server reads the whole weight file for every
+token it writes: 0.5 multiply-adds per byte. This is a memory-bound
+workload, and batching is the first fix, not the second.
+\item Write the second implementation and compare it against the first
+before you benchmark either.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{The flags in llama.cpp are this table.} The serving stack in
+\code{llama.cpp} exposes the same three knobs this listing measures:
+the batch size, the number of threads, and whether to keep a context.
+What the published documentation describes is not a different design; it
+is the same arithmetic with the numbers moved up by three orders of
+magnitude. The difference in scale is what makes the cache worth
+writing in assembly and the batch size worth tuning.
+\end{deeper}

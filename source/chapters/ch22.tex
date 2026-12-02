@@ -1,0 +1,151 @@
+\chapter{What It Costs to Run, and What to Log}
+\label{ch:ops}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about half a minute. The model of
+Chapter~\ref{ch:trainingloop} is trained in ten seconds and then served for
+three runs of forty tokens each.
+
+The money in this chapter is the author's arithmetic on three
+published or stated numbers, and each of them is labelled where it
+appears. The prices move; the date is on them.
+\end{costbox}
+
+\section{The two numbers nobody prints}
+
+Every model card prints the size of the model and the quality it
+achieves. Almost none prints the cost of running it, and the reason is
+that the cost has three parts and two of them are not about the model.
+
+The first part is the machine: what it cost, and over what period it
+is written off. The second is the power: how much it draws, and what
+the power costs. The third is the operator: the person who answers the
+phone at three in the morning. The first two can be computed. The third
+is the reason that a cost per million tokens is a number about
+electricity and not a number about a service.
+
+\codelisting{../code/part4/ch22_ops.py}
+
+\codeoutput{../code/expected/part4_ch22_ops.txt}
+
+\section{What the machine produces}
+
+The reference machine --- two Xeon Platinum 8163 cores, 3 GB of RAM,
+Debian 12, the machine every listing in this book runs on --- serves
+the model at between 900 and 1,400 tokens per second, which is between
+3.2 and 5 million tokens an hour. The figure is the median of three
+runs of forty tokens through the serving path of Chapter~\ref{ch:serving},
+and it is printed to standard error, because a number that changes from
+run to run cannot be compared against a recorded one.
+
+\section{What the hour costs}
+
+Three inputs, each labelled.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,
+font=\sffamily\bfseries\small,itemsep=4pt]
+\item[Capital, the author's estimate] \$600 for a used machine of this
+class, written off over three years of eight hours a day: \$600 / (3 x
+365 x 8) = \$0.0685 an hour.
+
+\item[Power, an assumption] 15 watts, the processor's share of a
+laptop's package power, at the published average residential price of
+17.23 cents a kilowatthour for 2025: 0.015 kW x \$0.1723 = \$0.0026 an
+hour.
+
+\item[The hour] \$0.0711.
+\end{description}
+
+\section{What a million tokens costs}
+
+The hour costs \$0.0711, and the hour is the same every time. The tokens
+an hour are measured, and they are not. At the measured rate, a million
+tokens cost \textbf{between one and three cents} on this machine.
+
+The same tokens, bought instead, cost:
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{@{}lr@{}}
+hosted price, published 1 December 2026 & per million tokens \\
+\midrule
+Claude Haiku 5.5, input & \$0.10 \\
+Claude Sonnet 5.5, input & \$2.00 \\
+Claude Sonnet 5.5, output & \$10.00
+\end{tabular}
+\caption{The cost of a million tokens, run on one machine and bought at three hosted prices.}
+\end{table}
+
+So the Haiku price is between three and ten times what the machine costs
+to run, and the Sonnet input price is between sixty and two hundred
+times it.
+
+\begin{quote}
+\textbf{The comparison that matters.} The model you can afford to run
+yourself is not the model you would buy. A hundred and twenty thousand
+parameters on a laptop cost three cents a million tokens and are worth
+what they are worth; the same tokens from a hosted frontier model cost
+two dollars, and the difference buys the model, not the serving.
+Everything in Part IV --- quantisation, the cache, the batch\idx{Batch} size ---
+is about making the first of those cheaper.
+\end{quote}
+
+\begin{quote}
+\textbf{What this number is not.} It is the electricity and the
+machine. It excludes the operator, the idle capacity that a real
+service needs to survive a traffic spike, the engineering, and the
+incident. A hosted price includes all of those, and it also includes
+the provider's margin. Comparing the two is not a fair comparison of
+costs; it is a way of seeing how much of a hosted price is the model.
+\end{quote}
+
+\section{The log}
+
+The listing's log line has ten fields: the time, the request id, the
+model, the method, the path, the status, the prompt tokens, the
+completion tokens, the latency, and a fingerprint\idx{Fingerprint} of the prompt.
+
+\begin{quote}
+\textbf{The fingerprint.} The first twelve hexadecimal digits of the
+SHA-256 of the prompt. It is enough to tell two requests apart, to
+join a log line to a trace, and to prove that two lines are the same
+request --- and not enough to read the request. It is a deterrent and
+not a guarantee: the hash is of the prompt, so anyone willing to guess
+a prompt can confirm it. Where the prompt is short or guessable, the
+fingerprint is not a privacy mechanism at all.
+\end{quote}
+
+\section{What may not go in the log}
+
+The prompt and the completion, because either may hold something a
+person did not mean to send to a third party. The credentials, because
+a log file is a file and files get copied. Anything that identifies a
+user directly, because the request id is enough to join the lines
+together and the fingerprint is enough to prove that two lines are the
+same request.
+
+\begin{quote}
+\textbf{What it costs to get wrong.} A server that returns a bad
+answer is an incident. A server that returns a bad answer at three in
+the morning is an outage, and the difference between the two is whether
+the log tells you what changed. The batch size went from one to eight,
+the requests began to queue, the latency went up, and every line in
+the log carries the latency and the token\idx{Token} counts --- so the change is
+visible in a histogram without anybody having to remember that it
+happened. That is the whole argument for logging counts rather than
+text: the number is what the capacity plan needs, and it is not the
+thing people regret you kept.
+\end{quote}
+
+\begin{keytakeaways}
+\item Cost per million tokens is arithmetic on a machine, a power
+figure and a price, and all three belong on the page.
+\item Name what the number excludes. It excludes the operator, the
+idle capacity and the incident, and a cost that hides those is a sales
+figure.
+\item Log the counts and a fingerprint, not the text. The counts are
+what you plan with.
+\item Publish the date on any price. Hosted prices move, and an
+undated price is not a price.
+\end{keytakeaways}

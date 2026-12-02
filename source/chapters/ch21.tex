@@ -1,0 +1,128 @@
+\chapter{An API}
+\label{ch:api}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about twenty seconds. The model of
+Chapter~\ref{ch:trainingloop} is trained in ten seconds, and a real HTTP
+server is started on a port the kernel chooses.
+
+The requests in this chapter go over a socket, to a server in another
+thread of the same process. Nothing is stubbed and nothing is
+simulated.
+\end{costbox}
+
+\section{The contract is the work}
+
+A model behind an API is not a model with an API. It is a contract:
+what the client sends, what the client gets back, what happens when
+the client sends nonsense, and what the operator writes down about
+each request. The model is one component of that contract, and it is
+not the component that decides whether the client can use the thing.
+
+\codelisting{../code/part4/ch21_api.py}
+
+\codeoutput{../code/expected/part4_ch21_api.txt}
+
+\section{The routes}
+
+Three routes and one of them does the work.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,
+font=\sffamily\bfseries\small,itemsep=4pt]
+\item[\code{GET /healthz}] A liveness check. It answers even when the
+model is broken, which is the point: a health check that fails when the
+model is slow takes the whole service down for a problem that a
+restart would not fix.
+
+\item[\code{GET /v1/models}] The model card. A client needs to know
+which model it is talking to before it can do anything sensible with
+the answer, and the version goes in the path so that a second model
+can be added later without breaking anybody.
+
+\item[\code{POST /v1/completions}] The completion itself. The body is
+JSON with a prompt, an optional token\idx{Token} budget, an optional temperature\idx{Temperature},
+and an optional stream flag. The answer carries an id, the model name,
+the text, and the token counts.
+\end{description}
+
+\section{Three failures, three codes}
+
+The listing makes three bad requests, and the server answers three
+different ways:
+
+\begin{table}[htbp]
+\centering
+\small
+
+\begin{tabular}{@{}llr@{}}
+what the client did & what it means & code \\
+\midrule
+the body is not JSON & malformed request & 400 \\
+the body has no prompt & incomplete request & 422 \\
+the route does not exist & no such route & 404
+\end{tabular}
+\caption{Three bad requests and the three different codes they get.}
+\end{table}
+
+\begin{quote}
+\textbf{The rule.} A client can act on a status code, and it can only
+act on it if the code means what the client thinks it means. Three
+different failures collapsed into one code would force every client to
+parse error messages to find out what went wrong, and error messages
+are not an interface. The distinction between 400 and 422 is small
+and worth keeping: one is the client's syntax and the other is the
+client's omission.
+\end{quote}
+
+\section{Streaming}
+
+With \code{stream} set, the response is a sequence of server-sent
+events, one per token, and the last one is the sentinel
+\code{data: [DONE]}. A client that knows the convention stops when it
+sees the sentinel. A client that does not waits for the connection to
+close, and gets the same text a fraction of a second later.
+
+\begin{quote}
+\textbf{Why the sentinel exists.} An empty response and a response
+that ended are the same thing on a socket, so without a sentinel the
+client cannot tell a finished answer from a truncated one. It is the
+cheapest possible end-of-stream marker, and every streaming protocol
+has one.
+\end{quote}
+
+\section{The log}
+
+Every request produces one line: the request id, the method, the path,
+the status, the model, the token counts and the latency. The prompt is
+not in it.
+
+\begin{quote}
+\textbf{Why not.} The token counts are what a capacity plan needs. The
+text is what somebody will regret being kept. Chapter~\ref{ch:ops}
+returns to this, with the fingerprint\idx{Fingerprint} that lets an operator join two
+lines together without keeping either one's text.
+\end{quote}
+
+\section{What is missing}
+
+There is no authentication, no rate limit, no timeout, no retry, no
+idempotency key and no version negotiation. Every one of those is a
+promise to the client, and every one of them is much easier to make
+before there are clients than after.
+
+\begin{quote}
+\textbf{The one to add first.} Authentication, because the moment the
+endpoint is reachable by anything other than you, the log lines are a
+record of what other people asked your model, and the answers may be
+about them.
+\end{quote}
+
+\begin{keytakeaways}
+\item The API is the contract, and the model is a component of it.
+\item Give different failures different codes. A client that has to
+read the error message to find out what went wrong has no interface.
+\item Put a sentinel at the end of a stream, or the client cannot tell
+finished from truncated.
+\item Log the counts, not the text. The counts are what you plan with;
+the text is what you are asked to delete later.
+\end{keytakeaways}

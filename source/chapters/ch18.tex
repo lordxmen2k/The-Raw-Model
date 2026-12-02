@@ -1,0 +1,149 @@
+\chapter{Your Model Behind a Chat Interface}
+\label{ch:chat}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about two and a half minutes. PyTorch, CPU
+build. The model of Chapter~\ref{ch:model} with a longer context is
+trained for two hundred steps and then fine-tuned for three thousand
+on instruction pairs cut out of the corpus.
+
+The chapter is about an interface, and the interface is three rules
+long. The model underneath it is the point.
+\end{costbox}
+
+\section{Three rules and a template}
+
+A chat interface is a template that turns a conversation into tokens, a
+rule that says when to stop, and a budget that says how much it may
+cost. None of the three is the model.
+
+The template this book uses is two lines:
+
+\begin{quote}
+\code{user: the text you typed}
+\code{model:}
+\end{quote}
+
+The turn markers are part of the training data and not part of the
+inference\idx{Inference}. A model fine-tuned on this template reads them as ordinary
+bytes, and the interface is the code that puts them there and takes
+them away again.
+
+\codelisting{../code/part4/ch18_chat.py}
+
+\codeoutput{../code/expected/part4_ch18_chat.txt}
+
+\section{The chat model}
+
+The model is Chapter~\ref{ch:model}'s architecture with a longer
+context: 124,672 parameters and a 128-token\idx{Token} window, because a prompt
+and its answer do not both fit in sixty-four bytes. The instruction
+pairs are cut out of the corpus --- 1,361 of them, of which 1,200 are
+trained on and 161 are held out --- and each pair is the first words of
+a sentence followed by the next words of the same sentence.
+
+That is what the model is asked to do: continue a half-written
+sentence in the register of the corpus. It is as much as a model this
+size can be asked for, and the transcript shows how much that is.
+
+\section{The conversation}
+
+Here it is. Four turns, greedy decoding and sampled decoding at
+temperature\idx{Temperature} 0.7:
+
+\begin{quote}
+\code{user:   The Moon Agreement has}\\
+\code{model:  sate tentat the stat of the se se se se se se s}\\
+\code{(0.7):  semeccomm panch signate oner ans tse ithe br s}
+\end{quote}
+
+It is not English. It is the shape of English after a space, which is
+what a byte-level model trained on a hundred and fifty thousand bytes
+for two hundred steps can do when it is asked to continue a sentence
+it has never seen.
+
+\section{What the model learned}
+
+The transcript is a bad way to measure this. The listing measures it
+two other ways, by scoring the model on the pairs it was trained on
+and on the pairs it never saw:
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{@{}lrr@{}}
+& loss\idx{Loss} & perplexity\idx{Perplexity} \\
+\midrule
+the pairs it was trained on & 1.7816 & 5.94 \\
+the pairs it never saw & 1.7771 & 5.91
+\end{tabular}
+\caption{The chat model scored on the pairs it was trained on and on pairs it never saw.}
+\end{table}
+
+The two are the same, to within a hundredth of a nat, and this model
+saw those 1,200 pairs twenty times over. So it did not memorise the
+training set --- the usual diagnosis does not apply --- and it did not
+learn the task either. A loss of 1.78 is a perplexity of six: the
+model has learned the shape of an answer, a space and then words, and
+not the content of one.
+
+\begin{quote}
+\textbf{The reading.} The degenerate transcript is not an artefact of
+greedy decoding and it is not overfitting. It is what a model of this
+size produces when it is asked to continue text it has not memorised.
+The fix is a bigger model, or a narrower task, and no amount of
+interface work changes either of those.
+\end{quote}
+
+\section{The control}
+
+The listing replaces the model with a lexical lookup over the corpus
+and runs the same four turns through the same interface:
+
+\begin{quote}
+\code{user:   The Moon Agreement has}\\
+\code{model:  Kazakhstan, Pakistan and Venezuela are Moon Agreement parties.}
+\end{quote}
+
+The interface is the same three lines of code. The answers are
+sentences. That is the control, and it settles the question: the
+interface is not what is broken.
+
+\section{What the interface did}
+
+The listing finishes by reporting what the rules did. The prompt was
+35 bytes; the model generated 48 tokens; the budget was reached; the
+stop sequence never fired; and the context limit was never reached.
+
+\begin{quote}
+\textbf{Why the stop rule matters even when it never fires.} A model
+that rambles until it hits the budget is a model that costs the budget
+every time. The stop sequence is the difference between a sentence and
+a paragraph of sentences, and it is checked on the bytes generated so
+far, which costs nothing next to a forward pass.
+\end{quote}
+
+\section{What the interface did not do}
+
+It did not make the model better. The model still completes text; it
+does not answer questions, and the transcript above shows a machine
+that has learned the shape of an answer without learning to answer.
+
+\begin{quote}
+\textbf{The distinction.} A chat interface makes a model's behaviour
+legible and hard to use at the same time. That is a real gain, and it
+is not a capability gain, and the two are constantly confused. The
+interface is what stands between the user and the model's actual
+abilities, and it is a good place for the capabilities to be hidden.
+\end{quote}
+
+\begin{keytakeaways}
+\item A chat interface is a template, a stop rule and a budget.
+\item The template belongs in the training data, not only in the
+prompt.
+\item Measure the model on held-out data before blaming the interface
+for what the user sees.
+\item A control with the model removed turns a complaint into a
+diagnosis.
+\end{keytakeaways}
+

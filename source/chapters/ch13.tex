@@ -1,0 +1,135 @@
+\chapter{Quantisation: What Each Bit Costs}
+\label{ch:quantisation}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about fifteen seconds. PyTorch, CPU build. The
+model of Chapter~\ref{ch:trainingloop} is trained in ten seconds and then
+written to disk three times, in float32, in eight bits and in four.
+
+Everything in this chapter is measured on the one model this book has.
+That model is small enough to fit in half a megabyte, which is exactly
+why the numbers here are not the numbers people usually quote.
+\end{costbox}
+
+\section{The step that makes a model fit somewhere else}
+
+A model is trained in float32 and served wherever it fits. The step
+that makes it fit is quantisation: storing each weight\idx{Weights} in fewer bits
+and accepting the error that costs.
+
+Two quantities decide whether it was worth doing, and they pull in
+opposite directions. The first is the size: how many bytes the file
+occupies. The second is the damage: what the model says afterwards.
+A scheme that reports only the first has done half the work.
+
+\codelisting{../code/part3/ch13_quantise.py}
+
+\codeoutput{../code/expected/part3_ch13_quantise.txt}
+
+\section{The three files}
+
+The listing writes three versions of the same model to disk and asks
+the file system how big they are. The numbers it prints are measured
+after the write, not computed before it:
+
+\begin{table}[htbp]
+\centering
+\small
+
+\begin{tabular}{@{}lrrrr@{}}
+& payload & file & bits/wt & held-out loss\idx{Loss} \\
+\midrule
+float32 & 482,304 & 491,253 & 32.00 & 3.1106 \\
+int8, one scale per channel & 124,688 & 131,893 & 8.27 & 3.1106 \\
+int4, one scale per 32 & 74,416 & 84,277 & 4.94 & 3.1113
+\end{tabular}
+\caption{The three files: payload bytes, file bytes and the loss each one gives on the held-out set.}
+\end{table}
+
+The payload column is the bytes the tensors themselves occupy; the file
+column is what the file system says the file is, container included.
+The bits-per-weight column is the payload divided by the number of
+parameters, with the tied output matrix counted once.
+
+\begin{quote}
+\textbf{The bit count that is not a bit count.} The int4 file holds
+four-bit codes, and it costs 4.94 bits per weight rather than four.
+The difference is the scales, and the scales are the price of the
+group size. A scheme that counted only the codes would be quoting four
+bits for a file that is really five.
+\end{quote}
+
+\section{The arithmetic of one weight}
+
+For a weight matrix of shape \code{out} by \code{in}, the cost of a
+scheme is fully determined by three things: the bits per code, the
+number of codes, and the number of scales.
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{@{}lrrr@{}}
+scheme & codes & scales & bits per weight \\
+\midrule
+8 bits, one scale per row & 16,384 & 256 & 8.5 \\
+4 bits, one scale per 32 & 8,192 & 2,048 & 5.0
+\end{tabular}
+\caption{The arithmetic of one weight, in bytes, for an eight-bit and a four-bit scheme.}
+\end{table}
+
+For a 64 by 256 weight: at eight bits the codes take 16,384 bytes and
+the scales 256 bytes, because there is one float32 scale per output
+row. At four bits in groups of thirty-two the codes take 8,192 bytes
+and the scales 2,048, because there are eight groups per row and each
+group needs its own scale.
+
+\begin{quote}
+\textbf{The whole design is in that table.} Make the group smaller
+and the scales grow; the file gets bigger and the quantisation gets
+better. Make the group larger and the file gets smaller and the
+quantisation gets worse. There is no setting that is right, only a
+setting that is right for a model and a target.
+\end{quote}
+
+\section{What the damage is}
+
+The held-out loss moves from 3.1106 to 3.1106 in eight bits, and to
+3.1113 in four bits with groups of thirty-two. On this model,
+quantisation is very nearly free.
+
+That result is real and it is not a general one, and the reason is in
+the model's shape. A byte-level vocabulary of 256 words on a 64-wide
+model is a lookup table: 16,384 of the 120,576 parameters are the
+embedding\idx{Embedding}, and a lookup table is the easiest thing in the network to
+quantise, because each row is scaled independently and the error does
+not propagate. The blocks are where the damage would show up, and they
+are only two layers deep.
+
+\begin{quote}
+\textbf{The honest reading.} At this size, quantisation is a teaching
+device. The trade it makes --- size against quality --- is real and is
+worth understanding, but the price measured here is not the price paid
+by a seventy-layer model, where the error accumulates down the stack
+and the output distribution has to survive all of it. The published
+figures for real models are in the references; they are not
+measurements of this model.
+\end{quote}
+
+\section{The last byte}
+
+The listing ends with the simplest possible check. It takes the prompt
+“ The Moon Agreement has”, runs it through all three models, and prints
+the most likely next byte and its probability: a space, at 0.1541 in
+float32, 0.1541 in eight bits and 0.1539 in four. The model's
+continuation survives the round trip. So does the model.
+
+\begin{keytakeaways}
+\item Count the scales. A bit count that ignores them is wrong by the
+exact amount the scales cost.
+\item Measure the size from the file and the damage from the loss.
+A scheme that reports only the first has done half the work.
+\item The group size is the whole design: smaller groups cost bytes
+and buy accuracy, larger groups do the opposite.
+\item Quantisation is nearly free on this model and will not be on
+yours. Say which one you measured.
+\end{keytakeaways}

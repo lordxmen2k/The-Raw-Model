@@ -1,0 +1,131 @@
+\chapter{GGUF: The Container, Written by Hand}
+\label{ch:gguf}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about fifteen seconds. PyTorch, CPU build and
+the \code{gguf} Python package, which is used as an independent
+reader and is not part of the model.
+
+One file is written twice, once in float32 and once in eight bits, and
+each is read back by two readers: this book's and the reference one.
+\end{costbox}
+
+\section{Why write the container yourself}
+
+GGUF is the file format the \code{llama.cpp} ecosystem reads. It is a
+small binary format and it is specified, and the specification is
+short enough to implement in an afternoon. That makes it a good
+exercise for a book about building things from bytes: the format is
+the layer between a trained model and every tool\idx{Tool} that will ever load
+it, and it is the layer nobody reads until something is wrong.
+
+\codelisting{../code/part3/ch14_gguf.py}
+
+\codeoutput{../code/expected/part3_ch14_gguf.txt}
+
+\section{What is in the file}
+
+The layout is a header, then the metadata, then a description of each
+tensor, then the tensor data:
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{@{}ll@{}}
+bytes 0 to 3 & the four bytes \code{GGUF} \\
+bytes 4 to 7 & the version, 3 \\
+bytes 8 to 15 & the number of tensors, 36 \\
+bytes 16 to 23 & the number of key-value pairs, 11 \\
+then & the key-value pairs \\
+then & the tensor descriptions \\
+then & padding to a 32-byte boundary \\
+then & the tensor data
+\end{tabular}
+\caption{The layout of a GGUF file, field by field.}
+\end{table}
+
+The listing prints the first sixteen bytes of the file it wrote:
+
+\begin{quote}
+\code{47 47 55 46 03 00 00 00 24 00 00 00 00 00 00 00}
+\end{quote}
+
+which is \code{GGUF}, the version, and \code{0x24} = 36 tensors. The
+metadata holds the architecture, the model's dimensions, the alignment,
+and the vocabulary: 256 byte tokens, the first written as \code{<0x00>}
+and the last as \code{<0xFF>}, because a byte that is not printable
+cannot be a token\idx{Token} string and the format has to be able to say so.
+
+\section{Two readers}
+
+A container format is only as good as the reader that disagrees with
+it. The listing writes the file, reads it back with its own reader,
+and then hands it to the reference reader from the \code{gguf}
+package. That reader finds 36 tensors, with the same names in the same
+order, and its parser accepts the metadata without complaint.
+
+\begin{quote}
+\textbf{Why two readers.} A writer and a reader written by the same
+person in the same afternoon will agree with each other, and that is
+worth nothing. The test that means something is a reader that was
+written by somebody else, against a specification, for a format they
+did not invent. If the two agree, at least one of them is right, and
+the odds are better than not.
+\end{quote}
+
+\section{The eight-bit block}
+
+The quantised file uses ggml's \code{Q8\_0} block: thirty-two weights,
+one float16 scale, and thirty-two signed bytes. That is thirty-four
+bytes for thirty-two weights\idx{Weights}, or 8.5 bits a weight, and the scale is
+the price of the block size in the same way it was in
+Chapter~\ref{ch:quantisation}.
+
+The listing writes those blocks itself and then hands the raw bytes to
+the reference quantiser in the \code{gguf} package. The two decode
+them to the same numbers, with a maximum absolute difference of
+\code{0.000e+00} on both a small tensor and a large one. That is a
+stronger statement than a vague resemblance: the byte layout is the
+layout the ecosystem expects.
+
+\section{The model out of the file}
+
+The last thing the listing does is the one that matters. It reads the
+quantised file back, rebuilds the model from the tensors it finds
+there, and asks it the held-out question from
+Chapter~\ref{ch:quantisation}. The loss is 3.1106 in memory and 3.1106
+out of the file: a difference of zero at four decimal places.
+
+\begin{quote}
+\textbf{What that proves.} The file holds the model. It is not a
+description of a model, or an index of one, or a pointer to one. The
+numbers the model gives are the numbers the model gave before it was
+written, which is the only test of a container format that matters.
+\end{quote}
+
+\section{What this is not}
+
+The architecture name in this file is \code{rawmodel}, and the tensor
+names follow this book's model rather than \code{llama.cpp}'s. A
+\code{llama.cpp} build would not load this file: its loader knows a
+fixed set of architectures, and this model is not one of them.
+
+The listing does not claim otherwise. It proves that the container is
+correct --- against an independent reader, with independently written
+quantisation --- and that the weights survive the round trip. It does
+not claim that \code{llama.cpp} was run here, because it was not. The
+environment for this book has no C++ toolchain and no GPU, and the
+chapter that would need one is the chapter on serving, which does not.
+
+\begin{keytakeaways}
+\item A container format is a specification, and a specification is
+best checked against somebody else's implementation.
+\item The metadata is part of the model: the dimensions, the
+vocabulary and the tie between the output matrix and the embedding\idx{Embedding} are
+all things a loader has to be told.
+\item Write the file, read it back, rebuild the model from it, and ask
+it the question it was asked before. That is the test of a container.
+\item Read the bytes. The first sixteen of them are in this chapter,
+and they are the whole header.
+\end{keytakeaways}
+

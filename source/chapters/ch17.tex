@@ -1,0 +1,103 @@
+\chapter{Evaluation: The Harness and What Carries Signal}
+\label{ch:evaluation}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about a minute. Two models are trained (the
+base model and the arithmetic model of Chapter~\ref{ch:sft}), and four
+tasks are scored on a held-out split of the corpus.
+
+Nothing in this chapter is a benchmark\idx{Benchmark}. It is the harness a benchmark
+needs: the split, the seed, the metric, the interval, and the paired
+test.
+\end{costbox}
+
+\section{A number is not a measurement}
+
+Every claim in this book so far has had one of five kinds of support,
+and the distinction was made in the research plan and kept throughout.
+A measurement is the book's own code computing something. A published
+figure is somebody else's. A cost is a price or a wall-clock time on a
+named machine. A forecast is never evidence. An estimate is the
+author's, with the working shown.
+
+This chapter is about the first kind, and about what has to accompany
+it. A number without an interval is not a measurement of anything; it
+is a number.
+
+\codelisting{../code/part3/ch17_eval.py}
+
+\codeoutput{../code/expected/part3_ch17_eval.txt}
+
+\section{The tasks}
+
+Four tasks are scored, and they are the tasks this book has already
+built:
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,
+font=\sffamily\bfseries\small,itemsep=4pt]
+\item[Held-out loss] The loss on the last fifteen per cent of the
+corpus, in contiguous blocks. A continuous metric, and the tightest
+instrument in the table.
+
+\item[Next byte correct] How often the model's most likely byte is the
+byte that actually follows. The same quantity as the loss\idx{Loss}, turned into
+a rate, so that it can be counted and compared.
+
+\item[Arithmetic exact] Whether the answer to an arithmetic question
+is exactly right, on fifty held-out questions, for the fine-tuned
+model of Chapter~\ref{ch:sft} and for the base model.
+
+\item[Uniform model] The loss of a model that predicts the uniform
+distribution: \code{log 256 = 5.5452}. It is the floor, and a metric
+without a floor is a metric without a scale.
+\end{description}
+
+\section{What an interval is for}
+
+The next-byte accuracy of the float32 model is 14.19\% on 4,032
+positions. The Wilson interval at 95\% is 13.14\% to 15.30\\%. The
+arithmetic model scores 0 out of 50, and the interval for that is 0\\%
+to 7.14\\%: zero out of fifty is not a measurement of zero, it is a
+measurement of somewhere between zero and about one in fourteen.
+
+\begin{quote}
+\textbf{The detection.} A benchmark that reports \code{0\%} for a
+task it ran fifty times has published a statement about the world, not
+about its model. The number of items is part of the result.
+\end{quote}
+
+\section{The comparison that matters}
+
+Two models scored on the same items can be compared item by item, and
+that is a far more sensitive instrument than comparing two independent
+rates. The float32 model and its int8 copy from
+Chapter~\ref{ch:quantisation} were scored on the same 4,032 positions:
+the float32 model was right and the int8 model wrong on 0 positions,
+and the reverse on 0 positions. The exact two-sided test gives
+\code{p = 1.000}.
+
+\begin{quote}
+\textbf{Reading it.} The two models did not differ on a single
+position. The int8 quantisation cost this model nothing measurable,
+which is a real result and is not a promise about larger models, where
+the error accumulates across more layers.
+\end{quote}
+
+\section{The artefact}
+
+The listing prints its results as JSON, and the JSON is the artefact a
+benchmark should publish: the numbers, the intervals, the split, the
+item counts, and the test. A leaderboard that publishes the numbers
+without the intervals has published a number without a measurement.
+
+\begin{keytakeaways}
+\item Report the interval. A rate without one is a number.
+\item Compare models item by item where you can. The paired test is
+more sensitive than comparing two independent rates, and it is the
+right test when the same items were scored twice.
+\item Publish the split, the item count and the seed. A benchmark
+whose evaluation set is not described is a benchmark whose result
+cannot be reproduced.
+\item A floor matters. The uniform model's loss is the scale the other
+numbers are measured against.
+\end{keytakeaways}

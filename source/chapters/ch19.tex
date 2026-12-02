@@ -1,0 +1,166 @@
+\chapter{Retrieval: When It Helps and When It Is a Liability}
+\label{ch:retrieval}
+
+\begin{costbox}{What this costs}
+Tier 0. Two CPU cores, about twenty seconds. PyTorch, CPU build. The
+corpus is indexed with BM25\idx{BM25} over 2,177 sentences, and forty cloze
+items are scored three times each: with the right passage, with no
+passage, and with a wrong one.
+
+The chapter's result is a null result, and it is reported as one.
+\end{costbox}
+
+\section{The half of retrieval nobody measures}
+
+Retrieval is usually described as a way of giving a model knowledge it
+does not have. That is the wrong description, and it is wrong in a way
+that costs money: the retriever's job is not to supply knowledge, it
+is to put text in front of the model. Whether the model can use that
+text is a separate question, and the two questions have separate
+answers.
+
+\codelisting{../code/part4/ch19_retrieval.py}
+
+\codeoutput{../code/expected/part4_ch19_retrieval.txt}
+
+\section{The index}
+
+The index is Okapi BM25 over the corpus, sentence by sentence: 2,177
+documents with an average length of eleven words. BM25 scores a
+document against a query by summing, over the query terms, the term's
+inverse document frequency times a saturating function of how often it
+occurs, with the document's length normalised against the average.
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{@{}ll@{}}
+documents & 2,177 \\
+average length & 11.0 words \\
+parameters & \code{k1 = 1.50}, \code{b = 0.75}
+\end{tabular}
+\caption{The index: documents, average length and ranking parameters.}
+\end{table}
+
+A query about the common-heritage clause returns the sentence it was
+taken from, at a score of 26.5, and the two sentences about it below
+that. This is what a lexical index is good at, and it is also its
+limit: it matches words, not meaning. A question with no shared
+vocabulary with the answer returns nothing useful, and no amount of
+tuning fixes that.
+
+\section{The task}
+
+The listing cuts a cloze task out of the corpus. It takes a sentence,
+removes one word from it, and asks the model to put the word back.
+Three times per item: with the sentence in front of it, with nothing
+in front of it, and with a sentence that has nothing to do with the
+question.
+
+\begin{quote}
+\textbf{What the task is worth.} The query is the sentence itself
+with one word removed, so the index has an easy job and the retrieval
+numbers below measure the index rather than a real query. A real user
+does not ask a question that is a document with a hole in it. The
+measurement that matters is the second one, and it is the one that
+comes out flat.
+\end{quote}
+
+\section{Retrieval works}
+
+The index finds the source sentence first, every time: 40 of 40 items
+at hit@1, and 40 of 40 in the top five. Retrieval, on this corpus,
+with this query, is solved.
+
+\section{The model does not care}
+
+Here is the number that matters. The mean log probability the model
+assigns to the missing word is:
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{@{}lrr@{}}
+& mean log probability & per character \\
+\midrule
+with the passage & -27.330 & -3.1779 \\
+with no passage & -27.315 & -3.1762 \\
+with a wrong passage & -27.332 & -3.1781
+\end{tabular}
+\caption{The mean log probability of the missing word, with the right passage, with none, and with a wrong one.}
+\end{table}
+
+The right passage moves the probability of the word by -0.015 nats: it
+lowers it. A passage with nothing to do with the question lowers it by
+0.017. The difference between the right passage and the wrong one is
+0.002 nats, spread over a whole word.
+
+\begin{quote}
+\textbf{The result.} Retrieval was perfect and the effect was almost
+nothing --- and what little effect there was ran the wrong way. The
+probability of the missing word is set by the model's prior over
+English bytes, not by the passage in front of it: the right passage
+lowers it slightly and the wrong one lowers it slightly more. On this
+model the bottleneck is not the retriever; it is the model, which
+cannot use what it is given. The retriever's job is to put the answer
+in front of the model, and on this model the model was never going to
+read it.
+\end{quote}
+
+Look at the first worked example in the listing to see how flat this
+is. The sentence is “Every few months a headline announces that the
+Moon contains something worth”, the missing word is \code{headline},
+and the model's log probability for that word is -23.550 with the
+sentence and -23.562 without it. A difference of a hundredth of a nat,
+on a seven-letter word, in a model that cannot answer the question
+either way.
+
+\section{The liability}
+
+The wrong passage is not distinguishable from the right one, and in the
+worked example below it is very slightly better. That is the part worth
+remembering, and it is the opposite of what the sales pitch says.
+
+\begin{quote}
+\textbf{Why.} A system that always retrieves something and always
+answers from it is not much better than one that never retrieves. The
+passage is decoration unless it changes the answer, and on this model
+it does not change it. Worse, the wrong passage is not distinguishable
+from the right one by the model's own confidence, which means the
+model cannot be asked to notice the mistake. Retrieval that cannot be
+ignored is not retrieval that can be trusted.
+\end{quote}
+
+The standard fixes are all plumbing rather than modelling: a threshold
+on the retrieval score, below which the system declines to answer; a
+second model that checks the answer against the passage; and a rule
+that lets the model say that it does not know. All three are ordinary
+engineering, and all three are the difference between a system that
+helps and a system that invents with a citation attached.
+
+\begin{keytakeaways}
+\item Measure the model's use of the passage, not only the
+retriever's recall. A perfect retriever with a model that ignores the
+passage is a perfect retriever and nothing else.
+\item A query that is the document with a hole in it is not a
+benchmark\idx{Benchmark}. Say so when the retrieval numbers are perfect.
+\item The wrong passage being nearly as good as the right one is the
+liability. It means the model cannot be trusted to notice.
+\item Thresholds, verification and an abstention rule are the fixes.
+None of them is a bigger model.
+\end{keytakeaways}
+
+\begin{deeper}
+\textbf{What a better model would change.} The reason the passage
+does not help here is that this model's probability of a specific word
+is almost entirely a function of the word's own frequency. A model
+that had learned to condition on its context would put a very
+different probability on \code{headline} when the sentence is in front
+of it and when it is not. The published retrieval results are all
+measurements of that difference, and they are large; the null result
+in this chapter is a measurement of how little of it a model this size
+can express. The mechanism is the same in both cases. The number is
+not.
+\end{deeper}
+
+
