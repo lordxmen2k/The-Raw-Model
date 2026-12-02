@@ -52,7 +52,7 @@ overfitting and you cannot see it in the training loss alone.
 
 \codeoutput{../code/expected/part1_ch08_training.txt}
 
-Read the loss table. The training loss starts at 5.4955 and ends at 3.0960;
+Read the loss table. The training loss starts at 5.4955 and ends at 3.0965;
 the evaluation perplexity\idx{Perplexity} starts at 216 and ends at 21.82. The model went
 from knowing nothing about the corpus to knowing, roughly, the frequency
 of English bytes and the shape of English words.
@@ -86,13 +86,13 @@ the space, forever, and the run of spaces is the model's honest opinion about
 what comes next. Greedy decoding is only interesting on a model that has
 learned enough to have a different opinion.
 
-The second completion samples from the distribution at temperature 0.9, and
+The second completion samples from the distribution at temperature\idx{Temperature} 0.9, and
 it is not English --- but it has the spaces of English, the capitalisation,
 the punctuation, the word lengths and the letter frequencies. Every one of
 those is learned from the corpus, and none of it is understanding.
 
 \begin{deeper}
-\textbf{What a loss of 3.09 means.} In bits per byte, 3.0960 divided by
+\textbf{What a loss of 3.09 means.} In bits per byte, 3.0965 divided by
 $\log 2$ is 4.47 bits per byte. The corpus contains 151,818 bytes and the
 model has 120,576 parameters, so the model has fewer parameters than bytes
 and is nevertheless compressing the corpus to 4.47 bits per byte --- better

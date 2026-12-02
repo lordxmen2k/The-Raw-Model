@@ -30,11 +30,11 @@ the run a place you can compare against another run.
 
 \section{What the run actually shows}
 
-The domain loss\idx{Loss} falls from 5.4371 to 2.6032. That is the expected result and
+The domain loss\idx{Loss} falls from 5.4371 to 2.6033. That is the expected result and
 it is not interesting on its own.
 
 The interesting number is the second one. The loss on the \emph{general}
-corpus also falls: from 5.5319 to 3.1886, a fall of 2.3432. There was no
+corpus also falls: from 5.5319 to 3.1886, a fall of 2.3433. There was no
 trade at all. The domain run did not cost the model anything, because the
 model had not yet finished learning the general corpus in the first place.
 
@@ -57,7 +57,7 @@ another run.
 \item The forgetting measurement needs a converged base model. Against an
 undertrained one, every run improves both corpora and the comparison is
 meaningless.
-\item The general loss moved by -2.3432 here: it improved. That is a
+\item The general loss moved by -2.3433 here: it improved. That is a
 statement about the base model, not about mid-training.
 \item This is why a lab mixes domain data into the pretraining mixture\idx{Mixture}
 rather than running a separate domain phase. It is cheaper, and it avoids
