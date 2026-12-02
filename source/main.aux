@@ -17,9 +17,9 @@
 \HyPL@Entry{0<</S/D>>}
 \babel@aux{english}{}
 \HyPL@Entry{1<</S/r>>}
-\@writefile{toc}{\contentsline {chapter}{Preface}{xii}{chapter*.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{How to Use This Book}{xiv}{chapter*.2}\protected@file@percent }
-\HyPL@Entry{15<</S/D>>}
+\@writefile{toc}{\contentsline {chapter}{Preface}{xiv}{chapter*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{How to Use This Book}{xvi}{chapter*.2}\protected@file@percent }
+\HyPL@Entry{17<</S/D>>}
 \@writefile{toc}{\contentsline {chapter}{\numberline {1}Bytes to a Corpus}{1}{chapter.1}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
@@ -110,13 +110,122 @@
 \@writefile{toc}{\contentsline {section}{\numberline {12.1}Replace the reward model with a checker}{90}{section.12.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {12.2}The task, and why it is copying}{91}{section.12.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {12.3}The result, which is a null result, and why it is the right one}{99}{section.12.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{What's Next}{102}{chapter*.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{Glossary}{103}{chapter*.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{Notes and References}{106}{chapter*.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{Further Reading}{109}{chapter*.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{Index}{110}{chapter*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {13}Quantisation: What Each Bit Costs}{102}{chapter.13}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:quantisation}{{13}{102}{Quantisation: What Each Bit Costs}{chapter.13}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {13.1}The step that makes a model fit somewhere else}{102}{section.13.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {13.2}The three files}{112}{section.13.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13.1}{\ignorespaces The three files: payload bytes, file bytes and the loss each one gives on the held-out set.\relax }}{112}{table.caption.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {13.3}The arithmetic of one weight}{113}{section.13.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13.2}{\ignorespaces The arithmetic of one weight, in bytes, for an eight-bit and a four-bit scheme.\relax }}{113}{table.caption.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {13.4}What the damage is}{114}{section.13.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {13.5}The last byte}{114}{section.13.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {14}GGUF: The Container, Written by Hand}{116}{chapter.14}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:gguf}{{14}{116}{GGUF: The Container, Written by Hand}{chapter.14}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {14.1}Why write the container yourself}{116}{section.14.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {14.2}What is in the file}{132}{section.14.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {14.1}{\ignorespaces The layout of a GGUF file, field by field.\relax }}{133}{table.caption.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {14.3}Two readers}{133}{section.14.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {14.4}The eight-bit block}{133}{section.14.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {14.5}The model out of the file}{134}{section.14.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {14.6}What this is not}{134}{section.14.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {15}The Serving Loop: Batching and the Cache}{136}{chapter.15}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:serving}{{15}{136}{The Serving Loop: Batching and the Cache}{chapter.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {15.1}The model you trained is not the model you serve}{136}{section.15.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {15.2}The two implementations agree}{145}{section.15.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {15.3}What the cache costs}{145}{section.15.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {15.4}Why batch one is a memory problem}{146}{section.15.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {15.1}{\ignorespaces Arithmetic intensity at four batch sizes: the operations per byte of weight read.\relax }}{146}{table.caption.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {15.5}What the measurements say}{146}{section.15.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {15.2}{\ignorespaces Measured throughput on the reference machine, with and without the cache and at four batch sizes.\relax }}{147}{table.caption.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {16}Making a Token Cheaper}{149}{chapter.16}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:cheap}{{16}{149}{Making a Token Cheaper}{chapter.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {16.1}Two ways to write fewer tokens}{149}{section.16.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {16.2}Speculative decoding}{161}{section.16.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {16.3}The acceptance rate is everything}{161}{section.16.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {16.4}The control}{162}{section.16.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {16.5}Distillation}{163}{section.16.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {16.1}{\ignorespaces A teacher and two students of the same size, trained on different targets.\relax }}{163}{table.caption.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {17}Evaluation: The Harness and What Carries Signal}{165}{chapter.17}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:evaluation}{{17}{165}{Evaluation: The Harness and What Carries Signal}{chapter.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {17.1}A number is not a measurement}{165}{section.17.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {17.2}The tasks}{175}{section.17.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {17.3}What an interval is for}{176}{section.17.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {17.4}The comparison that matters}{176}{section.17.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {17.5}The artefact}{177}{section.17.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {18}Your Model Behind a Chat Interface}{178}{chapter.18}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:chat}{{18}{178}{Your Model Behind a Chat Interface}{chapter.18}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {18.1}Three rules and a template}{178}{section.18.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {18.2}The chat model}{188}{section.18.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {18.3}The conversation}{188}{section.18.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {18.4}What the model learned}{189}{section.18.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {18.1}{\ignorespaces The chat model scored on the pairs it was trained on and on pairs it never saw.\relax }}{189}{table.caption.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {18.5}The control}{189}{section.18.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {18.6}What the interface did}{190}{section.18.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {18.7}What the interface did not do}{190}{section.18.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {19}Retrieval: When It Helps and When It Is a Liability}{192}{chapter.19}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:retrieval}{{19}{192}{Retrieval: When It Helps and When It Is a Liability}{chapter.19}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {19.1}The half of retrieval nobody measures}{192}{section.19.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {19.2}The index}{199}{section.19.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {19.1}{\ignorespaces The index: documents, average length and ranking parameters.\relax }}{200}{table.caption.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {19.3}The task}{200}{section.19.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {19.4}Retrieval works}{200}{section.19.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {19.5}The model does not care}{201}{section.19.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {19.2}{\ignorespaces The mean log probability of the missing word, with the right passage, with none, and with a wrong one.\relax }}{201}{table.caption.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {19.6}The liability}{202}{section.19.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {20}Tools and the Agent Loop}{204}{chapter.20}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:agent}{{20}{204}{Tools and the Agent Loop}{chapter.20}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {20.1}A loop, some tools, and a policy}{204}{section.20.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {20.2}The tools}{217}{section.20.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {20.3}The grammar}{218}{section.20.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {20.4}The control}{218}{section.20.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {20.1}{\ignorespaces Eight tasks run twice: the model as the policy, and an oracle that cannot fail.\relax }}{218}{table.caption.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {20.5}What the model actually said}{219}{section.20.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {20.6}The training data}{219}{section.20.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {21}An API}{221}{chapter.21}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:api}{{21}{221}{An API}{chapter.21}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {21.1}The contract is the work}{221}{section.21.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {21.2}The routes}{231}{section.21.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {21.3}Three failures, three codes}{232}{section.21.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {21.1}{\ignorespaces Three bad requests and the three different codes they get.\relax }}{232}{table.caption.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {21.4}Streaming}{232}{section.21.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {21.5}The log}{233}{section.21.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {21.6}What is missing}{233}{section.21.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {22}What It Costs to Run, and What to Log}{234}{chapter.22}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:ops}{{22}{234}{What It Costs to Run, and What to Log}{chapter.22}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {22.1}The two numbers nobody prints}{234}{section.22.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {22.2}What the machine produces}{243}{section.22.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {22.3}What the hour costs}{243}{section.22.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {22.4}What a million tokens costs}{244}{section.22.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {22.1}{\ignorespaces The cost of a million tokens, run on one machine and bought at three hosted prices.\relax }}{244}{table.caption.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {22.5}The log}{245}{section.22.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {22.6}What may not go in the log}{245}{section.22.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{What's Next}{247}{chapter*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Glossary}{248}{chapter*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Notes and References}{252}{chapter*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Further Reading}{257}{chapter*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Index}{258}{chapter*.19}\protected@file@percent }
 \@LN@col{1}
 \@LN@col{2}
-\@writefile{toc}{\contentsline {chapter}{Acknowledgments}{112}{chapter*.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{About the Author}{113}{chapter*.9}\protected@file@percent }
-\gdef \@abspage@last{130}
+\@writefile{toc}{\contentsline {chapter}{Acknowledgments}{260}{chapter*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{About the Author}{261}{chapter*.21}\protected@file@percent }
+\gdef \@abspage@last{280}

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 19:50
+This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  2 DEC 2026 06:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1755,31 +1755,31 @@ Underfull \hbox (badness 2856) in paragraph at lines 41--41
 s a Con- 
  []
 
-[8])
+[8] [9] [10])
 \tf@toc=\write7
 \openout7 = `main.toc'.
 
- [9] (./main.lof)
+ [11] (./main.lof)
 \tf@lof=\write8
 \openout8 = `main.lof'.
 
- [10
+ [12
 
 
 ] (./main.lot)
 \tf@lot=\write9
 \openout9 = `main.lot'.
 
- [11
+ [13
 
 
-] [12
+] [14
 
 
-] [13]) (./body.tex [14
+] [15]) (./body.tex
+[16
 
-]
-(./chapters/ch01.tex
+] (./chapters/ch01.tex
 Chapter 1.
 LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
 (Font)              scaled to size 9.0pt on input line 26.
@@ -1925,57 +1925,135 @@ Chapter 11.
 Chapter 12.
 [90
 
-] [91] [92] [93] [94] [95] [96] [97] [98] [99] [100])) (./backmatter.tex
-[101] [102
+] [91] [92] [93] [94] [95] [96] [97] [98] [99] [100]) (./chapters/ch13.tex
+[101]
+Chapter 13.
+[102
+
+] [103] [104] [105] [106] [107] [108] [109] [110] [111] [112] [113]
+[114]) (./chapters/ch14.tex [115]
+Chapter 14.
+[116
+
+] [117] [118] [119] [120] [121] [122] [123] [124] [125] [126] [127]
+[128] [129] [130] [131] [132] [133] [134]) (./chapters/ch15.tex [135]
+Chapter 15.
+[136
+
+] [137] [138] [139] [140] [141] [142] [143] [144] [145] [146] [147])
+(./chapters/ch16.tex [148]
+Chapter 16.
+[149
+
+] [150] [151] [152] [153] [154] [155] [156] [157] [158] [159] [160]
+[161] [162] [163]) (./chapters/ch17.tex [164]
+Chapter 17.
+[165
+
+] [166] [167] [168] [169] [170] [171] [172] [173] [174] [175] [176])
+(./chapters/ch18.tex [177]
+Chapter 18.
+[178
+
+] [179] [180] [181] [182] [183] [184] [185] [186] [187] [188] [189]
+[190]) (./chapters/ch19.tex [191]
+Chapter 19.
+[192
+
+] [193] [194] [195] [196] [197] [198] [199] [200] [201]
+Underfull \hbox (badness 3148) in paragraph at lines 125--132
+\TU/Outfit(1)/m/n/10.95 never retrieves. The passage is decoration unless it
+ []
+
+[202]) (./chapters/ch20.tex [203]
+Chapter 20.
+[204
+
+] [205] [206] [207] [208] [209] [210] [211] [212] [213] [214] [215]
+[216] [217]
+Underfull \hbox (badness 1052) in paragraph at lines 84--90
+\TU/Outfit(1)/m/n/10.95 own. The grammar guarantees that every call is well
+ []
+
+[218] [219]) (./chapters/ch21.tex [220]
+Chapter 21.
+[221
+
+] [222] [223] [224] [225] [226] [227] [228] [229] [230] [231] [232])
+(./chapters/ch22.tex [233]
+Chapter 22.
+
+Underfull \hbox (badness 1394) in paragraph at lines 16--19
+\TU/Outfit(1)/m/n/10.95 Every model card prints the size of the model and the q
+uality it
+ []
+
+[234
+
+] [235] [236] [237] [238] [239] [240] [241] [242] [243] [244] [245]))
+(./backmatter.tex [246] [247
 
 
-] [103
+] [248
 
-]
-Underfull \hbox (badness 1629) in paragraph at lines 102--104
+] [249]
+Underfull \hbox (badness 1629) in paragraph at lines 121--123
 \TU/Outfit(1)/m/n/10 Model FLOPs Utilization: the fraction of a device’s peak f
 loating-point
  []
 
-[104] [105] [106
+[250] [251] [252
 
 
 ]
-Underfull \hbox (badness 1762) in paragraph at lines 203--206
+Underfull \hbox (badness 1762) in paragraph at lines 236--239
 \TU/Outfit(0)/m/it/10 JAX\TU/Outfit(1)/m/n/10 : composable transformations of P
 ython+NumPy programs. \TU/Outfit(0)/b/n/10 [pub-
  []
 
-[107] [108] [109
-
-] (./main.ind [110
-
-] [111
-
-
-]) [112
+[253]
+Underfull \hbox (badness 1122) in paragraph at lines 297--300
+\TU/Outfit(0)/m/it/10 Efficient Memory Management for Large Language Model Serv
+ing with
+ []
 
 
-] [113
+Underfull \hbox (badness 2134) in paragraph at lines 307--310
+\TU/Outfit(0)/m/it/10 GPTQ: Accurate Post-Training Quantization for Generative 
+Pre-trained
+ []
 
-]) [114
+[254] [255] [256] [257
+
+] (./main.ind [258
+
+] [259
+
+
+]) [260
+
+
+] [261
+
+]) [262
 
 ]
 File: ../figures/cover_back.pdf Graphic file (type pdf)
 <use ../figures/cover_back.pdf>
- [115
+ [263
 
-] (./main.aux)
+]
+(./main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: EED8BA0210B89616396A9DAEE6E9543B;14623.
+(rerunfilecheck)             Checksum: 9A002CC97D31503C90F26E2BFB3550AF;28333.
  ) 
 Here is how much of TeX's memory you used:
- 48002 strings out of 478760
- 1113101 string characters out of 5849866
- 2210991 words of memory out of 5000000
- 67147 multiletter control sequences out of 15000+600000
- 522583 words of font info for 150 fonts, out of 8000000 for 9000
+ 48143 strings out of 478760
+ 1115450 string characters out of 5849866
+ 2746991 words of memory out of 5000000
+ 67235 multiletter control sequences out of 15000+600000
+ 522591 words of font info for 151 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 93i,12n,117p,1001b,1070s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,12n,117p,1001b,1072s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (130 pages).
+Output written on main.pdf (280 pages).

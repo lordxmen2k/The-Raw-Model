@@ -1,16 +1,31 @@
 \begin{theindex}
 
-  \item Attention, \hyperpage{7}, \hyperpage{44}, \hyperpage{47}
+  \item Agent, \hyperpage{204}
+  \item Attention, \hyperpage{7}, \hyperpage{44}, \hyperpage{47}, 
+		\hyperpage{136}
 
   \indexspace
 
   \item Batch, \hyperpage{13}, \hyperpage{40}, \hyperpage{54}, 
-		\hyperpage{73}, \hyperpage{82}
+		\hyperpage{73}, \hyperpage{82}, \hyperpage{146}, 
+		\hyperpage{244}
+  \item Benchmark, \hyperpage{31}, \hyperpage{37}, \hyperpage{145}, 
+		\hyperpage{161}, \hyperpage{165}, \hyperpage{202}
+  \item BM25, \hyperpage{192}
   \item Byte-pair encoding, \hyperpage{25}
 
   \indexspace
 
-  \item Embedding, \hyperpage{12}, \hyperpage{53}
+  \item Distillation, \hyperpage{163}
+
+  \indexspace
+
+  \item Embedding, \hyperpage{12}, \hyperpage{53}, \hyperpage{114}, 
+		\hyperpage{135}
+
+  \indexspace
+
+  \item Fingerprint, \hyperpage{233}, \hyperpage{245}
 
   \indexspace
 
@@ -20,9 +35,15 @@
 
   \indexspace
 
+  \item Inference, \hyperpage{178}
+
+  \indexspace
+
   \item Loss, \hyperpage{8}, \hyperpage{33}, \hyperpage{45}, 
 		\hyperpage{54}, \hyperpage{57}, \hyperpage{71}, 
-		\hyperpage{73}, \hyperpage{83}, \hyperpage{100}
+		\hyperpage{73}, \hyperpage{83}, \hyperpage{100}, 
+		\hyperpage{112}, \hyperpage{161}, \hyperpage{176}, 
+		\hyperpage{189}
 
   \indexspace
 
@@ -32,7 +53,7 @@
   \indexspace
 
   \item Perplexity, \hyperpage{33}, \hyperpage{54}, \hyperpage{63}, 
-		\hyperpage{80}
+		\hyperpage{80}, \hyperpage{163}, \hyperpage{189}
 
   \indexspace
 
@@ -41,19 +62,26 @@
   \indexspace
 
   \item Softmax, \hyperpage{13}, \hyperpage{33}, \hyperpage{39}
+  \item Speculative decoding, \hyperpage{161}
 
   \indexspace
 
+  \item Temperature, \hyperpage{6}, \hyperpage{64}, \hyperpage{100}, 
+		\hyperpage{188}, \hyperpage{231}
   \item Token, \hyperpage{6}, \hyperpage{12}, \hyperpage{25}, 
 		\hyperpage{33}, \hyperpage{45}, \hyperpage{53}, 
-		\hyperpage{73}
+		\hyperpage{73}, \hyperpage{133}, \hyperpage{136}, 
+		\hyperpage{149}, \hyperpage{188}, \hyperpage{231}, 
+		\hyperpage{245}
   \item Tokeniser, \hyperpage{5}, \hyperpage{12}, \hyperpage{25}
+  \item Tool, \hyperpage{116}, \hyperpage{204}
   \item Transformer, \hyperpage{12}, \hyperpage{24}, \hyperpage{39}, 
 		\hyperpage{47}
 
   \indexspace
 
   \item Weights, \hyperpage{12}, \hyperpage{39}, \hyperpage{54}, 
-		\hyperpage{57}, \hyperpage{66}
+		\hyperpage{57}, \hyperpage{66}, \hyperpage{102}, 
+		\hyperpage{133}, \hyperpage{136}, \hyperpage{161}
 
 \end{theindex}
