@@ -1,0 +1,111 @@
+THE SERVER
+====================================================================
+  listening on the loopback address, on a port the
+  kernel chose
+  (the port is not printed: the kernel picks it at random,
+   and a listing whose output changes from run to run cannot
+   be compared against a recorded one)
+  model                             raw-model-2026
+
+THE ROUTES
+====================================================================
+  GET  /healthz                     200  {"status": "ok", "model": "raw-model-2026"}
+  GET  /v1/models                   200
+       {"object": "list", "data": [{"id": "raw-model-2026", "object": "model", "owned_by": "Tico Internet LLC"}]}
+  POST /v1/completions               200
+       id            cmpl-0001
+       model         raw-model-2026
+       text          '                        '
+       usage         {'prompt_tokens': 22, 'completion_tokens': 24, 'total_tokens': 46}
+
+STREAMING
+====================================================================
+  POST with stream true             200, 9 events
+       ' '
+       ' '
+       ' '
+       ' '
+       data: [DONE]
+
+  the last event is the sentinel. A client that does not
+  know the convention waits for the connection to close,
+  and a client that does know it stops a fifth of the way
+  through the response.
+
+THE ERRORS
+====================================================================
+  a body that is not JSON           400  {"error": {"type": "invalid_request", "message": "the body is not JSON"}}
+  a body with no prompt             422  {"error": {"type": "unprocessable", "message": "prompt is required"}}
+  a route that does not exist       404  {"error": {"type": "not_found", "message": "no such route"}}
+
+  three different failures, three different codes: the
+  request was malformed, the request was well formed but
+  incomplete, and the client asked for something that is
+  not there. A client can act on all three, and it can act
+  on all three only if the codes are not all 500.
+
+THE LOG
+====================================================================
+  {
+  "method": "GET",
+  "path": "/healthz",
+  "status": 200
+}
+  {
+  "method": "GET",
+  "path": "/v1/models",
+  "status": 200
+}
+  {
+  "completion_tokens": 24,
+  "latency_ms": "<measured at run time>",
+  "method": "POST",
+  "model": "raw-model-2026",
+  "path": "/v1/completions",
+  "prompt_tokens": 22,
+  "request_id": "cmpl-0001",
+  "status": 200
+}
+  {
+  "completion_tokens": 8,
+  "latency_ms": "<measured at run time>",
+  "method": "POST",
+  "model": "raw-model-2026",
+  "path": "/v1/completions",
+  "prompt_tokens": 22,
+  "request_id": "cmpl-0002",
+  "status": 200
+}
+  {
+  "method": "POST",
+  "path": "/v1/completions",
+  "status": 400
+}
+  {
+  "method": "POST",
+  "path": "/v1/completions",
+  "status": 422
+}
+  {
+  "method": "GET",
+  "path": "/v1/nothing",
+  "status": 404
+}
+
+  one line per request. The latency field is the one field
+  that changes from run to run, so it is shown here as a
+  placeholder; the server writes the measured value.
+
+  the prompt is not in it: the line carries the token
+  counts, which is what a capacity plan needs, and not the
+  text, which is what a privacy policy forbids. Chapter 22
+  is about that trade.
+
+WHAT THE API IS NOT
+====================================================================
+  There is no authentication, no rate limit, no timeout, no
+  retry, and no version negotiation. Every one of those is
+  a contract with the client, and every one of them is
+  easier to add later than to retrofit. The listing shows
+  the routes and the codes; the rest is the operator's
+  job.

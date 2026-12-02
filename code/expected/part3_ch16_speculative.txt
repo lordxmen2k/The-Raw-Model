@@ -1,0 +1,95 @@
+THE THREE MODELS
+====================================================================
+  teacher, from Chapter 8          120,576 parameters
+  draft, 32 wide, 1 layer          23,008 parameters
+  the draft is 19.1% of the teacher
+
+THE DRAFT MODEL
+====================================================================
+  teacher held-out loss             3.1106  ppl 22.43
+  draft held-out loss               3.1098  ppl 22.42
+
+  the draft is not a worse model on this corpus; it is a
+  slightly better one, because there is little in this
+  corpus to need a hundred and twenty thousand parameters
+  for. That does not make it a good draft. A draft has to
+  agree with the target, and agreement is a different
+  property from accuracy.
+
+SPECULATIVE DECODING
+====================================================================
+  tokens proposed by the draft     28
+  tokens the target agreed with     28
+  acceptance rate                   100.0%
+  rounds                            7
+  tokens per round                  4.57
+  the speculative text is the plain text            True
+
+  the timings are on standard error; the chapter quotes the
+  band and the machine.
+
+  the third line is the control: the target is its own
+  draft, so every proposal is accepted (100%). It is still
+  slower than plain decoding, because a draft that costs as
+  much as the target buys nothing: the round runs five
+  passes to produce five tokens, and plain decoding runs
+  five passes to produce five tokens. The control measures
+  the overhead of the procedure itself.
+
+  the real draft is five times cheaper than the target but
+  agrees with it 100% of the time, and that is the line
+  that matters. On this model the trick loses twice over:
+  the procedure has a fixed cost, and the draft is usually
+  wrong.
+
+  the target at batch one reads 482,304 bytes of weights for
+  every token it writes, so in principle a pass that produces
+  five candidate tokens costs barely more than a pass that
+  produces one. On this model it does not, because a forward
+  pass over a 23008-parameter model is short enough that the
+  cost of the call, rather than the cost of the arithmetic,
+  is what is being measured. The published wins are on
+  models where a pass costs milliseconds.
+
+DISTILLATION
+====================================================================
+  the two students start from the same weights          True
+  teacher held-out loss              3.1106  ppl 22.43
+  student, hard labels only          3.1134  ppl 22.50
+  student, distilled from teacher    3.1133  ppl 22.50
+  difference                         -0.0001
+  gap between teacher and student    0.0028
+  of the gap, the distillation closed 2%
+
+  same size, same initialisation, same batches, same number
+  of steps. The only difference is what they were asked to
+  match: the labels, or the teacher's distribution over the
+  whole vocabulary.
+
+  the teacher's distribution carries information the labels
+  throw away. A hard label says the right answer was 'the'.
+  The teacher says 'the' was likely, 'a' was second, and
+  'of' was third. That is a richer target, and it is free.
+
+  the teacher is 0.0028 better than a student of the same size
+  on this corpus, so there is not a great deal to transfer,
+  and the student recovered about a sixth of the gap. The
+  published results distill from teachers that are orders of
+  magnitude stronger than the student. The ratio is the
+  mechanism; the loss function is only the delivery.
+
+WHAT THE STUDENT COSTS
+====================================================================
+  student parameters                 23,008
+  student weights                   92,032 bytes
+  teacher weights                   482,304 bytes
+  the student is 19.1% of the teacher's size
+
+WHAT THIS IS NOT
+====================================================================
+  the teacher here is a model with two layers and a hundred
+  and twenty thousand parameters. The published results on
+  distillation and speculative decoding come from models
+  three orders of magnitude larger, and they are cited in the
+  chapter rather than reproduced. The measurement here is the
+  measurement of the mechanism, on the model this book has.

@@ -1,0 +1,103 @@
+THE TEMPLATE
+====================================================================
+  user: <the text>
+  model:
+
+  the turn markers are part of the training data, not part of
+  the inference. A model fine-tuned on this template reads
+  the markers as ordinary bytes, and the interface is the
+  code that puts them there and takes them away again.
+
+THE CHAT MODEL
+====================================================================
+  parameters                       124,672
+  context                          128 tokens
+  the context is longer than the book's model's because a
+  prompt and its answer do not fit in sixty-four bytes
+  instruction pairs                1361
+  of which trained on               1200
+  and held out                      161
+  the first pair
+    prompt    'user: Every few months a model:'
+    response  ' headline announces that the Moon contains something worth'
+
+  the pairs are cut out of the corpus: the first words of a
+  sentence are the prompt and the next words are the
+  response. The model is therefore trained to continue a
+  half-written sentence in the register of the corpus, which
+  is as much as a model this size can be asked for.
+
+A CONVERSATION
+====================================================================
+  user:   The Moon Agreement has
+  model:   sate tentat the stat of the se se se se se se s
+  (0.7):   semeccomm panch signate oner ans tse ithe br s
+
+  user:   Under the Outer Space Treaty,
+  model:   the resource the resthasorasome t t t thasomaso
+  (0.7):   the Ounare Secint Inone he Subone ct a Monoon a
+
+  user:   A launching State is liable
+  model:   the stecation the sthe sthe sthas s s st ste st
+  (0.7):   of mour the signatuem ary t st t st iste t on p
+
+  user:   The registration of a space object
+  model:   the sthe sthe sthasthastra ora ora ora ora ora
+  (0.7):   to w sa it asiat irtangnd ftedongnd tes the tse
+
+
+WHAT THE MODEL LEARNED
+====================================================================
+  loss on the pairs it was trained on    1.7816  ppl 5.94
+  loss on the pairs it never saw         1.7771  ppl 5.91
+  the gap                                 -0.0045
+
+  the training loss is the number that goes in the report.
+  The held-out loss is the number that goes in the
+  conversation.
+
+  the two are the same, to within a hundredth of a nat, and
+  this model was trained on 1200 pairs for 3000 steps, which is
+  20 passes over the data. So it did not memorise the
+  training set, and it did not learn the task either. A
+  loss of 1.79 is a perplexity of six: the model has learned
+  the shape of an answer --- a space, then words --- and not
+  the content of one.
+
+THE SAME INTERFACE, WITHOUT THE MODEL
+====================================================================
+  user:   The Moon Agreement has
+  model:  Kazakhstan, Pakistan and Venezuela are Moon Agreement parties.
+
+  user:   Under the Outer Space Treaty,
+  model:  ``the extraction of space resources in compliance with the Outer Space Tre
+
+  the interface is the same three lines of code. The model
+  was replaced by a lexical lookup over the corpus, and the
+  answers are sentences. That is the control: the interface
+  is not what is broken.
+
+WHAT THE INTERFACE DID
+====================================================================
+  prompt bytes                     35
+  tokens generated                 48
+  the stop sequence fired          False
+  the budget was reached           True
+  the context limit was reached    False
+
+  three rules, and they are all of it: a template, a stop
+  condition and a budget. The model underneath is a model
+  that has learned the shape of an answer and not its
+  content.
+
+WHAT THE INTERFACE DID NOT DO
+====================================================================
+  It did not make the model better. The model still
+  completes text; it does not answer questions, and the
+  transcript above shows a machine that has learned the
+  shape of an answer without learning to answer.
+
+  A chat interface makes a model's behaviour legible and
+  hard to use at the same time. That is a real gain, and it
+  is not a capability gain, and the two are constantly
+  confused.

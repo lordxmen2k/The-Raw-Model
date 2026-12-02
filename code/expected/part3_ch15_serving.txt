@@ -1,0 +1,79 @@
+THE MODEL
+====================================================================
+  parameters, tied weight once   120,576
+  weights in float32              482,304 bytes
+  chapter 8 evaluation loss       3.0907
+
+TWO IMPLEMENTATIONS, ONE MODEL
+====================================================================
+  the module and the serving model agree to 1e-5   True
+  the largest difference is 2.4e-06, which is float32
+  rounding: the two compute the same sum in a different
+  order.
+
+WHAT IT GENERATES
+====================================================================
+  prompt: 'The Moon'
+  output: '                                        '
+
+  one token too many, and the server says so:
+    context length exceeded: 64 tokens past 1, the model has 64
+
+  the context is a hard limit, not a suggestion. A server
+  that quietly wraps the window changes the model's answer
+  without telling anybody.
+
+THE KV CACHE
+====================================================================
+  keys and values for 8 tokens   8,192 bytes
+  per token                       1024 bytes
+
+  the arithmetic: 2 layers, 4 heads, 64 wide, so 256 values
+  per token, in float32: 4 x 64 x 4 = 1024 bytes
+
+  the cache is the reason a long context is expensive to
+  serve. A thousand tokens of context on this model cost
+  1,024,000 bytes of cache per sequence.
+
+THE ARITHMETIC OF ONE TOKEN
+====================================================================
+  multiply-adds per token          241,152
+  weight bytes read per token      482,304
+  arithmetic intensity              0.50 floating-point
+  operations per byte
+
+    batch 1: 241,152 operations, 482,304 bytes read, 0.50 per byte
+    batch 2: 482,304 operations, 482,304 bytes read, 1.00 per byte
+    batch 4: 964,608 operations, 482,304 bytes read, 2.00 per byte
+    batch 8: 1,929,216 operations, 482,304 bytes read, 4.00 per byte
+
+  at batch one the server reads the whole weight file for
+  every token it writes. That is the definition of a
+  memory-bound workload, and it is why batching is the
+  first thing a serving stack does and not the second.
+
+MEASUREMENTS
+====================================================================
+  the timings are printed to standard error, because a number
+  that changes from run to run cannot be compared against a
+  recorded one; the chapter quotes the band and the machine.
+  each figure is the median of three runs.
+
+
+  the cache is not a small optimisation. Without it, every
+  token costs a forward pass over the whole prefix. With it,
+  the cost of a token is one row of attention and one pass
+  over the weights, whatever the length of the context.
+
+  batching is a separate lever, and it works for a different
+  reason: the weights are read once for the whole batch.
+  The two together are what a serving stack is for.
+
+WHAT THIS IS NOT
+====================================================================
+  This is a single-process, single-threaded loop with a
+  dictionary for the cache. There is no continuous batching,
+  no paging, no preemption, and no tensor parallelism. The
+  engineering that makes those possible is Chapter 21's
+  subject, and the published designs for it are in the
+  references.

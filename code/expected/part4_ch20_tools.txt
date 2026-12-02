@@ -1,0 +1,74 @@
+THE TOOLS
+====================================================================
+  search    ranks 2177 corpus sentences with BM25 and returns
+            the best one, truncated to 110 characters
+  compute   evaluates an integer expression, and refuses
+            anything that is not one
+
+THE AGENT MODEL
+====================================================================
+  parameters                       132,864
+  context                          256 tokens
+  corpus pairs                     933
+  of which tool examples           64
+
+TWO POLICIES, ONE LOOP
+====================================================================
+                                model   oracle
+  calls parsed                      8        8
+  right tool                        4        8
+  result contains it                0        8
+  answer contains it                0        8
+  tasks                                   8        8
+
+  the loop is sound: with the oracle policy it completes
+  every task, so the loop, the tools and the parsing are
+  right. What the model policy does is the model's doing.
+
+WHAT THE MODEL DID
+====================================================================
+  task: Which paragraph says international cooperation shall be conducted in accordanc
+    call        'search " t tol: coooool: coooooooooool: cooool: cooooooooooool: cooooool'
+    wanted      search 'international cooperation in accordance with the provisions of international law'
+    result      'losses = [cross_entropy(logits[t], int(targets[t])) for t in range(T)]'
+    answer      'col: col'
+    the answer should have contained 'in accordance with the provisions of international law'
+
+  task: What does the Declaration say about the exploration and use of outer space bei
+    call        'search " te te te te tooooooooooooooooooooooooooooooooooooooooooomute co'
+    wanted      search 'the province of all mankind'
+    result      'Brazil added as a co-sponsor, on the same date.'
+    answer      'te te te'
+    the answer should have contained 'shall be the province of all mankind'
+
+  task: How much is thirty seven plus twenty six?
+    call        'search " tol: te cooooomoooomomomome comute come come tomutomute come co'
+    wanted      compute '37 + 26'
+    result      'they come with a documented failure mode.'
+    answer      'comute coomute comute come comutooooomut'
+    the answer should have contained '63'
+
+  task: What is fifty eight minus nineteen?
+    call        'search " "'
+    wanted      compute '58 - 19'
+    result      'Every few months a headline announces that the Moon contains something'
+    answer      'cool: cooooll: cooool: coool: coooool co'
+    the answer should have contained '39'
+
+THE ARGUMENT IS THE HARD PART
+====================================================================
+  the grammar guarantees the shape of a call. It cannot
+  guarantee the content of one. The model chose the right
+  tool on 4 of 8 tasks; the arguments were right on 0.
+
+  constrained decoding moves the syntax problem out of the
+  way. It does not move the reasoning problem out of the
+  way, and a tool call with the wrong argument is a wrong
+  answer that is formatted correctly.
+
+WHAT AN AGENT IS
+====================================================================
+  a loop, a set of tools, and a policy that decides which
+  tool to call. The loop is the easy part and the part that
+  is always written first. The policy is the model, and the
+  model is where the difficulty is.

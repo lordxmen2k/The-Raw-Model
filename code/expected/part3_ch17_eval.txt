@@ -1,0 +1,98 @@
+THE HARNESS
+====================================================================
+  split            the last 15%% of the corpus, 64 blocks
+  seed             every run is seeded; the same command
+                  gives the same numbers
+  metrics          a rate, with an interval, and a count
+  comparison       paired, item by item, where possible
+
+THE TASKS
+====================================================================
+  task                                        n        value
+  held-out loss, float32                   4032       3.1106
+  held-out loss, int8                      4032       3.1106
+  next byte correct, float32               4032       14.19%
+  next byte correct, int8                  4032       14.19%
+  arithmetic exact, fine-tuned               50        0.00%
+  arithmetic exact, not fine-tuned           50        0.00%
+  held-out loss, uniform model                -       5.5452
+
+THE INTERVALS
+====================================================================
+  next byte correct, float32             572/4032  95% interval  [ 13.1%,  15.3%]
+  next byte correct, int8                572/4032  95% interval  [ 13.1%,  15.3%]
+  arithmetic exact, fine-tuned             0/50    95% interval  [  0.0%,   7.1%]
+  arithmetic exact, not fine-tuned         0/50    95% interval  [  0.0%,   7.1%]
+
+  the interval is what the measurement is worth. A score of
+  14.2% on 4032 items is not a score of 14.2%; it is a score
+  somewhere between 13.1% and 15.3%.
+  A score of zero on 50 items is not a score of zero either:
+  it is a score of somewhere between zero and 7.1%.
+
+THE COMPARISON THAT MATTERS
+====================================================================
+  the two models are scored on the same items, so the
+  comparison can be paired rather than treated as two
+  independent samples.
+
+    float32 right, int8 wrong     0
+    float32 wrong, int8 right     0
+    both right                    572
+    both wrong                    3460
+    exact two-sided p             1.000
+
+  the loss difference is -0.0000 and the accuracy difference
+  is +0.00 percentage points. The paired test says the two
+  models differ on 0 items out of 4032, and the chance of a
+  split that lopsided by accident is p = 1.000.
+
+  that is not a significant difference. A benchmark that
+  reported only the two numbers would have implied one.
+  This is what a benchmark that reports an interval and
+  a paired test looks like, and it is the difference
+  between a measurement and a number.
+
+THE RESULTS, AS JSON
+====================================================================
+{
+  "intervals_95": {
+    "arithmetic_exact_base": [
+      0.0,
+      0.0714
+    ],
+    "arithmetic_exact_finetuned": [
+      0.0,
+      0.0714
+    ],
+    "next_byte_accuracy_float32": [
+      0.1314,
+      0.153
+    ],
+    "next_byte_accuracy_int8": [
+      0.1314,
+      0.153
+    ]
+  },
+  "items": 4032,
+  "paired_test_float32_vs_int8": {
+    "exact_p": 1.0,
+    "float32_right_int8_wrong": 0,
+    "float32_wrong_int8_right": 0
+  },
+  "split": "last 15 per cent of the corpus",
+  "tasks": {
+    "arithmetic_exact_base": 0.0,
+    "arithmetic_exact_finetuned": 0.0,
+    "held_out_loss_float32": 3.1106,
+    "held_out_loss_int8": 3.1106,
+    "held_out_loss_uniform": 5.5452,
+    "next_byte_accuracy_float32": 0.1419,
+    "next_byte_accuracy_int8": 0.1419
+  }
+}
+
+  this is the artefact a benchmark publishes: the numbers,
+  the intervals, the split, and the test. A leaderboard that
+  publishes only the third line of this has published a
+  number without a measurement.

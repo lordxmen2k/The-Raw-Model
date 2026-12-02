@@ -1,0 +1,106 @@
+THE MACHINE
+====================================================================
+  two Xeon Platinum 8163 cores, 3 GB of RAM, Debian 12
+  the same machine every listing in this book runs on
+
+THE THROUGHPUT
+====================================================================
+  the median of three runs of 40 tokens each
+  the timing is on standard error, because a number that
+  changes from run to run cannot be compared against a
+  recorded one; the chapter quotes the band and the machine.
+
+THE COST OF THE HOUR
+====================================================================
+  capital, the author's estimate        $600.00
+    over 3 years, 8 hours a day          $0.0685 an hour
+    $600 / (3 x 365 x 8)
+
+  power, an assumption                  15 watts
+    at $0.1723 a kilowatthour               $0.0026 an hour
+    0.015 kW x $0.1723
+
+  the whole hour                        $0.0711
+
+THE COST OF A MILLION TOKENS
+====================================================================
+  the hour costs $0.0711, and the hour is the same every time.
+  The tokens an hour are measured, and they are not the same
+  every time, so the cost of a million tokens is printed to
+  standard error with the rest of the timing.
+
+  the same tokens, bought instead, at the prices published
+  on 1 December 2026
+    Claude Haiku 5.5, input      $0.10 a million tokens
+    Claude Sonnet 5.5, input     $2.00 a million tokens
+    Claude Sonnet 5.5, output    $10.00 a million tokens
+
+
+  the hosted prices are the provider's, published on
+  1 December 2026, and they move. The cost of running the
+  model yourself is the electricity and the machine, and it
+  is not the cost of the service: it excludes the operator,
+  the idle capacity, the engineering and the incident at
+  three in the morning.
+
+  the comparison that matters is this one. The model you can
+  afford to run yourself is not the model you would buy.
+  Everything in Part IV --- quantisation, the cache, the
+  batch size --- is about making the first one cheaper.
+
+THE LOG
+====================================================================
+  the fields
+    ts
+    request_id
+    model
+    method
+    path
+    status
+    prompt_tokens
+    completion_tokens
+    latency_ms
+    prompt_fingerprint
+
+  a line
+    {"completion_tokens": 24, "latency_ms": "measured", "method": "POST", "model": "raw-model-2026", "path": "/v1/completions", "prompt_fingerprint": "b444e4138b60", "prompt_tokens": 22, "request_id": "cmpl-0001", "status": 200, "ts": "<unix time, milliseconds>"}
+
+  the prompt itself is not in the line. The fingerprint is
+  the first twelve hexadecimal digits of the SHA-256 of the
+  prompt, and it is enough to tell two requests apart and
+  to join a log line to a trace, and not enough to read the
+  request. The hash is of the prompt, so it is as sensitive
+  as the prompt for anyone willing to guess; it is a
+  deterrent, not a guarantee.
+
+WHAT MAY NOT GO IN THE LOG
+====================================================================
+  the prompt and the completion, because either may hold
+  something a person would not want written down: a name,
+  a number, a sentence they did not mean to send to a
+  third party.
+
+  the credentials, because a log file is a file and files
+  get copied.
+
+  anything that identifies a user directly, because the
+  request id is enough to join the lines together and the
+  fingerprint is enough to prove that two lines are the
+  same request.
+
+WHAT IT COSTS TO GET WRONG
+====================================================================
+  a server that returns a bad answer is an incident. A
+  server that returns a bad answer at three in the morning
+  is an outage, and the difference between the two is
+  whether the log tells you what changed.
+
+  the batch size went from one to eight and the latency
+  went up, because the requests queue behind each other.
+  Every line in the log carries the latency and the token
+  counts, so the change is visible in a histogram without
+  anybody having to remember that it happened.
+
+  that is the whole argument for logging token counts
+  rather than text: the number is what the capacity plan
+  needs, and it is not the thing people regret you kept.

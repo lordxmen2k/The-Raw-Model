@@ -1,0 +1,80 @@
+THE INDEX
+====================================================================
+  documents indexed                 2177
+  average document length           11.0 words
+  ranking function                  Okapi BM25, k1 = 1.50, b = 0.75
+
+  a query about the Moon Agreement
+    'which article provides that the resources of the Moon are the common heritage of mankind'
+    26.503  The moon and its natural resources are the common heritage of
+    13.898  exploitation of the natural resources of the moon ''.
+    13.377  mankind, which finds its expression in the provisions of this Agreement, in
+
+  the top hit is the sentence the query was taken from, or
+  very close to it. That is what a lexical index is good at,
+  and it is also its limit: it matches words, not meaning.
+
+THE CLOZE TASK
+====================================================================
+  items                             40
+  the task: take a sentence out of the corpus, remove one
+  word from it, and ask the model to put the word back.
+
+  the retrieval
+    the source sentence is first        40 of 40  (100%)
+    the source sentence is in the top 5 40 of 40  (100%)
+
+  the model
+    mean log probability with the passage   -27.330
+    mean log probability with no passage    -27.315
+    mean log probability, a wrong passage   -27.332
+    per character, with the passage         -3.1779
+    per character, with no passage          -3.1762
+    per character, a wrong passage          -3.1781
+
+  the passage moves the probability of the word by -0.015 nats.
+  a passage that has nothing to do with the question moves
+  it by -0.017 nats, and the difference between the right
+  passage and the wrong one is 0.002 nats.
+
+  Every few months a ____ announces that the Moon contains something worth
+    the word is 'headline'
+    retrieved: Every few months a headline announces that the Moon contains something worth
+    log p with the passage -23.550, without -23.562, wrong -23.433
+
+  Platinum-group metals in the polar regolith.
+    the word is 'platinum'
+    retrieved: Platinum-group metals in the polar regolith.
+    log p with the passage -26.571, without -26.622, wrong -26.649
+
+  Water ice in ____ that have not seen sunlight in four billion years.
+    the word is 'craters'
+    retrieved: Water ice in craters that have not seen sunlight in four billion years.
+    log p with the passage -20.007, without -20.029, wrong -20.014
+
+THE SECOND HALF OF RETRIEVAL
+====================================================================
+  retrieval is usually sold as the fix for a model that does
+  not know something. The measurement above says something
+  narrower and more useful: the index found the right
+  passage every time, and the model barely noticed.
+
+  the retrieval was perfect and the effect was almost
+  nothing. The probability of the missing word moved by a
+  few hundredths of a nat, and the wrong passage was not
+  much worse than the right one. On this model the
+  bottleneck is not the retriever: it is the model, which
+  cannot use what it is given.
+
+  a system that always retrieves something and always
+  answers from it is therefore not much better than one
+  that never retrieves. That is the liability, and it is
+  not a bug in the retriever: it is the shape of the
+  interface between the retriever and the model.
+
+  the standard fix is not a better retriever. It is a
+  threshold on the retrieval score, a second model that
+  checks the answer against the passage, and a rule that
+  lets the model say it does not know. All three are
+  plumbing, and all three are the difference between a
+  system that helps and a system that invents.

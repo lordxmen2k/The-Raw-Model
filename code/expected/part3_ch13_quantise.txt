@@ -1,0 +1,87 @@
+THE MODEL
+====================================================================
+  parameters, tied weight once   120,576
+  parameters in matrices          118,784  (98.5%)
+  chapter 8 evaluation loss       3.0907
+  matrix names                    10
+    blocks.0.attn.in_proj_weight (192, 64)
+    blocks.0.attn.out_proj.weight (64, 64)
+    blocks.0.mlp.0.weight      (256, 64)
+    blocks.0.mlp.2.weight      (64, 256)
+    blocks.1.attn.in_proj_weight (192, 64)
+    blocks.1.attn.out_proj.weight (64, 64)
+    blocks.1.mlp.0.weight      (256, 64)
+    blocks.1.mlp.2.weight      (64, 256)
+    pos.weight                 (64, 64)
+    tok.weight                 (256, 64)
+
+  the embeddings are matrices too, and they are the reason
+  quantisation looks disappointing at this size: a 256-word
+  vocabulary on a 64-wide model is a lookup table, and a
+  lookup table is where the bits are cheapest to keep.
+
+THE HELD-OUT SET
+====================================================================
+  corpus bytes                    151,818
+  held-out starts at              byte 129,045
+  held-out blocks                 64 of 64 tokens
+  float32 loss                    3.1106
+  float32 perplexity              22.43
+
+THE THREE FILES
+====================================================================
+  format                  payload         file    bits/wt      loss perplexity
+  float32                 482,304      491,253      32.00    3.1106     22.43
+  int8 per-channel        124,688      131,893       8.27    3.1106     22.43
+  int4 group-32            74,416       84,277       4.94    3.1113     22.45
+
+  payload is the bytes the tensors themselves occupy; file is
+  what the file system says the file is, container included.
+  bits per weight is the payload divided by the number of
+  parameters, the tied weight counted once.
+
+  int8 per-channel   3.87x smaller than float32,  loss -0.0000,  ppl -0.00
+  int4 group-32      6.48x smaller than float32,  loss +0.0007,  ppl +0.02
+
+  a scheme that counted only the codes would report four
+  bits per weight for the int4 file, which is really 4.94.
+  The difference is the scales, and the scales are the price
+  of the group size.
+
+THE ARITHMETIC
+====================================================================
+  a 64 by 256 weight at 8 bits
+    codes                   16384 bytes
+    float32 scales            256 bytes
+    total                   16640 bytes  (8.125 bits per weight)
+  a 64 by 256 weight at 4 bits in groups of 32
+    codes                    8192 bytes
+    float32 scales           2048 bytes
+    total                   10240 bytes  (5.000 bits per weight)
+
+  the scales are a fixed cost per group. Make the group
+  smaller and the scales grow; make it larger and the
+  quantisation gets worse. The group size is a trade, and
+  the trade is the whole design.
+
+WHAT THE MODEL STILL SAYS
+====================================================================
+  float32            next byte ' '     probability 0.1541
+  int8 per-channel   next byte ' '     probability 0.1541
+  int4 group-32      next byte ' '     probability 0.1539
+
+  the most likely next byte survives quantisation, and the
+  probabilities move by a few hundredths. That is the honest
+  result at this size, and it is not a promise about a
+  larger model, where the error accumulates over more
+  layers and more of the output distribution has to survive.
+
+WHAT THIS DOES NOT SAY
+====================================================================
+  This model has 120,576 parameters and two layers.
+  It fits in half a megabyte in float32, so nothing here
+  needs quantising to be shipped. The chapter is about the
+  arithmetic of the trade, measured on the one model this
+  book has. The published numbers for real models are in the
+  chapter's references, and they are not measurements of
+  this model.

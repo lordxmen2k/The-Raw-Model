@@ -1,0 +1,74 @@
+THE MODEL
+====================================================================
+  chapter 8 evaluation loss       3.0907
+  blocks, width, heads            2, 64, 4
+
+THE FILE
+====================================================================
+  magic                           b'GGUF'
+  version                         3
+  first sixteen bytes             47 47 55 46 03 00 00 00 24 00 00 00 00 00 00 00
+  float32 file                    488,896 bytes
+  q8_0 file                       200,128 bytes
+  tensor data starts at           6592 (float32), 6592 (q8_0)
+  ratio                           2.44x
+
+READING IT BACK
+====================================================================
+  magic                           b'GGUF'
+  version                         3
+  key-value pairs                 11
+  tensors                         36
+
+  the metadata, as it comes out of the file
+    general.architecture               rawmodel
+    general.name                       The Raw Model
+    general.alignment                  32
+    rawmodel.context_length            64
+    rawmodel.embedding_length          64
+    rawmodel.block_count               2
+    rawmodel.attention.head_count      4
+    rawmodel.output_tied               True
+    tokenizer.ggml.model               byte
+    tokenizer.ggml.tokens              256 tokens, first '<0x00>', last '<0xFF>'
+
+THE REFERENCE READER
+====================================================================
+  the gguf package read the file: 36 tensors
+  first four names                ['token_embd.weight', 'pos_embd.weight', 'output_norm.weight', 'output_norm.bias']
+  last name                       blk.1.ffn_down.bias
+  the same names, same order       True
+  our reader and theirs agree      True
+
+THE QUANTISED TENSORS
+====================================================================
+  blk.0.attn_q.weight        4352 bytes,  4096 weights
+    reference dequantiser          max abs difference 0.000e+00
+  blk.1.ffn_up.weight       17408 bytes, 16384 weights
+    reference dequantiser          max abs difference 0.000e+00
+
+  the blocks are the ggml blocks: a float16 scale and
+  thirty-two signed bytes, or a float16 scale and sixteen
+  packed nibbles. The reference implementation in the gguf
+  package decodes them to the same numbers this listing
+  does, to the last bit.
+
+THE MODEL, OUT OF THE FILE
+====================================================================
+  float32 in memory               loss 3.1106  ppl 22.43
+  q8_0 out of the file            loss 3.1106  ppl 22.43
+  difference                      +0.0000
+
+  the file holds the model. The numbers the model gives
+  are the numbers the model gave before it was written.
+
+WHAT THIS IS NOT
+====================================================================
+  The architecture name in this file is rawmodel, and the
+  tensor names follow this book's model, not llama.cpp's.
+  A llama.cpp build would not load this file: its loader
+  knows a fixed set of architectures, and this model is
+  not one of them. The listing proves the container is
+  correct and the weights survive the round trip. It does
+  not claim that llama.cpp was run here, because it was
+  not.
