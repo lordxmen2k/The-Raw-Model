@@ -159,3 +159,57 @@ expected output, and fails the build on a mismatch. The book's own
   printed output changes from run to run cannot be compared against a
   recorded expectation, so the timing is printed to standard error and the
   chapter quotes the measured band and the machine.
+
+
+---
+
+## 6. Plan revision, 1 December 2026
+
+The plan above was written before the research was done, and it listed
+thirty-two chapters. It was too many. The research plan also says that
+the research must fit the structure and not the other way round, and
+when the chapters of Parts I to III were written it became clear that a
+number of the planned chapters were not chapters at all but sections:
+the material on precision, on parallelism, on the economics of a
+training run and on scaling decisions was either already covered in
+the chapters that were written, or was better cited than re-derived
+at this size.
+
+The book is twenty-two chapters, and the revision is recorded here so
+that the difference between the plan and the book is visible rather
+than hidden.
+
+### What the plan had, and where it went
+
+- Parts I and II (chapters 1 to 8) are as planned: the corpus, the
+  tensors, the autodiff engine, the byte-pair encoder, the loss, the
+  attention, the block, the training loop.
+- The plan's chapters 9 to 16 on stability, optimisers, schedules,
+  precision, parallelism, the economics of a run, scaling decisions
+  and data at scale were not written as separate chapters. Their
+  material is cited rather than re-derived: the precision material
+  appears where it is needed, in the quantisation chapter (13) and
+  the serving chapter (15); the parallelism and economics material
+  appears in the operating-cost chapter (22); the data material is in
+  the corpus chapter (1). Decision D5 in the plan already said that
+  frontier techniques are cited, not re-derived, and the trim follows
+  that decision rather than contradicting it.
+- The plan's distillation and agentic post-training chapters (21 and
+  22) were folded into the chapters that measure them: distillation
+  into chapter 16, where a teacher and two students are trained and
+  compared, and agentic post-training into chapter 20, where the tool
+  policy is trained on tool-use data and measured against a control.
+- Part IV (chapters 13 to 17) is quantisation, GGUF, serving, making a
+  token cheaper, and evaluation.
+- Part V (chapters 18 to 22) is the chat interface, retrieval, the
+  agent loop, the API, and the operating cost and the log.
+
+### What the revision does not change
+
+The claim discipline is unchanged: every number in the book is a
+measurement, a published figure, a cost, a forecast or an estimate, and
+the book says which. The listing gate is unchanged and is still a build
+gate. The corpus is still a frozen artefact. The three null results
+found in the research (the fine-tuning defect's effect on capability,
+the GRPO dead groups, and the speculative decoding speed-up of 0.30x)
+are reported as null results.

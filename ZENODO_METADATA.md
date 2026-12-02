@@ -21,7 +21,7 @@ money.
 **The rule the book is built on: every listing printed in it is a file in the
 repository, and the file is the file that was executed.** There is no
 transcription step, so there is nothing that can drift. On every build a gate
-re-runs all twelve listings and fails the build if any of them prints
+re-runs all twenty-two listings and fails the build if any of them prints
 something other than what the book says it prints. A separate gate compares
 the cover plates with the cover typography, because the layout sweep cannot
 see a rasterised background.
@@ -79,15 +79,45 @@ takes days. Tier 3 is a cluster and takes weeks. Every chapter says which
 tier it is on, what it costs, and what the reader has at the end, so that the
 distance between the laptop and the frontier is arithmetic rather than
 mystery.
+**Part IV --- compressing and serving.** Quantisation measured rather
+than asserted: three files on disk, their payload bytes, their file
+bytes, and the loss each one gives on the same held-out set --- and the
+reason a four-bit scheme is really 4.94 bits a weight, because the
+scales have to be counted. The GGUF container written by hand, byte by
+byte, and then checked against an independent reader from the reference
+Python implementation, with the quantised blocks decoded to the same
+numbers to the last bit, and the model rebuilt out of the file and
+asked the question it was asked before it was written. The serving
+loop: why a training implementation is the wrong implementation to
+serve with, what the KV cache costs per token, and why batch one is a
+memory problem --- 0.5 floating-point operations per byte of weight
+read --- with the measured throughput at four batch sizes. Then the two
+ways to make a token cheaper, both measured and both with controls:
+speculative decoding, which loses on this model at 0.30x with a 7 per
+cent acceptance rate, and distillation, which closes about a sixth of
+the gap between a student and a teacher that is barely better than it.
+And the evaluation harness, with a Wilson interval on every rate, an
+exact paired test between two models scored on the same items, and the
+JSON artefact a benchmark should publish.
 
-Parts IV and V --- quantisation, llama.cpp, serving, evaluation, and then the
-use layer through chatbots, retrieval, tools, agents and an API --- are
-written next, on the same spine, with the toolchain already pinned.
+**Part V --- using it.** The chat interface as three rules --- a
+template, a stop condition and a budget --- with the measurement that
+the model underneath it learned the shape of an answer and not its
+content, and a control with the model replaced by a lexical lookup
+that answers in sentences. Retrieval, where the index finds the right
+passage every time and the model barely notices, which is the
+liability: a wrong passage is almost as good as the right one. Tools
+and the agent loop, with the tool call decoded under a grammar so that
+the syntax cannot fail, and with an oracle policy that cannot fail
+either, so that the model's four correct tool choices out of eight can
+be attributed to the model rather than to the loop. An HTTP API with
+the routes, the error codes, the streaming sentinel and the log. And
+the last chapter, which has no model in it: what a million tokens cost
+when you run them yourself, at a few cents, against the published hosted
+prices, and what may not go in a log.
 
-12 chapters so far · 128 pages · 12 executed listings, each with its
-verified output · Apache
-License 2.0.
-
+22 chapters - 278 pages - 22 executed listings, each with
+its verified output - Apache License 2.0.
 ## Creators
 
 - **Name:** Nelson Mc Kenzie, Gerald Enrique
