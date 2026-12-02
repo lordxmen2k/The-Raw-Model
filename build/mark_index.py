@@ -20,9 +20,12 @@ import re
 import sys
 
 TERMS = [
+    ("Agent", r"\bagent\b"),
     ("Autodiff", r"autodiff|automatic differentiat"),
     ("Attention", r"attention"),
     ("Batch", r"\bbatch\b"),
+    ("Benchmark", r"benchmark"),
+    ("BM25", r"BM25"),
     ("Byte-pair encoding", r"byte-pair|byte pair"),
     ("Checkpoint", r"checkpoint"),
     ("Context length", r"context length"),
@@ -30,6 +33,7 @@ TERMS = [
     ("Embedding", r"embedding"),
     ("Epoch", r"\bepoch\b"),
     ("Fertility", r"fertility"),
+    ("Fingerprint", r"fingerprint"),
     ("FLOP", r"FLOP"),
     ("Gradient", r"gradient"),
     ("GRPO", r"GRPO"),
@@ -43,12 +47,16 @@ TERMS = [
     ("Perplexity", r"perplexity"),
     ("Post-training", r"post-training"),
     ("Quantisation", r"quantis|quantiz"),
+    ("Retrieval", r"retriev"),
     ("Reinforcement learning", r"reinforcement learning"),
     ("RLVR", r"RLVR"),
     ("Scaling law", r"scaling law"),
+    ("Speculative decoding", r"speculative"),
     ("Softmax", r"softmax"),
+    ("Temperature", r"temperature"),
     ("Token", r"\btoken\b"),
     ("Tokeniser", r"tokeniser|tokenizer"),
+    ("Tool", r"\btool\b"),
     ("Transformer", r"transformer"),
     ("Weights", r"\bweights?\b"),
 ]
@@ -56,7 +64,12 @@ TERMS = [
 BLOCKED = re.compile(
     r"\\(label|caption|texttt|code|chapter|section|subsection|part|title|item)\["
     r"|\\(label|caption|texttt|code|chapter|section|subsection|part|title|"
-    r"ref|eqref|pageref)\{")
+    r"ref|eqref|pageref)\{"
+    # A listing argument is a file path, and a path can contain the
+    # word an index term is looking for: ch13_quantise.py contains
+    # "quantise". A mark placed inside the argument would be printed
+    # literally inside the listing, so listings are blocked too.
+    r"|\\(codelisting|codeoutput)\{")
 MARK = re.compile(r"\\idx\{[^{}]*\}")
 VERB_START = re.compile(r"\\begin\{(codeblock|verbatim|leanquote|Verbatim)\}")
 VERB_END = re.compile(r"\\end\{(codeblock|verbatim|leanquote|Verbatim)\}")
